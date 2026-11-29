@@ -20,14 +20,11 @@
             themeMeta.setAttribute("content", isDark ? "#252621" : "#8f382d");
         }
 
-        const iconEl = document.getElementById("theme-toggle-icon");
-        const labelEl = document.getElementById("theme-toggle-label");
         const btnEl = document.getElementById("theme-toggle-btn");
-        if (iconEl) iconEl.textContent = isDark ? "☀️" : "🌙";
-        if (labelEl) labelEl.textContent = isDark ? "Sáng" : "Tối";
         if (btnEl) {
             btnEl.setAttribute("title", isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối");
-            btnEl.setAttribute("aria-pressed", String(isDark));
+            btnEl.setAttribute("aria-checked", String(isDark));
+            btnEl.setAttribute("aria-label", isDark ? "Đang ở chế độ tối, nhấn để chuyển sang chế độ sáng" : "Đang ở chế độ sáng, nhấn để chuyển sang chế độ tối");
         }
     }
 
@@ -40,36 +37,68 @@
         applyTheme(nextTheme);
     }
 
+    function isStandaloneMode() {
+        return (
+            (global.matchMedia && global.matchMedia("(display-mode: standalone)").matches) ||
+            global.navigator.standalone === true
+        );
+    }
+
     function setupPwaInstall() {
-        const installBtn = document.getElementById("pwa-install-btn");
+        const installWrap = document.getElementById("pwa-install-wrap");
+        const hintEl = document.getElementById("pwa-install-hint");
+
+        if (isStandaloneMode() && installWrap) {
+            installWrap.classList.add("hidden");
+        }
+
         global.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            if (installBtn) {
-                installBtn.classList.remove("hidden");
+            if (installWrap) {
+                installWrap.classList.remove("hidden");
+            }
+            if (hintEl) {
+                hintEl.classList.add("hidden");
+                hintEl.textContent = "";
             }
         });
 
         global.addEventListener("appinstalled", () => {
             deferredInstallPrompt = null;
-            if (installBtn) {
-                installBtn.classList.add("hidden");
+            if (installWrap) {
+                installWrap.classList.add("hidden");
             }
         });
     }
 
     async function installPwa() {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        try {
-            await deferredInstallPrompt.userChoice;
-        } catch (err) {
-            // Ignore dismissed prompt errors
+        const installWrap = document.getElementById("pwa-install-wrap");
+        const hintEl = document.getElementById("pwa-install-hint");
+
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            let accepted = false;
+            try {
+                const choice = await deferredInstallPrompt.userChoice;
+                accepted = Boolean(choice && choice.outcome === "accepted");
+            } catch (err) {
+                // Ignore dismissed prompt errors
+            }
+            deferredInstallPrompt = null;
+            if (accepted && installWrap) {
+                installWrap.classList.add("hidden");
+            }
+            return;
         }
-        deferredInstallPrompt = null;
-        const installBtn = document.getElementById("pwa-install-btn");
-        if (installBtn) {
-            installBtn.classList.add("hidden");
+
+        if (hintEl) {
+            const ua = global.navigator ? global.navigator.userAgent || "" : "";
+            const isIos = /iPad|iPhone|iPod/i.test(ua);
+            hintEl.textContent = isIos
+                ? "Trên Safari iOS, nhấn nút Chia sẻ (↑) rồi chọn “Thêm vào MH chính” để cài App."
+                : "Mở menu trình duyệt (⋮) hoặc nhấn biểu tượng Cài đặt trên thanh địa chỉ để cài App học Offline.";
+            hintEl.classList.toggle("hidden");
         }
     }
 

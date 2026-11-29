@@ -318,11 +318,9 @@
             }
         }
         const statsBar = document.getElementById("stats-bar");
-        const backupBtn = document.getElementById("open-backup-btn");
         const headerNav = document.getElementById("header-nav");
         const isQuiz = screenId === "quiz-screen";
         if (statsBar) statsBar.classList.toggle("hidden", !isQuiz);
-        if (backupBtn) backupBtn.classList.toggle("hidden", isQuiz);
         if (headerNav) headerNav.classList.toggle("hidden", isQuiz);
 
         const homeNavBtn = document.getElementById("nav-btn-home");

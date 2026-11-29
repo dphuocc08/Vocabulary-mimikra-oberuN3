@@ -10,7 +10,6 @@
     const Quiz = global.MimiQuizController;
     const Summary = global.MimiSummaryView;
     const MistakeBank = global.MimiMistakeBank;
-    const Backup = global.MimiBackupModal;
 
     async function init() {
         if (Theme && typeof Theme.init === "function") {
@@ -45,7 +44,6 @@
             GlobalSearch.setupGlobalSearchListener();
         }
         MistakeBank.setupMistakeSearchListener();
-        Backup.setupBackupListener();
     }
 
     global.MimiApp = {
@@ -100,11 +98,6 @@
         openMistakeBank: MistakeBank.openMistakeBank,
         removeFromMistakeBank: MistakeBank.removeFromMistakeBank,
         clearAllMistakeBank: MistakeBank.clearAllMistakeBank,
-
-        // Backup modal
-        openBackupModal: Backup.openBackupModal,
-        closeBackupModal: Backup.closeBackupModal,
-        downloadBackup: Backup.downloadBackup,
 
         // Audio
         speakWord: Audio.speakWord,

@@ -42,25 +42,24 @@
                 <span id="header-level-pill" class="lib-level-chip">N3</span>
             </button>
 
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button id="pwa-install-btn" type="button" onclick="MimiApp.installPwa()"
-                    title="Cài ứng dụng ra màn hình chính để học offline"
-                    class="hidden lib-util-btn is-accent">
-                    <span>📲</span>
-                    <span class="hidden sm:inline">Cài App</span>
-                </button>
-
-                <button id="theme-toggle-btn" type="button" onclick="MimiApp.toggleTheme()"
-                    title="Chuyển chế độ sáng / tối"
-                    class="lib-util-btn">
-                    <span id="theme-toggle-icon">🌙</span>
-                    <span id="theme-toggle-label" class="hidden sm:inline">Tối</span>
-                </button>
-
-                <button id="open-backup-btn" type="button" onclick="MimiApp.openBackupModal()"
-                    class="lib-util-btn">
-                    <span>💾</span>
-                    <span class="hidden sm:inline">Sao lưu</span>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button id="theme-toggle-btn" type="button" role="switch" aria-checked="false"
+                    onclick="MimiApp.toggleTheme()"
+                    title="Chuyển sang chế độ tối"
+                    aria-label="Chuyển chế độ sáng / tối"
+                    class="lib-theme-switch">
+                    <span class="lib-theme-switch-icon is-sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </span>
+                    <span class="lib-theme-switch-icon is-moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="lib-theme-switch-thumb" aria-hidden="true"></span>
                 </button>
 
                 <!-- Score & Progress Pill (Quiz Screen Only) -->
@@ -652,40 +651,6 @@
 
     </main>
 
-    <!-- Backup / Restore Modal -->
-    <div id="backup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-900">💾 Sao lưu & Khôi phục tiến độ</h3>
-                <button type="button" onclick="MimiApp.closeBackupModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
-            </div>
-
-            <p class="text-xs sm:text-sm text-slate-600 mb-5">
-                Tiến độ học và Sổ tay từ sai được lưu trên trình duyệt của thiết bị hiện tại. Xuất tệp JSON để mang dữ liệu sang điện thoại hoặc máy tính khác.
-            </p>
-
-            <div class="space-y-3 mb-4">
-                <button type="button" onclick="MimiApp.downloadBackup()"
-                    class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl text-sm transition flex items-center justify-center space-x-2">
-                    <span>⬇️ Tải xuống tệp sao lưu (.json)</span>
-                </button>
-
-                <label class="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm transition flex items-center justify-center space-x-2 cursor-pointer">
-                    <span>⬆️ Chọn tệp JSON để khôi phục</span>
-                    <input id="backup-import-file" type="file" accept=".json,application/json" class="hidden" />
-                </label>
-            </div>
-
-            <div id="backup-status-msg" class="hidden text-xs font-medium p-3 rounded-xl border mb-3"></div>
-
-            <div class="flex justify-end">
-                <button type="button" onclick="MimiApp.closeBackupModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">
-                    Đóng
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="lib-site-footer mt-auto">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
@@ -703,6 +668,15 @@
                     <p class="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md">
                         Ứng dụng ôn tập từ vựng tiếng Nhật chia chặng thông minh, tích hợp phát âm chuẩn, tra cứu nhanh và tự động ghi nhớ từ sai để học mọi lúc kể cả khi Offline.
                     </p>
+                    <div id="pwa-install-wrap" class="pt-1 space-y-1.5">
+                        <button id="pwa-install-btn" type="button" onclick="MimiApp.installPwa()"
+                            title="Cài ứng dụng ra màn hình chính để học offline"
+                            class="lib-util-btn is-accent lib-footer-install-btn">
+                            <span>📲</span>
+                            <span>Cài App</span>
+                        </button>
+                        <p id="pwa-install-hint" class="hidden text-xs text-slate-500 leading-relaxed max-w-sm"></p>
+                    </div>
                 </div>
 
                 <!-- Column 2: Quick Links -->
@@ -724,10 +698,6 @@
                         <button type="button" onclick="MimiApp.openMistakeBank()"
                             class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-700 transition">
                             📕 Sổ tay
-                        </button>
-                        <button type="button" onclick="MimiApp.openBackupModal()"
-                            class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
-                            💾 Sao lưu
                         </button>
                     </div>
                 </div>
@@ -800,7 +770,6 @@
     <script src="js/quiz-controller.js"></script>
     <script src="js/summary-view.js"></script>
     <script src="js/mistake-bank.js"></script>
-    <script src="js/backup-modal.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

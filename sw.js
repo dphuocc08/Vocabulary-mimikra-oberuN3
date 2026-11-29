@@ -1,4 +1,4 @@
-const CACHE_NAME = "mimi-jlpt-v13";
+const CACHE_NAME = "mimi-jlpt-v15";
 
 const CORE_ASSETS = [
     "./",
@@ -21,7 +21,6 @@ const CORE_ASSETS = [
     "./js/quiz-controller.js",
     "./js/summary-view.js",
     "./js/mistake-bank.js",
-    "./js/backup-modal.js",
     "./js/app.js",
     "./data/manifest.json",
     "./data/n5/grammar.json",

@@ -46,22 +46,22 @@
       "rule": "A [mệnh đề] + その上 + B [mệnh đề]",
       "example": "彼は頭が良い。その上、スポーツも得意だ。",
       "exampleRomaji": "Kare wa atama ga ii. Sono ue, supootsu mo tokui da.",
-      "translation": "He is smart. In addition, he is also good at sports.",
+      "translation": "Anh ấy rất thông minh. Hơn nữa, thể thao anh ấy cũng giỏi.",
       "examples": [
         {
           "jp": "このカフェは雰囲気がいい。その上、料理も美味しい。",
           "romaji": "Kono kafe wa fun'iki ga ii. Sono ue, ryouri mo oishii.",
-          "vi": "This cafe has a nice atmosphere. Besides, the food is delicious."
+          "vi": "Quán cà phê này có không gian rất đẹp. Hơn nữa, đồ ăn cũng rất ngon."
         },
         {
           "jp": "このアパートは駅に近い。その上、家賃も安い。",
           "romaji": "Kono apaato wa eki ni chikai. Sono ue, yachin mo yasui.",
-          "vi": "This apartment is close to the station. Furthermore, the rent is also cheap."
+          "vi": "Căn hộ này gần nhà ga. Hơn nữa, tiền thuê nhà cũng rẻ."
         },
         {
           "jp": "彼女は仕事ができる。その上、誰とでも仲良くなれる。",
           "romaji": "Kanojo wa shigoto ga dekiru. Sono ue, dare to demo nakayoku nareru.",
-          "vi": "She is competent at work. In addition, she can get along with anyone."
+          "vi": "Cô ấy làm việc rất giỏi. Hơn nữa, cô ấy còn có thể hòa đồng với bất kỳ ai."
         }
       ]
     },
@@ -75,22 +75,22 @@
       "rule": "Động từ thể て + いる + うちに, Tính từ い + い + うちに, Tính từ な + な + うちに",
       "example": "若いうちに、いろいろな経験をしておくことが大切です。",
       "exampleRomaji": "Wakai uchi ni, iroiro na keiken wo shite oku koto ga taisetsu desu.",
-      "translation": "It is important to have various experiences while you are young.",
+      "translation": "Trong lúc còn trẻ, việc tích lũy nhiều trải nghiệm khác nhau là rất quan trọng.",
       "examples": [
         {
           "jp": "雨が降っていないうちに、買い物に行こう。",
           "romaji": "Ame ga futte inai uchi ni, kaimono ni ikou.",
-          "vi": "Let's go shopping before it starts raining."
+          "vi": "Tranh thủ lúc trời chưa mưa, chúng ta đi mua sắm thôi."
         },
         {
           "jp": "料理が熱いうちに食べましょう。",
           "romaji": "Ryouri ga atsui uchi ni tabemashou.",
-          "vi": "Let's eat while the food is still hot."
+          "vi": "Hãy ăn trong lúc món ăn còn nóng nào."
         },
         {
           "jp": "休みのうちに、旅行の計画を立てたいです。",
           "romaji": "Yasumi no uchi ni, ryokou no keikaku wo tatetai desu.",
-          "vi": "I want to plan a trip during the holidays."
+          "vi": "Trong lúc đang nghỉ, tôi muốn lên kế hoạch cho chuyến du lịch."
         }
       ]
     },
@@ -104,22 +104,22 @@
       "rule": "Động từ-う stem + とした",
       "example": "電話に出ようとしたが、相手は切ってしまった。",
       "exampleRomaji": "Denwa ni deyou to shita ga, aite wa kitte shimatta.",
-      "translation": "I tried to answer the phone, but the other person hung up.",
+      "translation": "Tôi định nghe điện thoại nhưng đầu dây bên kia đã cúp máy mất rồi.",
       "examples": [
         {
           "jp": "彼は大声で話そうとしたが、言葉が出なかった。",
           "romaji": "Kare wa oogoe de hanasou to shita ga, kotoba ga denakatta.",
-          "vi": "He tried to speak loudly, but no words came out."
+          "vi": "Anh ấy cố gắng nói thật to nhưng không thốt nên lời."
         },
         {
           "jp": "ケーキを作ろうとしたが、材料が足りなかった。",
           "romaji": "Keeki wo tsukurou to shita ga, zairyou ga tarinakatta.",
-          "vi": "I tried to make a cake, but I didn't have enough ingredients."
+          "vi": "Tôi định làm bánh ngọt nhưng lại không đủ nguyên liệu."
         },
         {
           "jp": "彼女は泳ごうとしたが、怖くて水に入れなかった。",
           "romaji": "Kanojo wa oyogou to shita ga, kowakute mizu ni irenakatta.",
-          "vi": "She tried to swim, but she was scared and couldn't get in the water."
+          "vi": "Cô ấy định bơi nhưng vì sợ nên không xuống nước được."
         }
       ]
     },
@@ -133,22 +133,22 @@
       "rule": "Động từ-casual + おかげで, Tính từ い + おかげで, Tính từ な + だおかげで, Danh từ + のおかげで",
       "example": "お母さんのおかげで、私は元気になりました。",
       "exampleRomaji": "Okaasan no okagede, watashi wa genki ni narimashita.",
-      "translation": "Thanks to my mother, I became healthy.",
+      "translation": "Nhờ có mẹ mà tôi đã khỏe lại.",
       "examples": [
         {
           "jp": "先生の助けのおかげで、試験に合格しました。",
           "romaji": "Sensei no tasuke no okagede, shiken ni goukaku shimashita.",
-          "vi": "Thanks to the teacher's help, I passed the exam."
+          "vi": "Nhờ có sự giúp đỡ của thầy cô mà tôi đã đỗ kỳ thi."
         },
         {
           "jp": "日本語の勉強のおかげで、この映画が理解できました。",
           "romaji": "Nihongo no benkyou no okagede, kono eiga ga rikai dekimashita.",
-          "vi": "Thanks to studying Japanese, I was able to understand this movie."
+          "vi": "Nhờ việc học tiếng Nhật mà tôi đã hiểu được bộ phim này."
         },
         {
           "jp": "晴れた天気のおかげで、ピクニックが楽しかったです。",
           "romaji": "Hareta tenki no okagede, pikunikku ga tanoshikatta desu.",
-          "vi": "Thanks to the sunny weather, the picnic was enjoyable."
+          "vi": "Nhờ thời tiết nắng đẹp mà buổi dã ngoại đã rất vui."
         }
       ]
     },
@@ -162,22 +162,22 @@
       "rule": "Động từ-ますstem + かけ",
       "example": "彼は食事を食べかけです。",
       "exampleRomaji": "Kare wa shokuji wo tabekake desu.",
-      "translation": "He is in the middle of eating his meal.",
+      "translation": "Anh ấy đang ăn dở bữa cơm.",
       "examples": [
         {
           "jp": "この本は読みかけで、まだ終わっていません。",
           "romaji": "Kono hon wa yomikake de, mada owatteimasen.",
-          "vi": "This book is partway read, and it is not yet finished."
+          "vi": "Cuốn sách này đang đọc dở, vẫn chưa đọc xong."
         },
         {
           "jp": "この部屋は掃除しかけで、まだ片づいていません。",
           "romaji": "Kono heya wa soujishikake de, mada kataduiteimasen.",
-          "vi": "This room is partway cleaned, and it's not yet tidied up."
+          "vi": "Căn phòng này đang dọn dở nên vẫn chưa gọn gàng."
         },
         {
           "jp": "プロジェクトは進行しかけで、来週には完了する予定です。",
           "romaji": "Purojekuto wa shinkoushikake de, raishuu ni wa kanryou suru yotei desu.",
-          "vi": "The project is in progress and is scheduled to be completed next week."
+          "vi": "Dự án đang được triển khai dở dang và dự kiến sẽ hoàn thành vào tuần tới."
         }
       ]
     },
@@ -191,22 +191,22 @@
       "rule": "Động từ-casual + かなあ, Tính từ い + かなあ, Tính từ な + だかなあ, Danh từ + だかなあ",
       "example": "明日晴れるかなあ。",
       "exampleRomaji": "Ashita hareru kanaa.",
-      "translation": "I wonder if it will be sunny tomorrow.",
+      "translation": "Không biết ngày mai trời có nắng không nhỉ?",
       "examples": [
         {
           "jp": "このスープ、辛いかなあ。",
           "romaji": "Kono suupu, karai kanaa.",
-          "vi": "I wonder if this soup is spicy."
+          "vi": "Không biết món súp này có cay không nhỉ?"
         },
         {
           "jp": "彼は静かだかなあ。",
           "romaji": "Kare wa shizuka da kanaa.",
-          "vi": "I wonder if he is quiet."
+          "vi": "Không biết anh ấy có trầm tính không nhỉ?"
         },
         {
           "jp": "彼女は医者だかなあ。",
           "romaji": "Kanojo wa isha da kanaa.",
-          "vi": "I wonder if she is a doctor."
+          "vi": "Không biết cô ấy có phải là bác sĩ không nhỉ?"
         }
       ]
     },
@@ -220,22 +220,22 @@
       "rule": "Động từ-ない-form + で",
       "example": "会わないでその電話をかけました。",
       "exampleRomaji": "Awanai de sono denwa wo kakemashita.",
-      "translation": "I made the phone call without meeting them.",
+      "translation": "Tôi đã gọi cuộc điện thoại đó mà không gặp mặt.",
       "examples": [
         {
           "jp": "雨が降るのを待たないで、家を出ました。",
           "romaji": "Ame ga furu no wo matanai de, ie wo demashita.",
-          "vi": "I left the house without waiting for it to rain."
+          "vi": "Tôi đã ra khỏi nhà mà không đợi trời mưa."
         },
         {
           "jp": "誰にも聞かないで、その秘密を知りました。",
           "romaji": "Dare ni mo kikanai de, sono himitsu wo shirimashita.",
-          "vi": "I found out the secret without asking anyone."
+          "vi": "Tôi đã biết được bí mật đó mà không cần hỏi ai cả."
         },
         {
           "jp": "遅れることを知らないで、駅に向かいました。",
           "romaji": "Okureru koto wo shiranai de, eki ni mukaimashita.",
-          "vi": "I headed to the station without knowing I was late."
+          "vi": "Tôi đi ra nhà ga mà không biết rằng mình sẽ bị trễ."
         }
       ]
     },
@@ -249,22 +249,22 @@
       "rule": "Danh từ (time, place, or measure) + から + Danh từ (time, place or measure) + にかけて",
       "example": "午前８時から午後５時にかけて働いています。",
       "exampleRomaji": "Gozen hachiji kara gogo goji ni kakete hataraiteru.",
-      "translation": "I work from 8 am to 5 pm.",
+      "translation": "Tôi làm việc kéo dài từ 8 giờ sáng đến 5 giờ chiều.",
       "examples": [
         {
           "jp": "この地域は、北から南にかけて狭いです。",
           "romaji": "Kono chiiki wa, kita kara minami ni kakete semai desu.",
-          "vi": "This area is narrow from north to south."
+          "vi": "Khu vực này hẹp trải dài từ bắc xuống nam."
         },
         {
           "jp": "１０歳から２０歳にかけて成長が早いです。",
           "romaji": "Jussai kara nijussai ni kakete seichou ga hayai desu.",
-          "vi": "Growth is rapid from 10 to 20 years of age."
+          "vi": "Trong giai đoạn từ 10 tuổi đến 20 tuổi, sự phát triển diễn ra rất nhanh."
         },
         {
           "jp": "今年の夏は、６月から８月にかけて雨が多かった。",
           "romaji": "Kotoshi no natsu wa, roku gatsu kara hachi gatsu ni kakete ame ga ookatta.",
-          "vi": "This summer, there was a lot of rain from June to August."
+          "vi": "Mùa hè năm nay, từ tháng 6 kéo dài đến tháng 8 có rất nhiều mưa."
         }
       ]
     },
@@ -278,22 +278,22 @@
       "rule": "Động từ-casual + かわりに, Tính từ い + かわりに, Tính từ な + だかわりに, Danh từ + だかわりに",
       "example": "映画を見るかわりに、本を読んだ。",
       "exampleRomaji": "Eiga wo miru kawari ni, hon wo yonda.",
-      "translation": "Instead of watching a movie, I read a book.",
+      "translation": "Thay vì xem phim, tôi đã đọc sách.",
       "examples": [
         {
           "jp": "お酒を飲むかわりに、水を飲んでください。",
           "romaji": "Osake wo nomu kawari ni, mizu wo nonde kudasai.",
-          "vi": "Please drink water instead of alcohol."
+          "vi": "Thay vì uống rượu, bạn hãy uống nước nhé."
         },
         {
           "jp": "犬のかわりに、猫を飼いたいです。",
           "romaji": "Inu no kawari ni, neko wo kaitai desu.",
-          "vi": "I want to keep a cat instead of a dog."
+          "vi": "Thay vì nuôi chó, tôi muốn nuôi mèo."
         },
         {
           "jp": "電車を使わないかわりに、自転車で行くことにしました。",
           "romaji": "Densha wo tsukawanai kawari ni, jitensha de iku koto ni shimashita.",
-          "vi": "I decided to go by bicycle instead of using the train."
+          "vi": "Thay vì đi tàu điện, tôi đã quyết định đi bằng xe đạp."
         }
       ]
     },
@@ -307,22 +307,22 @@
       "rule": "Động từ-past + きり, Động từ thể て + きり (less common), Danh từ + きり",
       "example": "彼は出かけたきり帰ってきません。",
       "exampleRomaji": "Kare wa dekaketa kiri kaette kimasen.",
-      "translation": "He went out and hasn't come back since.",
+      "translation": "Anh ấy kể từ lúc ra ngoài đến giờ vẫn chưa quay về.",
       "examples": [
         {
           "jp": "昨日コーヒーを飲んだきり、何も飲まなかった。",
           "romaji": "Kinou koohii wo nonda kiri, nani mo nomanakatta.",
-          "vi": "I haven't had anything to drink since the coffee I had yesterday."
+          "vi": "Kể từ sau khi uống cà phê hôm qua đến giờ, tôi chưa uống thêm gì cả."
         },
         {
           "jp": "卒業したきり、彼女に会っていません。",
           "romaji": "Sotsugyou shita kiri, kanojo ni atte imasen.",
-          "vi": "I haven't seen her since we graduated."
+          "vi": "Kể từ sau khi tốt nghiệp đến giờ, tôi chưa gặp lại cô ấy."
         },
         {
           "jp": "その映画を見たきり、もう一度見たいと思っています。",
           "romaji": "Sono eiga wo mita kiri, mou ichido mitai to omotteimasu.",
-          "vi": "I've wanted to watch that movie again ever since I saw it."
+          "vi": "Kể từ sau khi xem bộ phim đó, tôi cứ luôn muốn xem lại thêm một lần nữa."
         }
       ]
     },
@@ -336,22 +336,22 @@
       "rule": "Động từ-casual + くせに, Tính từ い + くせに, Tính từ な + な/のくせに, Danh từ + のくせに",
       "example": "彼はお金持ちのくせに、ケチです。",
       "exampleRomaji": "Kare wa okanemochi no kuse ni, kechi desu.",
-      "translation": "Even though he's rich, he's stingy.",
+      "translation": "Anh ta rõ là giàu có thế mà lại keo kiệt.",
       "examples": [
         {
           "jp": "この部屋が汚いくせに、文句を言うな。",
           "romaji": "Kono heya ga kitanai kuse ni, monku wo iu na.",
-          "vi": "Don't complain even though this room is dirty. (criticizing)"
+          "vi": "Căn phòng này đã bẩn thế rồi mà còn bày đặt phàn nàn, đừng có kêu ca nữa!"
         },
         {
           "jp": "彼は暇なくせに、手伝ってくれません。",
           "romaji": "Kare wa hima na kuse ni, tetsudatte kuremasen.",
-          "vi": "Even though he's free, he won't help me."
+          "vi": "Anh ta rõ là rảnh rỗi thế mà chẳng chịu giúp tôi."
         },
         {
           "jp": "彼女は美人なくせに、デートが続かない。",
           "romaji": "Kanojo wa bijin na kuse ni, deeto ga tsudzukanai.",
-          "vi": "Even though she's beautiful, she can't keep a date going."
+          "vi": "Cô ấy xinh đẹp là thế mà hẹn hò chẳng bao giờ bền được."
         }
       ]
     },
@@ -365,22 +365,22 @@
       "rule": "Động từ-casual + くらい, Tính từ い + くらい, Tính từ な + くらい, Danh từ + くらい",
       "example": "１０分くらい待ちましょう。",
       "exampleRomaji": "Juppun kurai machimashou.",
-      "translation": "Let's wait for about 10 minutes.",
+      "translation": "Chúng ta đợi khoảng 10 phút nhé.",
       "examples": [
         {
           "jp": "彼女はその映画を５回くらい見ました。",
           "romaji": "Kanojo wa sono eiga wo go-kai kurai mimashita.",
-          "vi": "She watched that movie about five times."
+          "vi": "Cô ấy đã xem bộ phim đó khoảng 5 lần."
         },
         {
           "jp": "その本は面白いくらい難しいです。",
           "romaji": "Sono hon wa omoshiroi kurai muzukashii desu.",
-          "vi": "That book is so difficult that it’s interesting."
+          "vi": "Cuốn sách đó khó đến mức thấy thú vị luôn."
         },
         {
           "jp": "この部屋はきれいなくらい広いです。",
           "romaji": "Kono heya wa kirei na kurai hiroi desu.",
-          "vi": "This room is spacious to the extent of being beautiful."
+          "vi": "Căn phòng này rộng đến mức trông thật đẹp mắt."
         }
       ]
     },
@@ -394,22 +394,22 @@
       "rule": "Động từ-casual (non-past) + くらい + は + Động từ-casual (negative), Tính từ (non-past) + くらい + は + Tính từ (negative)",
       "example": "週に一度くらいはジムに行かないと。",
       "exampleRomaji": "Shuu ni ichido kurai wa jimu ni ikanai to.",
-      "translation": "I have to go to the gym at least once a week.",
+      "translation": "Ít nhất mỗi tuần một lần cũng phải đến phòng tập thể hình chứ.",
       "examples": [
         {
           "jp": "毎日くらいは歯を磨かないと。",
           "romaji": "Mainichi kurai wa ha wo migakanai to.",
-          "vi": "I have to brush my teeth at least every day."
+          "vi": "Ít nhất mỗi ngày cũng phải đánh răng chứ."
         },
         {
           "jp": "この問題くらいは解決しないと。",
           "romaji": "Kono mondai kurai wa kaiketsu shinai to.",
-          "vi": "I have to solve at least this problem."
+          "vi": "Ít nhất vấn đề này cũng phải giải quyết cho xong chứ."
         },
         {
           "jp": "彼女が泣いているくらいなら慰めないと。",
           "romaji": "Kanojo ga naite iru kurai nara nagusamenai to.",
-          "vi": "If she is crying that much, I should at least try to comfort her."
+          "vi": "Nếu cô ấy khóc đến mức thế thì ít nhất cũng phải an ủi cô ấy chứ."
         }
       ]
     },
@@ -423,22 +423,22 @@
       "rule": "Danh từ + こそ, (Động từ-て + こそ)",
       "example": "今日こそ勉強しなければなりません。",
       "exampleRomaji": "Kyou koso benkyou shinakereba narimasen.",
-      "translation": "Today, of all days, I must study.",
+      "translation": "Chính hôm nay tôi nhất định phải học bài.",
       "examples": [
         {
           "jp": "あなたこそ私の一番の友達です。",
           "romaji": "Anata koso watashi no ichiban no tomodachi desu.",
-          "vi": "You are precisely my best friend."
+          "vi": "Chính bạn mới là người bạn thân nhất của tôi."
         },
         {
           "jp": "お金がないことこそ幸せの秘訣ではないか。",
           "romaji": "O-kane ga nai koto koso shiawase no hiketsu de wa nai ka.",
-          "vi": "Isn't not having money exactly the key to happiness?"
+          "vi": "Chính việc không có tiền chẳng phải là bí quyết của hạnh phúc hay sao?"
         },
         {
           "jp": "彼こそまさにプロの歌手のように歌える。",
           "romaji": "Kare koso masani puro no kashu no you ni utaeru.",
-          "vi": "He can sing precisely like a professional singer."
+          "vi": "Chính anh ấy mới thực sự hát hay như một ca sĩ chuyên nghiệp."
         }
       ]
     },
@@ -452,22 +452,22 @@
       "rule": "Động từ-Thể thông thường + こと, Động từ-phrase in Thể thông thường + こと",
       "example": "日本語を話すことができます。",
       "exampleRomaji": "Nihongo wo hanasu koto ga dekimasu.",
-      "translation": "I can speak Japanese.",
+      "translation": "Tôi có thể nói được tiếng Nhật.",
       "examples": [
         {
           "jp": "毎日運動することは健康に良いです。",
           "romaji": "Mainichi undou suru koto wa kenkou ni ii desu.",
-          "vi": "Exercising every day is good for your health."
+          "vi": "Việc tập thể dục mỗi ngày rất tốt cho sức khỏe."
         },
         {
           "jp": "彼はピアノを弾くことが大好きです。",
           "romaji": "Kare wa piano wo hiku koto ga daisuki desu.",
-          "vi": "He loves to play the piano."
+          "vi": "Anh ấy rất thích chơi đàn dương cầm."
         },
         {
           "jp": "映画を見ることに時間を使いたくない。",
           "romaji": "Eiga wo miru koto ni jikan wo tsukai takunai.",
-          "vi": "I don't want to spend time watching movies."
+          "vi": "Tôi không muốn tốn thời gian vào việc xem phim."
         }
       ]
     },
@@ -481,22 +481,22 @@
       "rule": "Động từ-ますstem + ことだ, Tính từ い + ことだ, Tính từ な + なことだ, Danh từ + のことだ",
       "example": "毎日運動することだ。",
       "exampleRomaji": "Mainichi undou suru koto da.",
-      "translation": "You should exercise every day.",
+      "translation": "Bạn nên tập thể dục mỗi ngày.",
       "examples": [
         {
           "jp": "健康のために、野菜をたくさん食べることだ。",
           "romaji": "Kenkou no tame ni, yasai wo takusan taberu koto da.",
-          "vi": "For your health, you should eat lots of vegetables."
+          "vi": "Vì sức khỏe, bạn nên ăn thật nhiều rau."
         },
         {
           "jp": "勉強しているとき、静かな場所を選ぶことだ。",
           "romaji": "Benkyou shiteiru toki, shizuka na basho wo erabu koto da.",
-          "vi": "When studying, you should choose a quiet place."
+          "vi": "Khi học bài, bạn nên chọn một nơi yên tĩnh."
         },
         {
           "jp": "辞書を使って、新しい言葉を覚えることだ。",
           "romaji": "Jisho wo tsukatte, atarashii kotoba wo oboeru koto da.",
-          "vi": "You should use a dictionary to learn new words."
+          "vi": "Bạn nên dùng từ điển để ghi nhớ các từ mới."
         }
       ]
     },
@@ -510,22 +510,22 @@
       "rule": "Động từ-casual + ことにしている",
       "example": "毎日運動することにしている。",
       "exampleRomaji": "Mainichi undou suru koto ni shite iru.",
-      "translation": "I make it a rule to exercise every day.",
+      "translation": "Tôi luôn duy trì thói quen tập thể dục mỗi ngày.",
       "examples": [
         {
           "jp": "夜遅くまで働かないことにしている。",
           "romaji": "Yoru osoku made hatarakanai koto ni shite iru.",
-          "vi": "I make it a rule not to work late into the night."
+          "vi": "Tôi tự đặt ra nguyên tắc không làm việc đến tận khuya."
         },
         {
           "jp": "食事の後、歯を磨くことにしている。",
           "romaji": "Shokuji no ato, ha wo migaku koto ni shite iru.",
-          "vi": "I always make sure to brush my teeth after meals."
+          "vi": "Tôi luôn giữ thói quen đánh răng sau mỗi bữa ăn."
         },
         {
           "jp": "会議には必ず10分前に着くことにしている。",
           "romaji": "Kaigi ni wa kanarazu juppun mae ni tsuku koto ni shite iru.",
-          "vi": "I always make sure to arrive 10 minutes early for meetings."
+          "vi": "Tôi luôn tự quy định nhất định phải có mặt trước cuộc họp 10 phút."
         }
       ]
     },
@@ -539,22 +539,22 @@
       "rule": "Động từ-Thể từ điển + ことになっている",
       "example": "この会社では、20時には仕事を終えることになっている。",
       "exampleRomaji": "Kono kaisha de wa, 20-ji ni shigoto o oeru koto ni natte iru.",
-      "translation": "In this company, it is decided that work will end at 8 pm.",
+      "translation": "Ở công ty này, theo quy định thì công việc sẽ kết thúc vào lúc 20 giờ.",
       "examples": [
         {
           "jp": "日本では、18歳以上の人が選挙に投票することになっている。",
           "romaji": "Nihon de wa, 18-sai ijou no hito ga senkyo ni touhyou suru koto ni natte iru.",
-          "vi": "In Japan, it is decided that people 18 years old and above will vote in elections."
+          "vi": "Ở Nhật Bản, theo quy định thì người từ 18 tuổi trở lên sẽ đi bỏ phiếu bầu cử."
         },
         {
           "jp": "学校では、制服を着ることになっている。",
           "romaji": "Gakkou de wa, seifuku o kiru koto ni natte iru.",
-          "vi": "At school, it is decided that students will wear uniforms."
+          "vi": "Ở trường học, theo quy định học sinh phải mặc đồng phục."
         },
         {
           "jp": "田中さんが今回のプロジェクトリーダーになることになっている。",
           "romaji": "Tanaka-san ga konkai no purojekuto riidaa ni naru koto ni natte iru.",
-          "vi": "It is decided that Tanaka will be the project leader this time."
+          "vi": "Theo quyết định, anh Tanaka sẽ là trưởng nhóm dự án lần này."
         }
       ]
     },
@@ -568,22 +568,22 @@
       "rule": "Động từ-casual + ことは + が, Tính từ い + ことは + が, Tính từ な + だ + ことは + が, Danh từ + だ + ことは + が",
       "example": "この映画は面白いことは面白いが、ちょっと長すぎる。",
       "exampleRomaji": "Kono eiga wa omoshiroi koto wa omoshiroi ga, chotto naga-sugiru.",
-      "translation": "This movie may be interesting, but it is a bit too long.",
+      "translation": "Bộ phim này hay thì đúng là hay thật, nhưng mà hơi dài quá.",
       "examples": [
         {
           "jp": "彼は親切なことは親切だが、少し無口だ。",
           "romaji": "Kare wa shinsetsu na koto wa shinsetsu da ga, sukoshi mukuchi da.",
-          "vi": "He may be kind, but he is a bit quiet."
+          "vi": "Anh ấy tốt bụng thì đúng là tốt bụng thật, nhưng hơi ít nói một chút."
         },
         {
           "jp": "このゲームは難しいことは難しいが、やめられない。",
           "romaji": "Kono geemu wa muzukashii koto wa muzukashii ga, yamerarenai.",
-          "vi": "This game may be difficult, but I can't stop playing."
+          "vi": "Trò chơi này khó thì đúng là khó thật, nhưng mà tôi không thể dừng chơi được."
         },
         {
           "jp": "彼女は美しいことは美しいが、ちょっと高飛車だ。",
           "romaji": "Kanojo wa utsukushii koto wa utsukushii ga, chotto koubisha da.",
-          "vi": "She may be beautiful, but she is a bit arrogant."
+          "vi": "Cô ấy đẹp thì đúng là đẹp thật, nhưng lại hơi kiêu ngạo một chút."
         }
       ]
     },
@@ -597,22 +597,22 @@
       "rule": "Động từ-Thể từ điển + ことはない, Tính từ い + ことはない, Tính từ な + であることはない, Danh từ + であることはない",
       "example": "お金があるから、無理に貯金することはない。",
       "exampleRomaji": "Okane ga aru kara, muri ni chokin suru koto wa nai.",
-      "translation": "Since I have enough money, there's no need to force myself to save.",
+      "translation": "Vì đã có tiền rồi nên không cần phải cố ép mình tiết kiệm đâu.",
       "examples": [
         {
           "jp": "この本は簡単だから、辞書を使うことはない。",
           "romaji": "Kono hon wa kantan dakara, jisho wo tsukau koto wa nai.",
-          "vi": "Since this book is easy, there's no need to use a dictionary."
+          "vi": "Cuốn sách này đơn giản nên không cần thiết phải dùng từ điển đâu."
         },
         {
           "jp": "彼女は海外旅行に行きたくなければ、行くことはない。",
           "romaji": "Kanojo wa kaigai ryokou ni ikitakunakereba, iku koto wa nai.",
-          "vi": "If she doesn't want to go on an overseas trip, she doesn't have to go."
+          "vi": "Nếu cô ấy không muốn đi du lịch nước ngoài thì không cần phải đi đâu."
         },
         {
           "jp": "寒くなければ、コートを着ることはない。",
           "romaji": "Samukunakereba, kooto wo kiru koto wa nai.",
-          "vi": "If it's not cold, there's no need to wear a coat."
+          "vi": "Nếu trời không lạnh thì không cần phải mặc áo khoác đâu."
         }
       ]
     },
@@ -626,22 +626,22 @@
       "rule": "Tính từ い (drop い) + さ, Tính từ な + さ",
       "example": "この料理は辛さが強い。",
       "exampleRomaji": "Kono ryouri wa karasa ga tsuyoi.",
-      "translation": "The spiciness of this dish is strong.",
+      "translation": "Món ăn này có độ cay rất mạnh.",
       "examples": [
         {
           "jp": "彼女の美しさは皆に憧れられる。",
           "romaji": "Kanojo no utsukushisa wa mina ni akogarerareru.",
-          "vi": "Her beauty is admired by everyone."
+          "vi": "Vẻ đẹp của cô ấy được tất cả mọi người ngưỡng mộ."
         },
         {
           "jp": "山田さんの親切さで、困っている人を助けてくれる。",
           "romaji": "Yamada-san no shinsetsusa de, komatte iru hito wo tasukete kureru.",
-          "vi": "Yamada-san's kindness helps people in trouble."
+          "vi": "Nhờ sự tốt bụng của mình, anh Yamada luôn giúp đỡ những người đang gặp khó khăn."
         },
         {
           "jp": "この部屋の広さは十分だと思う。",
           "romaji": "Kono heya no hirosa wa juubun da to omou.",
-          "vi": "I think the size of this room is enough."
+          "vi": "Tôi nghĩ độ rộng của căn phòng này là đủ rồi."
         }
       ]
     },
@@ -655,22 +655,22 @@
       "rule": "Danh từ + さえ, Động từ-casual + さえ, Tính từ い + さえ, Tính từ な + でさえ",
       "example": "お金さえあれば、世界中を旅行できる。",
       "exampleRomaji": "Okane sae areba, sekaijuu wo ryokou dekiru.",
-      "translation": "If only I have money, I can travel around the world.",
+      "translation": "Chỉ cần có tiền thôi là có thể đi du lịch khắp thế giới.",
       "examples": [
         {
           "jp": "彼は英語さえ話せれば、その仕事ができるだろう。",
           "romaji": "Kare wa eigo sae hanasereba, sono shigoto ga dekiru darou.",
-          "vi": "As long as he can speak English, he can do that job."
+          "vi": "Chỉ cần anh ấy nói được tiếng Anh thôi là chắc chắn có thể làm được công việc đó."
         },
         {
           "jp": "彼女は頭がいいだけでなく、運動も上手だ。テニスさえできる。",
           "romaji": "Kanojo wa atama ga ii dake denaku, undou mo jouzu da. Tenisu sae dekiru.",
-          "vi": "Not only is she smart, she is also good at sports. She can even play tennis."
+          "vi": "Cô ấy không chỉ thông minh mà còn giỏi thể thao nữa. Ngay cả quần vợt cô ấy cũng chơi được."
         },
         {
           "jp": "明るい場所で本を読むのが好きだ。部屋の電気さえつけなくても大丈夫だ。",
           "romaji": "Akarui basho de hon wo yomu no ga suki da. Heya no denki sae tsukenakute mo daijoubu da.",
-          "vi": "I like reading books in bright places. I'm fine even if I don't turn on the room light."
+          "vi": "Tôi thích đọc sách ở nơi sáng sủa. Ngay cả khi không bật đèn phòng cũng không sao."
         }
       ]
     },
@@ -684,22 +684,22 @@
       "rule": "Động từ-casual + しかない, Tính từ い + しかない, Tính từ な + しかない, Danh từ + しかない",
       "example": "この問題を解決する方法は一つしかない。",
       "exampleRomaji": "Kono mondai wo kaiketsu suru houhou wa hitotsu shika nai.",
-      "translation": "There is only one way to solve this problem.",
+      "translation": "Chỉ có duy nhất một cách để giải quyết vấn đề này.",
       "examples": [
         {
           "jp": "彼が出て行ったら、泣くしかない。",
           "romaji": "Kare ga dete ittara, naku shika nai.",
-          "vi": "If he leaves, there's nothing else to do but cry."
+          "vi": "Nếu anh ấy bỏ đi, tôi chỉ còn biết khóc mà thôi."
         },
         {
           "jp": "彼女にはあと一月しかない。",
           "romaji": "Kanojo ni wa ato ichigatsu shika nai.",
-          "vi": "She has only one month left."
+          "vi": "Cô ấy chỉ còn lại một tháng nữa thôi."
         },
         {
           "jp": "僕には君を信じるしかない。",
           "romaji": "Boku ni wa kimi wo shinjiru shika nai.",
-          "vi": "I have no choice but to trust you."
+          "vi": "Tôi chẳng còn cách nào khác ngoài việc tin tưởng bạn."
         }
       ]
     },
@@ -713,22 +713,22 @@
       "rule": "すこしも + Động từ-negative",
       "example": "彼はすこしも悲しそうに見えません。",
       "exampleRomaji": "Kare wa sukoshimo kanashisou ni miemasen.",
-      "translation": "He doesn't look sad at all.",
+      "translation": "Anh ấy trông không có vẻ gì là buồn một chút nào cả.",
       "examples": [
         {
           "jp": "この部屋はすこしも寒くない。",
           "romaji": "Kono heya wa sukoshimo samukunai.",
-          "vi": "This room is not cold at all."
+          "vi": "Căn phòng này không lạnh một chút nào."
         },
         {
           "jp": "彼女はすこしも心配していない。",
           "romaji": "Kanojo wa sukoshimo shinpai shite inai.",
-          "vi": "She is not worried at all."
+          "vi": "Cô ấy không lo lắng một chút nào cả."
         },
         {
           "jp": "まったく知らない人と話すのは怖い。",
           "romaji": "Mattaku shiranai hito to hanasu no wa kowai.",
-          "vi": "It's scary to talk to someone I don't know at all."
+          "vi": "Nói chuyện với người hoàn toàn không quen biết thật đáng sợ."
         }
       ]
     },
@@ -742,22 +742,22 @@
       "rule": "Động từ-ない form (Remove ない) + ずに",
       "example": "彼は笑わずに話を聞いていました。",
       "exampleRomaji": "Kare wa warawazu ni hanashi wo kiiteimashita.",
-      "translation": "He was listening to the story without laughing.",
+      "translation": "Anh ấy lắng nghe câu chuyện mà không hề cười.",
       "examples": [
         {
           "jp": "食べずに寝るのは良くないです。",
           "romaji": "Tabezu ni neru no wa yokunai desu.",
-          "vi": "It's not good to go to bed without eating."
+          "vi": "Đi ngủ mà không ăn gì thì không tốt đâu."
         },
         {
           "jp": "コーヒーを飲まずに仕事を始めました。",
           "romaji": "Koohii wo nomazu ni shigoto wo hajimemashita.",
-          "vi": "I started working without drinking coffee."
+          "vi": "Tôi đã bắt đầu làm việc mà không uống cà phê."
         },
         {
           "jp": "誰にも言わずに出かけました。",
           "romaji": "Dare ni mo iwazu ni dekakemashita.",
-          "vi": "I went out without telling anyone."
+          "vi": "Tôi đã đi ra ngoài mà không nói với ai cả."
         }
       ]
     },
@@ -771,22 +771,22 @@
       "rule": "Động từ-casual + せいで, Tính từ い + せいで, Tính từ な + なせいで, Danh từ + のせいで",
       "example": "雨のせいで試合が中止になりました。",
       "exampleRomaji": "Ame no sei de shiai ga chuushi ni narimashita.",
-      "translation": "The game was cancelled because of the rain.",
+      "translation": "Tại vì trời mưa nên trận đấu đã bị hủy.",
       "examples": [
         {
           "jp": "彼の遅刻のせいで、みんな待たされました。",
           "romaji": "Kare no chikoku no sei de, minna matasaremashita.",
-          "vi": "Everyone had to wait because of his lateness."
+          "vi": "Tại vì anh ấy đến muộn nên mọi người đều bị bắt phải chờ."
         },
         {
           "jp": "病気のせいで休日が台無しになった。",
           "romaji": "Byouki no sei de kyuujitsu ga dainashi ni natta.",
-          "vi": "My holiday was ruined due to illness."
+          "vi": "Tại vì bị ốm nên ngày nghỉ của tôi bị hỏng bét hết cả."
         },
         {
           "jp": "仕事が忙しくて寝不足なせいで、集中できない。",
           "romaji": "Shigoto ga isogashikute nebusoku na sei de, shuuchuu dekinai.",
-          "vi": "I can't concentrate because I'm sleep-deprived due to busy work."
+          "vi": "Tại vì công việc bận rộn dẫn đến thiếu ngủ nên tôi không thể tập trung được."
         }
       ]
     },
@@ -800,22 +800,22 @@
       "rule": "Động từ-causative (させ) + て + ください",
       "example": "もう一度説明させてください。",
       "exampleRomaji": "Mou ichido setsumei sasete kudasai.",
-      "translation": "Please let me explain it once more.",
+      "translation": "Xin hãy cho phép tôi giải thích lại một lần nữa.",
       "examples": [
         {
           "jp": "帰らせてください。",
           "romaji": "Kaerasete kudasai.",
-          "vi": "Please let me go home."
+          "vi": "Xin hãy cho phép tôi về nhà."
         },
         {
           "jp": "その本を見せてください。",
           "romaji": "Sono hon o misete kudasai.",
-          "vi": "Please let me see that book."
+          "vi": "Xin hãy cho tôi xem cuốn sách đó."
         },
         {
           "jp": "ここで待たせてください。",
           "romaji": "Koko de matasete kudasai.",
-          "vi": "Please let me wait here."
+          "vi": "Xin hãy cho tôi đợi ở đây."
         }
       ]
     },
@@ -829,22 +829,22 @@
       "rule": "câu/phrase 1 + そのために + câu/phrase 2",
       "example": "試験に合格するために、毎日勉強しています。そのために、早く寝て早く起きるようにしています。",
       "exampleRomaji": "Shiken ni goukaku suru tame ni, mainichi benkyou shiteimasu. Sono tame ni, hayaku nete hayaku okiru you ni shiteimasu.",
-      "translation": "I study every day to pass the exam. For that reason, I go to bed early and wake up early.",
+      "translation": "Để đỗ kỳ thi, tôi đang học bài mỗi ngày. Vì mục đích đó, tôi cố gắng đi ngủ sớm và dậy sớm.",
       "examples": [
         {
           "jp": "健康的な生活を送りたい。そのために、ジムに通って運動しています。",
           "romaji": "Kenkouteki na seikatsu wo okuritai. Sono tame ni, jimu ni kayotte undou shiteimasu.",
-          "vi": "I want to lead a healthy lifestyle. For that reason, I go to the gym and exercise."
+          "vi": "Tôi muốn sống một cuộc sống lành mạnh. Vì mục đích đó, tôi thường xuyên đến phòng tập để rèn luyện thể chất."
         },
         {
           "jp": "環境を守るために、リサイクルに取り組んでいます。そのために、ゴミを分別して捨てています。",
           "romaji": "Kankyou wo mamoru tame ni, risaikuru ni torikundeimasu. Sono tame ni, gomi wo bunbetsu shite suteteimasu.",
-          "vi": "I'm working on recycling to protect the environment. Therefore, I separate and dispose of trash properly."
+          "vi": "Để bảo vệ môi trường, tôi đang tích cực tái chế. Do đó, tôi phân loại rác cẩn thận rồi mới vứt."
         },
         {
           "jp": "新しい仕事を見つけたい。そのために、履歴書を書いて応募しています。",
           "romaji": "Atarashii shigoto wo mitsuketai. Sono tame ni, rirekisho wo kaite oubo shiteimasu.",
-          "vi": "I want to find a new job. So, I'm writing my resume and applying."
+          "vi": "Tôi muốn tìm một công việc mới. Vì mục đích đó, tôi đang viết sơ yếu lý lịch và nộp đơn ứng tuyển."
         }
       ]
     },
@@ -858,22 +858,22 @@
       "rule": "Situation/ACTION 1 + その結果 + RESULT",
       "example": "彼女は毎日練習した。その結果、試合に勝った。",
       "exampleRomaji": "Kanojo wa mainichi renshuu shita. Sono kekka, shiai ni katta.",
-      "translation": "She practiced every day. As a result, she won the match.",
+      "translation": "Cô ấy đã luyện tập mỗi ngày. Kết quả là cô ấy đã chiến thắng trận đấu.",
       "examples": [
         {
           "jp": "会社が倒産した。その結果、彼は仕事を失った。",
           "romaji": "Kaisha ga tousan shita. Sono kekka, kare wa shigoto wo ushinatta.",
-          "vi": "The company went bankrupt. As a result, he lost his job."
+          "vi": "Công ty phá sản. Kết quả là anh ấy bị mất việc."
         },
         {
           "jp": "私たちは遅刻した。その結果、電車に乗れなかった。",
           "romaji": "Watashitachi wa chikoku shita. Sono kekka, densha ni norenakatta.",
-          "vi": "We were late. As a result, we couldn't catch the train."
+          "vi": "Chúng tôi đã bị trễ giờ. Kết quả là không kịp lên tàu điện."
         },
         {
           "jp": "彼は勉強を怠った。その結果、試験に落ちた。",
           "romaji": "Kare wa benkyou wo okotatta. Sono kekka, shiken ni ochita.",
-          "vi": "He neglected his studies. As a result, he failed the exam."
+          "vi": "Anh ấy lơ là việc học. Kết quả là anh ấy đã trượt kỳ thi."
         }
       ]
     },
@@ -887,22 +887,22 @@
       "rule": "Item1 + それと + Item2",
       "example": "買い物に行くつもりです。それと、郵便局にも行かなくては。",
       "exampleRomaji": "Kaimono ni iku tsumori desu. Sore to, yuubinkyoku ni mo ikanakute wa.",
-      "translation": "I plan to go shopping, and I also have to go to the post office.",
+      "translation": "Tôi dự định đi mua sắm. Với lại, tôi cũng phải ghé qua bưu điện nữa.",
       "examples": [
         {
           "jp": "今日はタコスを作りました。それと、サラダも作りました。",
           "romaji": "Kyou wa takosu wo tsukurimashita. Sore to, sarada mo tsukurimashita.",
-          "vi": "Today, I made tacos, and I also made a salad."
+          "vi": "Hôm nay tôi đã làm bánh taco. Ngoài ra, tôi còn làm thêm món rau trộn nữa."
         },
         {
           "jp": "出かける前に、部屋を掃除してください。それと、ゴミを捨ててください。",
           "romaji": "Dekakeru mae ni, heya wo souji shite kudasai. Sore to, gomi wo sutete kudasai.",
-          "vi": "Please clean the room before you go out, and also throw away the trash."
+          "vi": "Trước khi ra ngoài, bạn hãy dọn dẹp phòng nhé. Với lại, nhớ vứt rác nữa nhé."
         },
         {
           "jp": "彼はフランス語が話せます。それと、スペイン語も話せます。",
           "romaji": "Kare wa furansugo ga hanasemasu. Sore to, supeingo mo hanasemasu.",
-          "vi": "He can speak French, and he can also speak Spanish."
+          "vi": "Anh ấy có thể nói tiếng Pháp. Ngoài ra, anh ấy còn nói được cả tiếng Tây Ban Nha nữa."
         }
       ]
     },
@@ -916,22 +916,22 @@
       "rule": "Động từ-casual + ？それとも + Động từ-casual + ？, etc.",
       "example": "コーヒーを飲む？それとも紅茶を飲む？",
       "exampleRomaji": "Koohii o nomu? Sore tomo koucha o nomu?",
-      "translation": "Do you want to drink coffee? Or tea?",
+      "translation": "Cậu uống cà phê nhé? Hay là uống hồng trà?",
       "examples": [
         {
           "jp": "この映画は面白い？それともつまらない？",
           "romaji": "Kono eiga wa omoshiroi? Sore tomo tsumaranai?",
-          "vi": "Is this movie interesting? Or is it boring?"
+          "vi": "Bộ phim này hay không? Hay là chán?"
         },
         {
           "jp": "彼は日本人だ？それとも外国人だ？",
           "romaji": "Kare wa nihonjin da? Sore tomo gaikokujin da?",
-          "vi": "Is he Japanese? Or is he a foreigner?"
+          "vi": "Anh ấy là người Nhật à? Hay là người nước ngoài?"
         },
         {
           "jp": "寿司を食べに行く？それともラーメンを食べに行く？",
           "romaji": "Sushi o tabe ni iku? Sore tomo raamen o tabe ni iku?",
-          "vi": "Are we going to eat sushi? Or are we going to eat ramen?"
+          "vi": "Chúng ta đi ăn sushi nhé? Hay là đi ăn mì ramen?"
         }
       ]
     },
@@ -945,22 +945,22 @@
       "rule": "Danh từ/Quantity + だけ + しか + Negative Động từ",
       "example": "今日は1時間だけしか勉強できなかった。",
       "exampleRomaji": "Kyou wa ichijikan dake shika benkyou dekinakatta.",
-      "translation": "Today, I could study for only one hour.",
+      "translation": "Hôm nay tôi chỉ học được vỏn vẹn có 1 tiếng đồng hồ.",
       "examples": [
         {
           "jp": "彼はカレーだけしか食べない。",
           "romaji": "Kare wa karee dake shika tabenai.",
-          "vi": "He eats only curry."
+          "vi": "Anh ấy chỉ ăn duy nhất món cà ri thôi."
         },
         {
           "jp": "田中さんは5人だけしか招待しなかった。",
           "romaji": "Tanaka-san wa gonin dake shika shoutai shinakatta.",
-          "vi": "Tanaka only invited five people."
+          "vi": "Anh Tanaka chỉ mời duy nhất có 5 người thôi."
         },
         {
           "jp": "あのレストランでは野菜だけしか売っていない。",
           "romaji": "Ano resutoran de wa yasai dake shika utte inai.",
-          "vi": "That restaurant sells only vegetables."
+          "vi": "Nhà hàng kia chỉ bán duy nhất các món rau thôi."
         }
       ]
     },
@@ -974,22 +974,22 @@
       "rule": "câu 1 + だけど + câu 2, or câu 1 + 。だけど、câu 2",
       "example": "試験に合格したけど、まだ勉強しなければならない。",
       "exampleRomaji": "Shiken ni goukaku shita kedo, mada benkyou shinakereba naranai.",
-      "translation": "I passed the exam, but I still have to study.",
+      "translation": "Tôi đã đỗ kỳ thi rồi nhưng mà vẫn còn phải học tiếp.",
       "examples": [
         {
           "jp": "この部屋は広いけど、家賃が高いです。",
           "romaji": "Kono heya wa hiroi kedo, yachin ga takai desu.",
-          "vi": "This room is spacious, but the rent is high."
+          "vi": "Căn phòng này rộng nhưng mà tiền thuê nhà đắt."
         },
         {
           "jp": "彼は優しいけど、時々厳しいです。",
           "romaji": "Kare wa yasashii kedo, tokidoki kibishii desu.",
-          "vi": "He is kind, but sometimes strict."
+          "vi": "Anh ấy hiền lành nhưng mà thỉnh thoảng cũng nghiêm khắc."
         },
         {
           "jp": "朝ごはんは作りたいけど、時間がない。",
           "romaji": "Asagohan wa tsukuritai kedo, jikan ga nai.",
-          "vi": "I want to make breakfast, but there's no time."
+          "vi": "Tôi muốn tự nấu bữa sáng nhưng mà lại không có thời gian."
         }
       ]
     },
@@ -1003,22 +1003,22 @@
       "rule": "Động từ-stem + たて",
       "example": "このパンは焼きたてで、まだ温かいです。",
       "exampleRomaji": "Kono pan wa yakitate de, mada atatakai desu.",
-      "translation": "This bread is freshly baked and still warm.",
+      "translation": "Bánh mì này vừa mới nướng xong nên vẫn còn ấm.",
       "examples": [
         {
           "jp": "作りたてのお弁当が美味しい。",
           "romaji": "Tsukuritate no obentou ga oishii.",
-          "vi": "A freshly made bento is delicious."
+          "vi": "Cơm hộp vừa mới làm xong ăn rất ngon."
         },
         {
           "jp": "洗いたてのシャツはいい匂いがする。",
           "romaji": "Araitate no shatsu wa ii nioi ga suru.",
-          "vi": "Freshly washed shirts smell nice."
+          "vi": "Áo sơ mi vừa mới giặt xong có mùi thơm dễ chịu."
         },
         {
           "jp": "彼女は切りたての野菜をサラダに入れました。",
           "romaji": "Kanojo wa kiritate no yasai wo sarada ni iremashita.",
-          "vi": "She added freshly cut vegetables to the salad."
+          "vi": "Cô ấy đã cho rau vừa mới thái xong vào món rau trộn."
         }
       ]
     },
@@ -1032,22 +1032,22 @@
       "rule": "たとえ + Động từ-casual + ても, たとえ + Tính từ い + くても, たとえ + Tính từ な + であっても, たとえ + Danh từ + であっても",
       "example": "たとえ雨が降っても、出かけましょう。",
       "exampleRomaji": "Tatoe ame ga futte mo, dekakemashou.",
-      "translation": "Even if it rains, let's go out.",
+      "translation": "Cho dù trời có mưa đi nữa, chúng ta vẫn cứ ra ngoài nhé.",
       "examples": [
         {
           "jp": "たとえ彼が怒っても、本当のことを言いましょう。",
           "romaji": "Tatoe kare ga okotte mo, hontou no koto wo iimashou.",
-          "vi": "Even if he gets angry, let's tell the truth."
+          "vi": "Cho dù anh ấy có giận đi nữa, hãy cứ nói ra sự thật."
         },
         {
           "jp": "たとえ寒くても、散歩に行きたい。",
           "romaji": "Tatoe samukute mo, sanpo ni ikitai.",
-          "vi": "Even if it's cold, I want to go for a walk."
+          "vi": "Cho dù trời có lạnh đi nữa, tôi vẫn muốn đi dạo."
         },
         {
           "jp": "たとえ彼が有名であっても、彼には興味がありません。",
           "romaji": "Tatoe kare ga yuumei de attemo, kare ni wa kyoumi ga arimasen.",
-          "vi": "Even if he's famous, I'm not interested in him."
+          "vi": "Cho dù anh ấy có nổi tiếng đi nữa, tôi cũng không có hứng thú với anh ấy."
         }
       ]
     },
@@ -1061,22 +1061,22 @@
       "rule": "Động từ-た form + ところ",
       "example": "宿題をしたところ、先生からもう一つ課題が出された。",
       "exampleRomaji": "Shukudai wo shita tokoro, sensei kara mou hitotsu kadai ga dasareta.",
-      "translation": "Just when I finished my homework, the teacher gave us another assignment.",
+      "translation": "Vừa làm xong bài tập về nhà thì giáo viên lại giao thêm một bài tập nữa.",
       "examples": [
         {
           "jp": "友達に会ったところ、彼が海外に行くと言った。",
           "romaji": "Tomodachi ni atta tokoro, kare ga kaigai ni iku to itta.",
-          "vi": "Upon meeting my friend, he told me he's going abroad."
+          "vi": "Khi gặp bạn thì cậu ấy nói rằng mình sắp đi nước ngoài."
         },
         {
           "jp": "食事を食べ終わったところ、電話がかかってきた。",
           "romaji": "Shokuji wo tabeowatta tokoro, denwa ga kakatte kita.",
-          "vi": "Just when I finished eating, I got a phone call."
+          "vi": "Vừa ăn cơm xong thì có điện thoại gọi đến."
         },
         {
           "jp": "机を整理したところ、忘れていたメモが見つかった。",
           "romaji": "Tsukue wo seiri shita tokoro, wasureteita memo ga mitsukatta.",
-          "vi": "After organizing my desk, I found a memo I had forgotten about."
+          "vi": "Khi dọn dẹp bàn học thì tôi tìm thấy tờ giấy ghi chú đã quên bẵng đi."
         }
       ]
     },
@@ -1090,22 +1090,22 @@
       "rule": "Động từ-た form + とたん",
       "example": "ドアを開けたとたん、猫が逃げ出した。",
       "exampleRomaji": "Doa wo aketa totan, neko ga nigedashita.",
-      "translation": "As soon as I opened the door, the cat ran away.",
+      "translation": "Ngay khoảnh khắc tôi vừa mở cửa, con mèo đã chạy vọt ra ngoài.",
       "examples": [
         {
           "jp": "電話をかけたとたん、電池が切れた。",
           "romaji": "Denwa wo kaketa totan, denchi ga kireta.",
-          "vi": "The moment I made the phone call, the battery died."
+          "vi": "Ngay lúc tôi vừa gọi điện thì điện thoại hết pin."
         },
         {
           "jp": "雨が降り始めたとたん、みんなが傘をさした。",
           "romaji": "Ame ga furihajimeta totan, minna ga kasa wo sashita.",
-          "vi": "The instant it started raining, everyone put up their umbrellas."
+          "vi": "Trời vừa mới bắt đầu đổ mưa là mọi người lập tức bung ô ra."
         },
         {
           "jp": "彼に会ったとたん、彼の笑顔が消えた。",
           "romaji": "Kare ni atta totan, kare no egao ga kieta.",
-          "vi": "As soon as he met me, his smile disappeared."
+          "vi": "Ngay khoảnh khắc tôi vừa gặp anh ấy, nụ cười trên khuôn mặt anh ấy liền vụt tắt."
         }
       ]
     },
@@ -1119,22 +1119,22 @@
       "rule": "Động từ-Thể từ điển + たびに, Danh từ + のたびに",
       "example": "彼女に会うたびに、心が弾む。",
       "exampleRomaji": "Kanojo ni au tabi ni, kokoro ga hazumu.",
-      "translation": "Every time I meet her, my heart leaps.",
+      "translation": "Mỗi lần gặp cô ấy, lòng tôi lại rộn ràng phấn chấn.",
       "examples": [
         {
           "jp": "雨が降るたびに、懐かしい思い出がよみがえる。",
           "romaji": "Ame ga furu tabi ni, natsukashii omoide ga yomigaeru.",
-          "vi": "Whenever it rains, nostalgic memories come back."
+          "vi": "Mỗi khi trời mưa, những kỷ niệm xưa cũ lại ùa về."
         },
         {
           "jp": "この歌を聴くたびに、幸せな気分になる。",
           "romaji": "Kono uta wo kiku tabi ni, shiawase na kibun ni naru.",
-          "vi": "Every time I listen to this song, I feel happy."
+          "vi": "Mỗi khi nghe bài hát này, tôi lại cảm thấy thật hạnh phúc."
         },
         {
           "jp": "家に帰るたびに、猫が出迎えてくれる。",
           "romaji": "Ie ni kaeru tabi ni, neko ga demukaete kureru.",
-          "vi": "Every time I return home, the cat greets me."
+          "vi": "Cứ mỗi lần tôi về nhà, con mèo lại ra đón."
         }
       ]
     },
@@ -1148,22 +1148,22 @@
       "rule": "Động từ-casual + んだものだ, Tính từ い + んだものだ, Tính từ な + なんだものだ, Danh từ + なんだものだ (often with から as んだものだから)",
       "example": "疲れたんだものだから、休みたい。",
       "exampleRomaji": "Tsukareta n da mono da kara, yasumitai.",
-      "translation": "I want to rest because I'm tired.",
+      "translation": "Tại tôi mệt rồi mà, nên tôi muốn nghỉ ngơi.",
       "examples": [
         {
           "jp": "お腹が空いたんだものだから、何か食べたい。",
           "romaji": "Onaka ga suita n da mono da kara, nanika tabetai.",
-          "vi": "I want to eat something because I'm hungry."
+          "vi": "Tại tôi đói bụng rồi mà, nên muốn ăn cái gì đó."
         },
         {
           "jp": "忙しいんだものだから、来られない。",
           "romaji": "Isogashii n da mono da kara, korarenai.",
-          "vi": "I can't come because I'm busy."
+          "vi": "Tại tôi bận quá mà, nên không thể đến được."
         },
         {
           "jp": "彼は親切なんだものだから、誰も彼が好きだ。",
           "romaji": "Kare wa shinsetsu na n da mono da kara, dare mo kare ga suki da.",
-          "vi": "Everyone likes him because he is kind."
+          "vi": "Tại anh ấy tốt bụng quá mà, nên ai cũng quý anh ấy."
         }
       ]
     },
@@ -1177,22 +1177,22 @@
       "rule": "Động từ-て/で form → ちゃった/じゃった (e.g. 食べてしまった → 食べちゃった)",
       "example": "忘れ物をしちゃった。",
       "exampleRomaji": "Wasuremono o shichatta.",
-      "translation": "I accidentally left something behind.",
+      "translation": "Tôi lỡ để quên đồ mất rồi.",
       "examples": [
         {
           "jp": "寝坊して遅刻しちゃった。",
           "romaji": "Nebou shite chikoku shichatta.",
-          "vi": "I overslept and ended up being late."
+          "vi": "Tôi ngủ quên nên lỡ bị trễ mất rồi."
         },
         {
           "jp": "ケーキを全部食べちゃった。",
           "romaji": "Keeki o zenbu tabechatta.",
-          "vi": "I ended up eating the whole cake."
+          "vi": "Tôi lỡ ăn sạch cả cái bánh ngọt mất rồi."
         },
         {
           "jp": "言わないつもりだったけど、言っちゃった。",
           "romaji": "Iwanai tsumori datta kedo, icchatta.",
-          "vi": "I wasn't planning to say it, but I ended up saying it."
+          "vi": "Tôi đã định không nói rồi, thế mà lại lỡ miệng nói ra mất."
         }
       ]
     },
@@ -1206,22 +1206,22 @@
       "rule": "Động từ (dictionary or た-form) + ついでに, Danh từ + の + ついでに, or Động từ-て form + いる + ついでに",
       "example": "買い物に行くついでに、郵便局で手紙を出しましょう。",
       "exampleRomaji": "Kaimono ni iku tsuide ni, yuubinkyoku de tegami wo dashimashou.",
-      "translation": "Let's drop off a letter at the post office while going shopping.",
+      "translation": "Nhân tiện đi mua sắm, chúng ta ghé bưu điện gửi thư luôn nhé.",
       "examples": [
         {
           "jp": "図書館で本を借りたついでに、友達に会いました。",
           "romaji": "Toshokan de hon wo karita tsuide ni, tomodachi ni aimashita.",
-          "vi": "I met my friend while borrowing a book from the library."
+          "vi": "Nhân tiện đến thư viện mượn sách, tôi đã gặp bạn mình."
         },
         {
           "jp": "日本に来たついでに、有名な観光地を訪れたいです。",
           "romaji": "Nihon ni kita tsuide ni, yuumei na kankouchi wo otozuretai desu.",
-          "vi": "While visiting Japan, I'd like to see some famous tourist spots."
+          "vi": "Nhân tiện sang Nhật, tôi muốn ghé thăm các địa điểm du lịch nổi tiếng."
         },
         {
           "jp": "映画館に行ったついでに、新作のポスターを見ました。",
           "romaji": "Eigakan ni itta tsuide ni, shinsaku no posutaa wo mimashita.",
-          "vi": "While going to the movie theater, I saw a poster for a new film."
+          "vi": "Tiện thể đi xem phim ở rạp, tôi đã xem áp phích của bộ phim mới."
         }
       ]
     },
@@ -1235,22 +1235,22 @@
       "rule": "Động từ-casual + っけ?, Tính từ い + かったっけ?, Tính từ な/Danh từ + だっけ?",
       "example": "彼は何時に来るっけ？",
       "exampleRomaji": "Kare wa nanji ni kuru kke?",
-      "translation": "What time is he coming again?",
+      "translation": "Anh ấy mấy giờ đến ấy nhỉ?",
       "examples": [
         {
           "jp": "この映画、面白かったっけ？",
           "romaji": "Kono eiga, omoshirokatta kke?",
-          "vi": "Was this movie interesting?"
+          "vi": "Bộ phim này hồi đó có hay không nhỉ?"
         },
         {
           "jp": "彼女は学生だっけ？",
           "romaji": "Kanojo wa gakusei dakke?",
-          "vi": "She was a student, right?"
+          "vi": "Cô ấy là sinh viên phải không nhỉ?"
         },
         {
           "jp": "すし屋はどこだっけ？",
           "romaji": "Sushiya wa doko dakke?",
-          "vi": "Where was the sushi place again?"
+          "vi": "Quán sushi ở chỗ nào ấy nhỉ?"
         }
       ]
     },
@@ -1264,22 +1264,22 @@
       "rule": "Danh từ + で + いっぱい (Note: written as いっぱい, read as 'ippai')",
       "example": "部屋が荷物でいっぱいです。",
       "exampleRomaji": "Heya ga nimotsu de ippai desu.",
-      "translation": "The room is full of luggage.",
+      "translation": "Căn phòng chất đầy hành lý.",
       "examples": [
         {
           "jp": "彼女は笑顔でいっぱいでした。",
           "romaji": "Kanojo wa egao de ippai deshita.",
-          "vi": "She was full of smiles."
+          "vi": "Trên khuôn mặt cô ấy luôn tràn ngập nụ cười."
         },
         {
           "jp": "彼は仕事でいっぱいです。",
           "romaji": "Kare wa shigoto de ippai desu.",
-          "vi": "He is completely busy with work."
+          "vi": "Anh ấy đang ngập đầu trong công việc."
         },
         {
           "jp": "公園は花でいっぱいです。",
           "romaji": "Kouen wa hana de ippai desu.",
-          "vi": "The park is filled with flowers."
+          "vi": "Công viên ngập tràn hoa tươi."
         }
       ]
     },
@@ -1293,22 +1293,22 @@
       "rule": "Động từ-ますstem + っぱなし",
       "example": "窓を開けっぱなしにすると、虫が入ってくる。",
       "exampleRomaji": "Mado o akeppanashi ni suru to, mushi ga haitte kuru.",
-      "translation": "If you leave the window open, bugs will come in.",
+      "translation": "Nếu cứ để mở cửa sổ suốt như vậy thì côn trùng sẽ bay vào đấy.",
       "examples": [
         {
           "jp": "洗濯物を干しっぱなしで、雨に濡れた。",
           "romaji": "Sentakumono o hoshippanashi de, ame ni nureta.",
-          "vi": "I left the laundry hanging out, and it got wet in the rain."
+          "vi": "Tôi cứ để quần áo phơi ngoài trời suốt nên đã bị mưa làm ướt hết."
         },
         {
           "jp": "彼はドアを開けっぱなしにして出かけた。",
           "romaji": "Kare wa doa o akeppanashi ni shite dekaketa.",
-          "vi": "He went out leaving the door open."
+          "vi": "Anh ấy cứ để cửa mở toang như vậy rồi đi ra ngoài."
         },
         {
           "jp": "テレビをつけっぱなしにして寝てしまった。",
           "romaji": "Terebi o tsukeppanashi ni shite nete shimatta.",
-          "vi": "I fell asleep with the TV left on."
+          "vi": "Tôi cứ để ti vi bật suốt rồi ngủ quên mất."
         }
       ]
     },
@@ -1322,22 +1322,22 @@
       "rule": "câu A + つまり + câu B (rephrasing)",
       "example": "彼は大学の教授です。つまり、専門家です。",
       "exampleRomaji": "Kare wa daigaku no kyouju desu. Tsumari, senmonka desu.",
-      "translation": "He is a university professor. In other words, he is an expert.",
+      "translation": "Ông ấy là giáo sư đại học. Nói cách khác, ông ấy là một chuyên gia.",
       "examples": [
         {
           "jp": "今日は土曜日だ。つまり、明日は日曜日だ。",
           "romaji": "Kyou wa doyoubi da. Tsumari, ashita wa nichiyoubi da.",
-          "vi": "Today is Saturday. That is to say, tomorrow is Sunday."
+          "vi": "Hôm nay là thứ Bảy. Tức là ngày mai là Chủ nhật."
         },
         {
           "jp": "山田さんは友達のお姉さんです。つまり、私たちの知り合いです。",
           "romaji": "Yamada-san wa tomodachi no oneesan desu. Tsumari, watashitachi no shiriai desu.",
-          "vi": "Ms. Yamada is my friend's older sister. In short, she's someone we know."
+          "vi": "Chị Yamada là chị gái của bạn tôi. Tóm lại, chị ấy là người quen của chúng ta."
         },
         {
           "jp": "彼女はフランス出身です。つまり、フランス語が話せます。",
           "romaji": "Kanojo wa Furansu shusshin desu. Tsumari, Furansugo ga hanasemasu.",
-          "vi": "She is from France. In other words, she can speak French."
+          "vi": "Cô ấy là người Pháp. Nói cách khác, cô ấy có thể nói tiếng Pháp."
         }
       ]
     },
@@ -1351,22 +1351,22 @@
       "rule": "Động từ-casual (Thể từ điển) + つもりでした",
       "example": "昨日は友達に会うつもりでしたが、風邪を引いてしまいました。",
       "exampleRomaji": "Kinou wa tomodachi ni au tsumori deshita ga, kaze o hiite shimaimashita.",
-      "translation": "I was planning to meet my friend yesterday, but I caught a cold.",
+      "translation": "Hôm qua tôi đã định gặp bạn, nhưng lại lỡ bị cảm mất rồi.",
       "examples": [
         {
           "jp": "映画を見るつもりでしたが、時間がなくなりました。",
           "romaji": "Eiga o miru tsumori deshita ga, jikan ga nakunarimashita.",
-          "vi": "I intended to watch a movie, but I ran out of time."
+          "vi": "Tôi đã định đi xem phim, nhưng lại không còn thời gian nữa."
         },
         {
           "jp": "彼らが来るつもりでしたが、電話でキャンセルされました。",
           "romaji": "Karera ga kuru tsumori deshita ga, denwa de kyanseru saremashita.",
-          "vi": "They were supposed to come, but they canceled by phone."
+          "vi": "Họ đã định đến rồi, nhưng lại gọi điện hủy hẹn mất."
         },
         {
           "jp": "この本を読むつもりでしたが、もう読み終わっていました。",
           "romaji": "Kono hon o yomu tsumori deshita ga, mou yomiowatte imashita.",
-          "vi": "I meant to read this book, but I realized I'd already finished it."
+          "vi": "Tôi đã định đọc cuốn sách này, nhưng hóa ra mình đã đọc xong từ trước rồi."
         }
       ]
     },
@@ -1380,22 +1380,22 @@
       "rule": "Động từ-て form + くれと (言う / 頼む / 伝える, etc.)",
       "example": "電話をかけてくれと言われました。",
       "exampleRomaji": "Denwa o kakete kureto iwaremashita.",
-      "translation": "I was told to make a phone call.",
+      "translation": "Tôi được bảo rằng hãy gọi điện thoại.",
       "examples": [
         {
           "jp": "この荷物を運んでくれと頼まれました。",
           "romaji": "Kono nimotsu o hakonde kureto tanomaremashita.",
-          "vi": "I was asked to carry this luggage."
+          "vi": "Tôi được nhờ mang giúp hành lý này."
         },
         {
           "jp": "最後まで待ってくれとお願いされました。",
           "romaji": "Saigo made matte kureto onegai saremashita.",
-          "vi": "I was asked to wait until the end."
+          "vi": "Tôi được đề nghị hãy đợi cho đến phút cuối."
         },
         {
           "jp": "休んでくれと言われました。",
           "romaji": "Yasunde kureto iwaremashita.",
-          "vi": "I was told to please take a rest."
+          "vi": "Tôi được bảo rằng hãy nghỉ ngơi đi."
         }
       ]
     },
@@ -1409,22 +1409,22 @@
       "rule": "Động từ-て form + ごらん",
       "example": "そのゲームをやってごらん。",
       "exampleRomaji": "Sono geemu o yatte goran.",
-      "translation": "Why don't you try playing that game?",
+      "translation": "Thử chơi trò chơi đó xem nào.",
       "examples": [
         {
           "jp": "彼に話してごらん。",
           "romaji": "Kare ni hanashite goran.",
-          "vi": "Try talking to him."
+          "vi": "Thử nói chuyện với anh ấy xem nào."
         },
         {
           "jp": "新しいレシピを作ってごらん。",
           "romaji": "Atarashii reshipi o tsukutte goran.",
-          "vi": "Why don't you try making a new recipe?"
+          "vi": "Thử nấu theo công thức mới xem nào."
         },
         {
           "jp": "そのドレスを着てごらん。",
           "romaji": "Sono doresu o kite goran.",
-          "vi": "Try putting on that dress."
+          "vi": "Thử mặc chiếc váy đó xem nào."
         }
       ]
     },
@@ -1438,22 +1438,22 @@
       "rule": "câu A + ですから + câu B",
       "example": "今日は寒いですから、コートを着てください。",
       "exampleRomaji": "Kyou wa samui desu kara, kooto o kite kudasai.",
-      "translation": "It's cold today, so please wear a coat.",
+      "translation": "Hôm nay trời lạnh nên bạn hãy mặc áo khoác vào nhé.",
       "examples": [
         {
           "jp": "この映画は面白いですから、ぜひ見てください。",
           "romaji": "Kono eiga wa omoshiroi desu kara, zehi mite kudasai.",
-          "vi": "This movie is interesting, so please watch it."
+          "vi": "Bộ phim này hay lắm nên bạn nhất định hãy xem thử nhé."
         },
         {
           "jp": "明日は休みですから、ゆっくり休んでください。",
           "romaji": "Ashita wa yasumi desu kara, yukkuri yasunde kudasai.",
-          "vi": "Tomorrow is a day off, so please take your time to rest."
+          "vi": "Ngày mai là ngày nghỉ nên bạn hãy nghỉ ngơi cho thật thoải mái nhé."
         },
         {
           "jp": "彼は親切ですから、手伝ってくれるでしょう。",
           "romaji": "Kare wa shinsetsu desu kara, tetsudatte kureru deshou.",
-          "vi": "He's kind, so he'll probably help you."
+          "vi": "Anh ấy rất tốt bụng nên chắc chắn sẽ giúp đỡ bạn thôi."
         }
       ]
     },
@@ -1467,22 +1467,22 @@
       "rule": "Động từ-て form + はじめて",
       "example": "海外に行ってはじめて、日本の良さが分かりました。",
       "exampleRomaji": "Kaigai ni itte hajimete, Nihon no yosa ga wakarimashita.",
-      "translation": "Only after going abroad did I realize how great Japan is.",
+      "translation": "Chỉ sau khi ra nước ngoài, tôi mới lần đầu nhận ra được những nét tốt đẹp của Nhật Bản.",
       "examples": [
         {
           "jp": "彼女と別れてはじめて、彼女の大切さに気づいた。",
           "romaji": "Kanojo to wakarete hajimete, kanojo no taisetsusa ni kizuita.",
-          "vi": "I realized her importance only after breaking up with her."
+          "vi": "Chỉ sau khi chia tay cô ấy, tôi mới nhận ra cô ấy quan trọng với mình đến nhường nào."
         },
         {
           "jp": "大学を卒業してはじめて、学生時代の楽しさが分かった。",
           "romaji": "Daigaku o sotsugyou shite hajimete, gakusei jidai no tanoshisa ga wakatta.",
-          "vi": "I understood how fun my student days were only after graduating from university."
+          "vi": "Chỉ sau khi tốt nghiệp đại học, tôi mới hiểu được thời sinh viên vui biết bao nhiêu."
         },
         {
           "jp": "子供ができてはじめて、親の気持ちが分かった。",
           "romaji": "Kodomo ga dekite hajimete, oya no kimochi ga wakatta.",
-          "vi": "I understood how parents feel only after I had a child."
+          "vi": "Chỉ sau khi có con, tôi mới thấu hiểu được nỗi lòng của cha mẹ."
         }
       ]
     },
@@ -1496,22 +1496,22 @@
       "rule": "Động từ-て form + ほしい",
       "example": "子供にもっと勉強してほしい。",
       "exampleRomaji": "Kodomo ni motto benkyou shite hoshii.",
-      "translation": "I want my child to study more.",
+      "translation": "Tôi muốn con mình học hành chăm chỉ hơn nữa.",
       "examples": [
         {
           "jp": "彼に私に電話してほしい。",
           "romaji": "Kare ni watashi ni denwa shite hoshii.",
-          "vi": "I want him to call me."
+          "vi": "Tôi muốn anh ấy gọi điện cho mình."
         },
         {
           "jp": "友達に手伝ってほしい。",
           "romaji": "Tomodachi ni tetsudatte hoshii.",
-          "vi": "I want my friend to help me."
+          "vi": "Tôi muốn bạn mình giúp đỡ."
         },
         {
           "jp": "彼女に明日ここに来てほしい。",
           "romaji": "Kanojo ni ashita koko ni kite hoshii.",
-          "vi": "I want her to come here tomorrow."
+          "vi": "Tôi muốn ngày mai cô ấy đến đây."
         }
       ]
     },
@@ -1525,22 +1525,22 @@
       "rule": "Động từ-て form + も, Tính từ い (～く) + ても, Tính từ な/Danh từ (～で) + も",
       "example": "雨が降っても、運動会は開催されます。",
       "exampleRomaji": "Ame ga futte mo, undoukai wa kaisai saremasu.",
-      "translation": "Even if it rains, the sports festival will be held.",
+      "translation": "Cho dù trời có mưa, hội thao vẫn sẽ được tổ chức.",
       "examples": [
         {
           "jp": "忙しくても、毎日勉強する時間を作る。",
           "romaji": "Isogashikute mo, mainichi benkyou suru jikan o tsukuru.",
-          "vi": "Even though I'm busy, I make time to study every day."
+          "vi": "Dù có bận rộn đến đâu, tôi vẫn dành thời gian học mỗi ngày."
         },
         {
           "jp": "高くても、良い品質のものを買います。",
           "romaji": "Takakute mo, yoi hinshitsu no mono o kaimasu.",
-          "vi": "Even if it's expensive, I'll buy something of good quality."
+          "vi": "Cho dù có đắt một chút, tôi vẫn mua những món đồ chất lượng tốt."
         },
         {
           "jp": "彼女が有名人でも、私は彼女のことを知らない。",
           "romaji": "Kanojo ga yuumeijin demo, watashi wa kanojo no koto o shiranai.",
-          "vi": "Even if she's famous, I don't know her."
+          "vi": "Cho dù cô ấy có là người nổi tiếng, tôi cũng không biết cô ấy là ai."
         }
       ]
     },
@@ -1554,22 +1554,22 @@
       "rule": "Động từ-casual + といいなあ, Tính từ い + といいなあ, Tính từ な + だといいなあ, Danh từ + だといいなあ",
       "example": "明日晴れるといいなあ。",
       "exampleRomaji": "Ashita hareru to ii naa.",
-      "translation": "I hope it's sunny tomorrow.",
+      "translation": "Ước gì ngày mai trời nắng đẹp thì tốt biết mấy.",
       "examples": [
         {
           "jp": "この試験に合格するといいなあ。",
           "romaji": "Kono shiken ni goukaku suru to ii naa.",
-          "vi": "I hope I pass this exam."
+          "vi": "Giá mà tôi thi đỗ kỳ thi này thì hay biết mấy."
         },
         {
           "jp": "彼女が元気だといいなあ。",
           "romaji": "Kanojo ga genki da to ii naa.",
-          "vi": "I hope she is doing well."
+          "vi": "Mong sao cô ấy vẫn khỏe mạnh thì tốt quá."
         },
         {
           "jp": "彼が新しい仕事が見つかるといいなあ。",
           "romaji": "Kare ga atarashii shigoto ga mitsukaru to ii naa.",
-          "vi": "I hope he finds a new job."
+          "vi": "Ước gì anh ấy sớm tìm được công việc mới thì tốt biết mấy."
         }
       ]
     },
@@ -1583,22 +1583,22 @@
       "rule": "Danh từ + という + Danh từ, Động từ-casual + という + Danh từ, Tính từ い + という + Danh từ, Tính từ な + という + Danh từ",
       "example": "本屋で「ハリー・ポッター」という本を買いました。",
       "exampleRomaji": "Hon'ya de 'Harry Potter' to iu hon o kaimashita.",
-      "translation": "I bought a book called 'Harry Potter' at the bookstore.",
+      "translation": "Tôi đã mua một cuốn sách có tên là 'Harry Potter' ở hiệu sách.",
       "examples": [
         {
           "jp": "昨日、美味しいというケーキを食べました。",
           "romaji": "Kinou, oishii to iu keeki o tabemashita.",
-          "vi": "Yesterday, I ate a cake that is said to be delicious."
+          "vi": "Hôm qua tôi đã ăn một chiếc bánh nghe nói là rất ngon."
         },
         {
           "jp": "彼はとても親切だという評判です。",
           "romaji": "Kare wa totemo shinsetsu da to iu hyouban desu.",
-          "vi": "He has a reputation for being very kind."
+          "vi": "Anh ấy có tiếng là một người vô cùng tốt bụng."
         },
         {
           "jp": "今年の夏、東京にある「ディズニーランド」というテーマパークに行きたいです。",
           "romaji": "Kotoshi no natsu, Toukyou ni aru 'Disneyland' to iu teema paaku ni ikitai desu.",
-          "vi": "I want to go to a theme park called 'Disneyland' in Tokyo this summer."
+          "vi": "Mùa hè năm nay, tôi muốn đến một công viên giải trí tên là 'Disneyland' ở Tokyo."
         }
       ]
     },
@@ -1612,22 +1612,22 @@
       "rule": "Động từ-casual + ということだ, Tính từ い + ということだ, Tính từ な + だということだ, Danh từ + だということだ",
       "example": "彼は来週結婚するということだ。",
       "exampleRomaji": "Kare wa raishuu kekkon suru to iu koto da.",
-      "translation": "I heard that he is getting married next week.",
+      "translation": "Nghe nói tuần sau anh ấy sẽ kết hôn.",
       "examples": [
         {
           "jp": "この試験は難しいということだ。",
           "romaji": "Kono shiken wa muzukashii to iu koto da.",
-          "vi": "It means this exam is difficult."
+          "vi": "Điều đó có nghĩa là kỳ thi này rất khó."
         },
         {
           "jp": "彼女が引っ越したということだ。",
           "romaji": "Kanojo ga hikkoshita to iu koto da.",
-          "vi": "I heard that she has moved."
+          "vi": "Nghe nói cô ấy đã chuyển nhà rồi."
         },
         {
           "jp": "彼は仕事がうまくいかないだということだ。",
           "romaji": "Kare wa shigoto ga umaku ikanai da to iu koto da.",
-          "vi": "It can be said that his work is not going well."
+          "vi": "Có thể nói là công việc của anh ấy đang không được suôn sẻ."
         }
       ]
     },
@@ -1641,22 +1641,22 @@
       "rule": "Danh từ + というと",
       "example": "日本料理というと、寿司が思い浮かぶ。",
       "exampleRomaji": "Nihon ryouri to iu to, sushi ga omoiukabu.",
-      "translation": "When it comes to Japanese cuisine, sushi comes to mind.",
+      "translation": "Hễ nhắc đến ẩm thực Nhật Bản là người ta nghĩ ngay đến sushi.",
       "examples": [
         {
           "jp": "パリというと、エッフェル塔を思い出す。",
           "romaji": "Pari to iu to, Efferu Tou wo omoidasu.",
-          "vi": "Speaking of Paris, I recall the Eiffel Tower."
+          "vi": "Nhắc đến Paris là tôi lại nhớ ngay đến tháp Eiffel."
         },
         {
           "jp": "夏休みというと、海に行くことが楽しみだ。",
           "romaji": "Natsu yasumi to iu to, umi ni iku koto ga tanoshimi da.",
-          "vi": "When it comes to summer vacation, I look forward to going to the beach."
+          "vi": "Cứ nhắc đến kỳ nghỉ hè là tôi lại háo hức mong được đi biển."
         },
         {
           "jp": "彼というと、いつも元気な人だと思う。",
           "romaji": "Kare to iu to, itsumo genki na hito da to omou.",
-          "vi": "Speaking of him, I think he's always energetic."
+          "vi": "Nhắc đến anh ấy là tôi lại nghĩ ngay đến một người lúc nào cũng tràn đầy năng lượng."
         }
       ]
     },
@@ -1670,22 +1670,22 @@
       "rule": "Động từ-casual + というの, Tính từ い + というの, Tính từ な + だというの, Danh từ + だというの",
       "example": "遅刻したのは、電車が遅れたというのだ。",
       "exampleRomaji": "Chikoku shita no wa, densha ga okureta to iu no da.",
-      "translation": "The reason I was late is because the train was delayed.",
+      "translation": "Lý do tôi đi muộn chính là vì tàu điện bị trễ.",
       "examples": [
         {
           "jp": "この部屋が汚いのは、掃除をしなかったというのだ。",
           "romaji": "Kono heya ga kitanai no wa, souji o shinakatta to iu no da.",
-          "vi": "The reason this room is dirty is because I didn't clean it."
+          "vi": "Lý do căn phòng này bẩn chính là vì không chịu dọn dẹp."
         },
         {
           "jp": "彼女が怒っているのは、彼が約束を破ったというのだ。",
           "romaji": "Kanojo ga okotte iru no wa, kare ga yakusoku o yabutta to iu no da.",
-          "vi": "The reason she is angry is that he broke his promise."
+          "vi": "Lý do cô ấy tức giận chính là vì anh ấy đã thất hứa."
         },
         {
           "jp": "彼が成功したのは、努力して勉強したというのだ。",
           "romaji": "Kare ga seikou shita no wa, doryoku shite benkyou shita to iu no da.",
-          "vi": "The reason he succeeded is because he studied hard."
+          "vi": "Lý do anh ấy thành công chính là nhờ đã nỗ lực học tập."
         }
       ]
     },
@@ -1699,22 +1699,22 @@
       "rule": "Phrase/câu + というのは + explanation/definition",
       "example": "日本に行くというのは、日本に旅行することです。",
       "exampleRomaji": "Nihon ni iku to iu no wa, Nihon ni ryokou suru koto desu.",
-      "translation": "Going to Japan, that is to say, traveling to Japan.",
+      "translation": "Nói là đi Nhật có nghĩa là đi du lịch đến Nhật Bản.",
       "examples": [
         {
           "jp": "この問題は難しいというのは、解決に時間がかかるということです。",
           "romaji": "Kono mondai wa muzukashii to iu no wa, kaiketsu ni jikan ga kakaru to iu koto desu.",
-          "vi": "When I say this problem is difficult, I mean it takes time to solve."
+          "vi": "Nói vấn đề này khó có nghĩa là cần nhiều thời gian để giải quyết."
         },
         {
           "jp": "彼が怒っているというのは、彼が不満を感じているということです。",
           "romaji": "Kare ga okotteiru to iu no wa, kare ga fuman wo kanjiteiru to iu koto desu.",
-          "vi": "By saying that he's angry, I mean he's feeling dissatisfied."
+          "vi": "Việc anh ấy tức giận có nghĩa là anh ấy đang cảm thấy bất mãn."
         },
         {
           "jp": "太るというのは、体重が増えるということです。",
           "romaji": "Futoru to iu no wa, taijuu ga fueru to iu koto desu.",
-          "vi": "Gaining weight, that is to say, increasing one's body weight."
+          "vi": "Béo lên có nghĩa là cân nặng tăng lên."
         }
       ]
     },
@@ -1728,22 +1728,22 @@
       "rule": "Động từ-casual + というより, Tính từ い + というより, Tính từ な + だというより, Danh từ + だというより",
       "example": "この部屋は狭いというより、居心地がいい。",
       "exampleRomaji": "Kono heya wa semai to iu yori, igokochi ga ii.",
-      "translation": "Rather than saying this room is small, it's more like it's cozy.",
+      "translation": "Căn phòng này nói là ấm cúng thì đúng hơn là chật hẹp.",
       "examples": [
         {
           "jp": "彼は怖いというより、頼りがいがある。",
           "romaji": "Kare wa kowai to iu yori, tayori gai ga aru.",
-          "vi": "Instead of saying he's scary, he's more like a reliable person."
+          "vi": "Anh ấy nói là đáng tin cậy thì đúng hơn là đáng sợ."
         },
         {
           "jp": "映画はつまらないというより、ちょっと長かった。",
           "romaji": "Eiga wa tsumaranai to iu yori, chotto nagakatta.",
-          "vi": "Rather than calling the movie boring, I'd say it was a bit long."
+          "vi": "Bộ phim đó nói là hơi dài thì đúng hơn là nhàm chán."
         },
         {
           "jp": "彼女は友達だというより、家族のような存在だ。",
           "romaji": "Kanojo wa tomodachi da to iu yori, kazoku no you na sonzai da.",
-          "vi": "Rather than a friend, she's more like family."
+          "vi": "Cô ấy đối với tôi như người thân trong gia đình thì đúng hơn là bạn bè."
         }
       ]
     },
@@ -1757,22 +1757,22 @@
       "rule": "Động từ-casual + といっても, Tính từ い + といっても, Tính từ な + だといっても, Danh từ + だといっても",
       "example": "彼は有名だといっても、みんなに知られているわけではありません。",
       "exampleRomaji": "Kare wa yuumei da to ittemo, minna ni shirarete iru wake de wa arimasen.",
-      "translation": "Even though he's famous, it doesn't mean everyone knows him.",
+      "translation": "Tuy nói anh ấy nổi tiếng, nhưng không phải ai cũng biết đến anh ấy.",
       "examples": [
         {
           "jp": "このスープは辛いといっても、私にはちょうどいいです。",
           "romaji": "Kono suupu wa karai to ittemo, watashi ni wa choudo ii desu.",
-          "vi": "Although this soup is spicy, it's just right for me."
+          "vi": "Tuy nói món súp này cay, nhưng với tôi thì độ cay lại vừa vặn."
         },
         {
           "jp": "彼女は若いですが、経験があるといっても、まだ新人です。",
           "romaji": "Kanojo wa wakai desu ga, keiken ga aru to ittemo, mada shinjin desu.",
-          "vi": "She's young, and although she has some experience, she's still a newcomer."
+          "vi": "Cô ấy còn trẻ; tuy nói là đã có kinh nghiệm nhưng thực ra vẫn chỉ là người mới thôi."
         },
         {
           "jp": "このレストランは高いだといっても、美味しい料理が食べられるので価値があります。",
           "romaji": "Kono resutoran wa takai da to ittemo, oishii ryouri ga taberareru node kachi ga arimasu.",
-          "vi": "Even though this restaurant is expensive, it's worth it because you can enjoy delicious dishes."
+          "vi": "Tuy nói nhà hàng này đắt, nhưng vì được thưởng thức các món ăn rất ngon nên hoàn toàn xứng đáng."
         }
       ]
     },
@@ -1786,22 +1786,22 @@
       "rule": "Động từ-て form + とおり, Danh từ + のとおり",
       "example": "先生が言ったとおり、宿題をやりました。",
       "exampleRomaji": "Sensei ga itta toori, shukudai wo yarimashita.",
-      "translation": "I did my homework exactly as the teacher said.",
+      "translation": "Tôi đã làm bài tập về nhà đúng theo như lời thầy giáo dặn.",
       "examples": [
         {
           "jp": "地図に書いてあるとおりに行けば、駅に着きます。",
           "romaji": "Chizu ni kaite aru toori ni ikeba, eki ni tsukimasu.",
-          "vi": "If you follow what's written on the map, you'll arrive at the station."
+          "vi": "Nếu đi đúng theo chỉ dẫn trên bản đồ thì bạn sẽ tới được nhà ga."
         },
         {
           "jp": "レシピのとおりにケーキを作った。",
           "romaji": "Reshipi no toori ni keeki o tsukutta.",
-          "vi": "I baked the cake according to the recipe."
+          "vi": "Tôi đã làm bánh ngọt đúng theo công thức."
         },
         {
           "jp": "彼女は約束したとおりに時間通りに来ました。",
           "romaji": "Kanojo wa yakusoku shita toori ni jikan doori ni kimashita.",
-          "vi": "She arrived on time, just as she promised."
+          "vi": "Cô ấy đã đến đúng giờ y như lời đã hứa."
         }
       ]
     },
@@ -1815,22 +1815,22 @@
       "rule": "Động từ-て form + とく (e.g., 食べておく→食べとく, 読んでおく→読んどく)",
       "example": "夜遅くなるから、今晩のご飯を作っとく。",
       "exampleRomaji": "Yoru osoku naru kara, konban no gohan wo tsukutoku.",
-      "translation": "Since it will be late tonight, I'll prepare dinner in advance.",
+      "translation": "Vì tối nay sẽ về muộn nên tôi nấu sẵn cơm tối trước.",
       "examples": [
         {
           "jp": "傘が必要かもしれないので、持っておく。",
           "romaji": "Kasa ga hitsuyou kamoshirenai node, motte oku.",
-          "vi": "I might need an umbrella, so I'll bring one along (just in case)."
+          "vi": "Vì có thể sẽ cần đến ô nên tôi cứ mang sẵn theo bên mình."
         },
         {
           "jp": "試験が近いから、今から勉強しとこう。",
           "romaji": "Shiken ga chikai kara, ima kara benkyou shitokou.",
-          "vi": "The exam is coming up, so I'll start studying now."
+          "vi": "Vì sắp đến kỳ thi rồi nên tôi bắt đầu ôn bài trước từ bây giờ vậy."
         },
         {
           "jp": "明日は忙しいので、洗濯をしとく。",
           "romaji": "Ashita wa isogashii node, sentaku wo shitoku.",
-          "vi": "Since I'll be busy tomorrow, I'll do the laundry in advance."
+          "vi": "Vì ngày mai bận nên tôi tranh thủ giặt giũ sẵn trước."
         }
       ]
     },
@@ -1844,22 +1844,22 @@
       "rule": "Phrase 1 (expected situation) + ところが + Phrase 2 (unexpected result)",
       "example": "彼はいつも遅刻するところが、今日は早く来ました。",
       "exampleRomaji": "Kare wa itsumo chikoku suru tokoro ga, kyou wa hayaku kimashita.",
-      "translation": "He's always late, but today he arrived early.",
+      "translation": "Anh ấy lúc nào cũng đi muộn, thế mà hôm nay lại đến sớm.",
       "examples": [
         {
           "jp": "昨日は暑かったところが、今日は寒くなりました。",
           "romaji": "Kinou wa atsukatta tokoro ga, kyou wa samuku narimashita.",
-          "vi": "Yesterday was hot, but today it got cold."
+          "vi": "Hôm qua trời còn nóng nực, thế mà hôm nay lại trở lạnh."
         },
         {
           "jp": "試合で負けると思ったところが、意外にも勝ちました。",
           "romaji": "Shiai de makeru to omotta tokoro ga, igai ni mo kachimashita.",
-          "vi": "I thought we would lose the match, but surprisingly we won."
+          "vi": "Cứ tưởng sẽ thua trận đấu đó, thế nhưng thật bất ngờ là chúng tôi lại giành chiến thắng."
         },
         {
           "jp": "決勝戦で優勝するところが、最後のポイントで負けました。",
           "romaji": "Kesshousen de yuushou suru tokoro ga, saigo no pointo de makemashita.",
-          "vi": "We were about to win the final, but we lost at the last point."
+          "vi": "Cứ ngỡ sẽ vô địch ở trận chung kết, thế nhưng lại để thua ở điểm số quyết định cuối cùng."
         }
       ]
     },
@@ -1873,22 +1873,22 @@
       "rule": "Động từ (Thể từ điển or ている form) + ところだった",
       "example": "もう少しで遅れるところだった。",
       "exampleRomaji": "Mou sukoshi de okureru tokoro datta.",
-      "translation": "I was just about to be late.",
+      "translation": "Suýt chút nữa thì tôi bị trễ rồi.",
       "examples": [
         {
           "jp": "彼が危うく事故にあうところだった。",
           "romaji": "Kare ga ayauku jiko ni au tokoro datta.",
-          "vi": "He almost had an accident."
+          "vi": "Anh ấy suýt chút nữa thì gặp tai nạn rồi."
         },
         {
           "jp": "電車に乗るところだったが、ドアが閉まってしまった。",
           "romaji": "Densha ni noru tokoro datta ga, doa ga shimatte shimatta.",
-          "vi": "I was just about to get on the train, but the door closed."
+          "vi": "Tôi vừa định bước lên tàu điện thì cửa lại đóng mất."
         },
         {
           "jp": "忘れ物をするところだった。",
           "romaji": "Wasuremono wo suru tokoro datta.",
-          "vi": "I almost forgot my belongings."
+          "vi": "Suýt chút nữa thì tôi để quên đồ rồi."
         }
       ]
     },
@@ -1902,22 +1902,22 @@
       "rule": "ところで + new topic or question",
       "example": "ところで、昨日の宿題はもう終わりましたか？",
       "exampleRomaji": "Tokorode, kinou no shukudai wa mou owari mashita ka?",
-      "translation": "By the way, did you finish yesterday's homework?",
+      "translation": "À này, bạn đã làm xong bài tập về nhà hôm qua chưa?",
       "examples": [
         {
           "jp": "彼はプールで泳いでいます。ところで、お昼ご飯は何にしますか？",
           "romaji": "Kare wa puuru de oyoide imasu. Tokorode, ohiru gohan wa nani ni shimasu ka?",
-          "vi": "He is swimming in the pool. By the way, what do you want for lunch?"
+          "vi": "Anh ấy đang bơi ở bể bơi. À này, trưa nay chúng ta ăn gì nhỉ?"
         },
         {
           "jp": "昨日は楽しかったですね。ところで、この写真を見ましたか？",
           "romaji": "Kinou wa tanoshikatta desu ne. Tokorode, kono shashin wo mimashita ka?",
-          "vi": "Yesterday was fun, wasn't it? By the way, did you see this photo?"
+          "vi": "Hôm qua vui thật đấy nhỉ. À mà này, bạn đã xem bức ảnh này chưa?"
         },
         {
           "jp": "ところで、明日の会議の時間を知っていますか？",
           "romaji": "Tokorode, ashita no kaigi no jikan wo shitte imasu ka?",
-          "vi": "By the way, do you know the time of tomorrow's meeting?"
+          "vi": "À này, bạn có biết mấy giờ họp ngày mai không?"
         }
       ]
     },
@@ -1931,22 +1931,22 @@
       "rule": "Động từ-casual + としたら, Tính từ い + としたら, Tính từ な + だとしたら, Danh từ + だとしたら",
       "example": "明日雨が降るとしたら、傘を持って行きましょう。",
       "exampleRomaji": "Ashita ame ga furu to shitara, kasa wo motte ikimashou.",
-      "translation": "If it rains tomorrow, let's bring an umbrella.",
+      "translation": "Giả sử ngày mai trời mưa, chúng ta hãy mang theo ô nhé.",
       "examples": [
         {
           "jp": "このケーキが美味しくないとしたら、誰も食べないでしょう。",
           "romaji": "Kono keeki ga oishikunai to shitara, daremo tabenai deshou.",
-          "vi": "If this cake is not delicious, nobody will eat it."
+          "vi": "Giả sử chiếc bánh này không ngon thì chắc hẳn sẽ chẳng ai ăn đâu."
         },
         {
           "jp": "彼が病気だとしたら、すぐに病院に行かせてあげてください。",
           "romaji": "Kare ga byouki da to shitara, sugu ni byouin ni ikasete agete kudasai.",
-          "vi": "If he is sick, please take him to the hospital right away."
+          "vi": "Giả sử anh ấy bị ốm, xin hãy cho anh ấy đi bệnh viện ngay lập tức."
         },
         {
           "jp": "彼女が学生だとしたら、このレストランは割引があるでしょう。",
           "romaji": "Kanojo ga gakusei da to shitara, kono resutoran wa waribiki ga aru deshou.",
-          "vi": "If she is a student, there will be a discount at this restaurant."
+          "vi": "Giả sử cô ấy là sinh viên thì ở nhà hàng này chắc chắn sẽ có giảm giá."
         }
       ]
     },
@@ -1960,22 +1960,22 @@
       "rule": "Động từ-casual + として, Tính từ い + として, Tính từ な + だとして, Danh từ + だとして",
       "example": "彼は弁護士として働いています。",
       "exampleRomaji": "Kare wa bengoshi to shite hataraite imasu.",
-      "translation": "He is working as a lawyer.",
+      "translation": "Anh ấy đang làm việc với tư cách là luật sư.",
       "examples": [
         {
           "jp": "この料理はスナックとして食べられます。",
           "romaji": "Kono ryouri wa sunakku to shite taberaremasu.",
-          "vi": "This dish can be eaten as a snack."
+          "vi": "Món ăn này có thể dùng như một món ăn vặt."
         },
         {
           "jp": "彼女はリーダーとして尊敬されている。",
           "romaji": "Kanojo wa riidaa to shite sonkei sarete iru.",
-          "vi": "She is respected as a leader."
+          "vi": "Cô ấy được kính trọng với tư cách là một người lãnh đạo."
         },
         {
           "jp": "この本は参考書として使われます。",
           "romaji": "Kono hon wa sankousho to shite tsukawaremasu.",
-          "vi": "This book is used as a reference."
+          "vi": "Cuốn sách này được sử dụng làm sách tham khảo."
         }
       ]
     },
@@ -1989,22 +1989,22 @@
       "rule": "どんなに + Tính từ + ことか, どんなに + Động từ + ことか",
       "example": "どんなに疲れたことか、言葉では表せません。",
       "exampleRomaji": "Donna ni tsukareta koto ka, kotoba de wa arawasemasen.",
-      "translation": "I can't put into words how tired I am.",
+      "translation": "Tôi đã mệt mỏi biết bao nhiêu, không thể diễn tả hết bằng lời.",
       "examples": [
         {
           "jp": "どんなに辛いことか、彼女は毎日頑張って働いています。",
           "romaji": "Donna ni tsurai koto ka, kanojo wa mainichi ganbatte hataraiteimasu.",
-          "vi": "How hard it must be, she works hard every day."
+          "vi": "Vất vả biết bao nhiêu, vậy mà ngày nào cô ấy cũng cố gắng làm việc."
         },
         {
           "jp": "彼の成功はどんなに喜ばしいことか。",
           "romaji": "Kare no seikou wa donna ni yorokobashii koto ka.",
-          "vi": "How happy his success must be."
+          "vi": "Thành công của anh ấy đáng mừng biết bao nhiêu."
         },
         {
           "jp": "どんなに楽しいことか、みんなで旅行に行く。",
           "romaji": "Donna ni tanoshii koto ka, minna de ryokou ni iku.",
-          "vi": "How fun it is to go on a trip with everyone."
+          "vi": "Đi du lịch cùng mọi người thì vui biết bao nhiêu."
         }
       ]
     },
@@ -2018,22 +2018,22 @@
       "rule": "どんなに + Động từ thể て + も, どんなに + Tính từ い-てform + も, どんなに + Tính từ な + でも",
       "example": "どんなに勉強しても、まだわからないことがある。",
       "exampleRomaji": "Donna ni benkyou shite mo, mada wakaranai koto ga aru.",
-      "translation": "No matter how much I study, there are still things I don't understand.",
+      "translation": "Dù có học nhiều đến mấy thì vẫn còn những điều tôi chưa hiểu.",
       "examples": [
         {
           "jp": "どんなに速く走っても、彼には勝てません。",
           "romaji": "Donna ni hayaku hashitte mo, kare ni wa katemasen.",
-          "vi": "No matter how fast I run, I can't beat him."
+          "vi": "Dù có chạy nhanh đến mấy đi nữa, tôi cũng không thể thắng được anh ấy."
         },
         {
           "jp": "どんなに疲れても、仕事を終わらせるまで帰れません。",
           "romaji": "Donna ni tsukarete mo, shigoto o owaraseru made kaeremasen.",
-          "vi": "No matter how tired I am, I can't go home until I finish my work."
+          "vi": "Dù có mệt đến mấy, tôi cũng không thể về nhà trước khi làm xong việc."
         },
         {
           "jp": "どんなに美味しくても、これ以上食べられない。",
           "romaji": "Donna ni oishikute mo, kore ijou taberarenai.",
-          "vi": "No matter how delicious it is, I can't eat any more."
+          "vi": "Dù có ngon đến mấy thì tôi cũng không thể ăn thêm được nữa."
         }
       ]
     },
@@ -2047,22 +2047,22 @@
       "rule": "Động từ-ない form + ことはない",
       "example": "この問題を解けないことはないが、時間がかかりそうだ。",
       "exampleRomaji": "Kono mondai wo tokenai koto wa nai ga, jikan ga kakari sou da.",
-      "translation": "It's not that I can't solve this problem, but it seems like it will take time.",
+      "translation": "Không phải là tôi không giải được bài toán này, nhưng có vẻ sẽ mất thời gian.",
       "examples": [
         {
           "jp": "彼に会わないことはないけど、あまり話したくない。",
           "romaji": "Kare ni awanai koto wa nai kedo, amari hanashitakunai.",
-          "vi": "It's not that I can't meet him, but I don't really want to talk."
+          "vi": "Không phải là tôi không gặp anh ấy, nhưng tôi không muốn nói chuyện lắm."
         },
         {
           "jp": "この映画を見ないことはないけれど、他の映画がもっと面白いと思う。",
           "romaji": "Kono eiga wo minai koto wa nai keredo, hoka no eiga ga motto omoshiroi to omou.",
-          "vi": "It's not that I cannot watch this movie, but I think other movies are more interesting."
+          "vi": "Không phải là tôi không xem bộ phim này, nhưng tôi nghĩ những bộ phim khác thú vị hơn."
         },
         {
           "jp": "その本を読まないことはないが、長いので気をつけてください。",
           "romaji": "Sono hon wo yomanai koto wa nai ga, nagai node ki wo tsukete kudasai.",
-          "vi": "It's not that I can't read that book, but it's long, so be careful."
+          "vi": "Không phải là tôi không đọc cuốn sách đó, nhưng vì sách dài nên bạn hãy lưu ý nhé."
         }
       ]
     },
@@ -2076,22 +2076,22 @@
       "rule": "Động từ-Thể phủ định + ないと",
       "example": "朝食を食べないと、お腹が空く。",
       "exampleRomaji": "Asa gohan wo tabenai to, onaka ga suku.",
-      "translation": "If I don't eat breakfast, I will be hungry.",
+      "translation": "Nếu không ăn sáng thì sẽ bị đói bụng.",
       "examples": [
         {
           "jp": "宿題をしないと、先生に怒られる。",
           "romaji": "Shukudai wo shinai to, sensei ni okorareru.",
-          "vi": "If I don't do my homework, the teacher will be angry."
+          "vi": "Nếu không làm bài tập về nhà thì sẽ bị thầy cô mắng."
         },
         {
           "jp": "充電をしないと、電話が使えなくなる。",
           "romaji": "Juden wo shinai to, denwa ga tsukaenaku naru.",
-          "vi": "If I don't charge it, I won't be able to use the phone."
+          "vi": "Nếu không sạc pin thì sẽ không dùng được điện thoại nữa."
         },
         {
           "jp": "この事故を報告しないと、問題が大きくなる。",
           "romaji": "Kono jiko wo houkoku shinai to, mondai ga ookiku naru.",
-          "vi": "If I don't report this accident, the problem will become bigger."
+          "vi": "Nếu không báo cáo sự cố này thì vấn đề sẽ trở nên nghiêm trọng hơn."
         }
       ]
     },
@@ -2105,22 +2105,22 @@
       "rule": "câu/Statement + なぜなら + Reason + から/だから",
       "example": "このレストランが大好きだ。なぜなら料理が美味しいから。",
       "exampleRomaji": "Kono resutoran ga daisuki da. Nazenara ryouri ga oishii kara.",
-      "translation": "I love this restaurant because the food is delicious.",
+      "translation": "Tôi rất thích nhà hàng này. Bởi vì món ăn ở đây rất ngon.",
       "examples": [
         {
           "jp": "彼女は試験に合格しなかった。なぜなら勉強しなかったから。",
           "romaji": "Kanojo wa shiken ni goukaku shinakatta. Nazenara benkyou shinakatta kara.",
-          "vi": "She didn't pass the exam because she didn't study."
+          "vi": "Cô ấy đã không đỗ kỳ thi. Bởi vì cô ấy đã không học bài."
         },
         {
           "jp": "私は映画を見に行かない。なぜなら今日は忙しいから。",
           "romaji": "Watashi wa eiga o mi ni ikanai. Nazenara kyou wa isogashii kara.",
-          "vi": "I won't go to see a movie because I am busy today."
+          "vi": "Tôi sẽ không đi xem phim. Bởi vì hôm nay tôi bận."
         },
         {
           "jp": "彼はこのプロジェクトを任せられる。なぜなら経験が豊富だから。",
           "romaji": "Kare wa kono purojekuto wo makaserareru. Nazenara keiken ga houfu dakara.",
-          "vi": "He can be trusted with this project because he has a wealth of experience."
+          "vi": "Có thể giao phó dự án này cho anh ấy. Bởi vì anh ấy có rất nhiều kinh nghiệm."
         }
       ]
     },
@@ -2134,22 +2134,22 @@
       "rule": "Danh từ + など",
       "example": "魚、果物などを市場で買いました。",
       "exampleRomaji": "Sakana, kudamono nado wo ichiba de kaimashita.",
-      "translation": "I bought fish, fruits, and such at the market.",
+      "translation": "Tôi đã mua cá, trái cây, v.v. ở chợ.",
       "examples": [
         {
           "jp": "彼は日本語、英語、中国語などを話せます。",
           "romaji": "Kare wa nihongo, eigo, chuugokugo nado wo hanasemasu.",
-          "vi": "He can speak languages such as Japanese, English, and Chinese."
+          "vi": "Anh ấy có thể nói tiếng Nhật, tiếng Anh, tiếng Trung, v.v."
         },
         {
           "jp": "美術館では絵画、彫刻などの作品を見ました。",
           "romaji": "Bijutsukan de wa kaiga, choukoku nado no sakuhin wo mimashita.",
-          "vi": "At the art museum, I saw works like paintings, sculptures, and others."
+          "vi": "Ở bảo tàng mỹ thuật, tôi đã xem các tác phẩm như hội họa, điêu khắc, v.v."
         },
         {
           "jp": "この店ではパン、ケーキなどのお菓子を売っています。",
           "romaji": "Kono mise de wa pan, keeki nado no okashi wo utteimasu.",
-          "vi": "This store sells sweets such as bread, cakes, and so on."
+          "vi": "Cửa hàng này bán các loại bánh ngọt như bánh mì, bánh kem, v.v."
         }
       ]
     },
@@ -2163,22 +2163,22 @@
       "rule": "Danh từ + なんか, Động từ-casual + なんか, Tính từ い + なんか, Tính từ な + なんか",
       "example": "お金なんかいらない。",
       "exampleRomaji": "Okane nanka iranai.",
-      "translation": "I don't need money or anything like that.",
+      "translation": "Tiền bạc gì chứ, tôi không cần đâu.",
       "examples": [
         {
           "jp": "彼はピアノなんかも弾けます。",
           "romaji": "Kare wa piano nanka mo hikemasu.",
-          "vi": "He can play things like the piano."
+          "vi": "Anh ấy còn chơi được cả những nhạc cụ như đàn piano nữa đấy."
         },
         {
           "jp": "忙しいなんかじゃないよ。",
           "romaji": "Isogashii nanka janai yo.",
-          "vi": "I'm not really busy or anything like that."
+          "vi": "Tôi đâu có bận rộn gì đâu."
         },
         {
           "jp": "彼女は親切なんかじゃない。",
           "romaji": "Kanojo wa shinsetsu nanka janai.",
-          "vi": "She's not kind or anything like that."
+          "vi": "Cô ấy chẳng tốt bụng gì đâu."
         }
       ]
     },
@@ -2192,22 +2192,22 @@
       "rule": "Danh từ (Place/Time/Context) + において",
       "example": "日本において、お盆は家族が集まる大切な行事です。",
       "exampleRomaji": "Nihon ni oite, obon wa kazoku ga atsumaru taisetsu na gyouji desu.",
-      "translation": "In Japan, Obon is an important event where families gather.",
+      "translation": "Tại Nhật Bản, lễ Obon là một sự kiện quan trọng để gia đình sum họp.",
       "examples": [
         {
           "jp": "会議において、彼の意見が一番説得力がありました。",
           "romaji": "Kaigi ni oite, kare no iken ga ichiban settokuryoku ga arimashita.",
-          "vi": "In the meeting, his opinion was the most persuasive."
+          "vi": "Trong cuộc họp, ý kiến của anh ấy có sức thuyết phục nhất."
         },
         {
           "jp": "科学の分野において、研究が日々進んでいます。",
           "romaji": "Kagaku no bun'ya ni oite, kenkyuu ga hibi susunde imasu.",
-          "vi": "In the field of science, research is advancing daily."
+          "vi": "Trong lĩnh vực khoa học, công tác nghiên cứu đang tiến triển từng ngày."
         },
         {
           "jp": "幼少期において、子供たちは勢いよく物を覚えます。",
           "romaji": "Youshouki ni oite, kodomo-tachi wa ikioi yoku mono wo oboemasu.",
-          "vi": "During early childhood, children learn things rapidly."
+          "vi": "Trong giai đoạn thời thơ ấu, trẻ em tiếp thu mọi thứ rất nhanh chóng."
         }
       ]
     },
@@ -2221,22 +2221,22 @@
       "rule": "Danh từ + にかわって",
       "example": "彼が病気なので、私が会議に出席することになりました。私が彼にかわって会議に出席します。",
       "exampleRomaji": "Kare ga byouki na no de, watashi ga kaigi ni shusseki suru koto ni narimashita. Watashi ga kare ni kawatte kaigi ni shusseki shimasu.",
-      "translation": "He is sick, so I will attend the meeting. I will attend the meeting on his behalf.",
+      "translation": "Vì anh ấy bị ốm nên tôi đã được sắp xếp tham dự cuộc họp. Tôi sẽ thay mặt anh ấy tham dự cuộc họp.",
       "examples": [
         {
           "jp": "母は忙しいので、私が母にかわって料理を作ります。",
           "romaji": "Haha wa isogashii no de, watashi ga haha ni kawatte ryouri wo tsukurimasu.",
-          "vi": "My mother is busy, so I will cook the meal instead of her."
+          "vi": "Vì mẹ bận nên tôi sẽ nấu ăn thay cho mẹ."
         },
         {
           "jp": "今度の旅行は妹にかわって、私が一緒に行きます。",
           "romaji": "Kondo no ryokou wa imouto ni kawatte, watashi ga issho ni ikimasu.",
-          "vi": "For this trip, I will go together instead of my younger sister."
+          "vi": "Chuyến du lịch lần này tôi sẽ đi cùng thay cho em gái."
         },
         {
           "jp": "先生が出張中でいないので、助手が先生にかわってクラスを担当します。",
           "romaji": "Sensei ga shucchou chuu de inai no de, joshu ga sensei ni kawatte kurasu wo tantou shimasu.",
-          "vi": "The teacher is not here because of a business trip, so the assistant will take charge of the class instead of the teacher."
+          "vi": "Vì thầy giáo đang đi công tác vắng nên trợ giảng sẽ phụ trách lớp học thay cho thầy."
         }
       ]
     },
@@ -2250,22 +2250,22 @@
       "rule": "Động từ-casual + にしては, Tính từ い + にしては, Tính từ な + にしては, Danh từ + にしては",
       "example": "彼女は初心者にしては、上手に水泳ができる。",
       "exampleRomaji": "Kanojo wa shoshinsha ni shite wa, jouzu ni suiei ga dekiru.",
-      "translation": "Considering she is a beginner, she can swim well.",
+      "translation": "So với một người mới bắt đầu thì cô ấy bơi rất giỏi.",
       "examples": [
         {
           "jp": "このお寿司は安いにしては、とても美味しい。",
           "romaji": "Kono o-sushi wa yasui ni shite wa, totemo oishii.",
-          "vi": "Considering this sushi is cheap, it's very delicious."
+          "vi": "Món sushi này so với mức giá rẻ thì ăn rất ngon."
         },
         {
           "jp": "彼は若いにしては、とても落ち着いている。",
           "romaji": "Kare wa wakai ni shite wa, totemo ochitsuite iru.",
-          "vi": "Considering he is young, he is very calm."
+          "vi": "So với độ tuổi còn trẻ thì anh ấy rất điềm tĩnh."
         },
         {
           "jp": "あの人は外国人にしては、日本語がうまい。",
           "romaji": "Ano hito wa gaikokujin ni shite wa, nihongo ga umai.",
-          "vi": "For a foreigner, that person is good at Japanese."
+          "vi": "Người kia so với một người nước ngoài thì nói tiếng Nhật rất giỏi."
         }
       ]
     },
@@ -2279,22 +2279,22 @@
       "rule": "Động từ-casual + にしても, Tính từ い + にしても, Tính từ な + だにしても, Danh từ + だにしても",
       "example": "雨が降るにしても、学校へ行かなければなりません。",
       "exampleRomaji": "Ame ga furu ni shitemo, gakkou e ikanakereba narimasen.",
-      "translation": "Even if it rains, I have to go to school.",
+      "translation": "Cho dù trời có mưa thì tôi vẫn phải đến trường.",
       "examples": [
         {
           "jp": "彼女が怒っているにしても、話し合いは避けられない。",
           "romaji": "Kanojo ga okotte iru ni shitemo, hanashiai wa sakerarenai.",
-          "vi": "Even if she is angry, we can't avoid talking."
+          "vi": "Ngay cả khi cô ấy đang tức giận thì cũng không thể tránh khỏi việc phải nói chuyện với nhau."
         },
         {
           "jp": "このレストランが高いにしても、料理の質がよくておすすめです。",
           "romaji": "Kono resutoran ga takai ni shitemo, ryouri no shitsu ga yokute osusume desu.",
-          "vi": "Even if this restaurant is expensive, I recommend it because the quality of the food is good."
+          "vi": "Dù nhà hàng này có đắt đi nữa thì chất lượng món ăn rất tốt nên tôi vẫn khuyên bạn nên thử."
         },
         {
           "jp": "彼が有名だにしても、彼の私生活について話すのは失礼だ。",
           "romaji": "Kare ga yuumei da ni shitemo, kare no shiseikatsu ni tsuite hanasu no wa shitsurei da.",
-          "vi": "Even if he is famous, it's rude to talk about his private life."
+          "vi": "Cho dù anh ấy có nổi tiếng đi nữa thì việc bàn tán về đời tư của anh ấy cũng thật bất lịch sự."
         }
       ]
     },
@@ -2308,22 +2308,22 @@
       "rule": "Danh từ + について",
       "example": "日本の文化について学びたいです。",
       "exampleRomaji": "Nihon no bunka ni tsuite manabitai desu.",
-      "translation": "I want to learn about Japanese culture.",
+      "translation": "Tôi muốn tìm hiểu về văn hóa Nhật Bản.",
       "examples": [
         {
           "jp": "彼の意見について話し合いましょう。",
           "romaji": "Kare no iken ni tsuite hanashiaimashou.",
-          "vi": "Let's discuss his opinion."
+          "vi": "Hãy cùng thảo luận về ý kiến của anh ấy nhé."
         },
         {
           "jp": "この問題について詳しく教えてください。",
           "romaji": "Kono mondai ni tsuite kuwashiku oshiete kudasai.",
-          "vi": "Please explain this issue in detail."
+          "vi": "Xin hãy giải thích chi tiết cho tôi về vấn đề này."
         },
         {
           "jp": "子供たちの教育について考えなければなりません。",
           "romaji": "Kodomo-tachi no kyouiku ni tsuite kangaenakereba narimasen.",
-          "vi": "We have to think about the children's education."
+          "vi": "Chúng ta phải suy nghĩ về việc giáo dục cho trẻ em."
         }
       ]
     },
@@ -2337,22 +2337,22 @@
       "rule": "Danh từ (person or thing) + にとって + Động từ/Tính từ/Danh từ",
       "example": "私にとって、健康は一番大切なことです。",
       "exampleRomaji": "Watashi ni totte, kenkou wa ichiban taisetsu na koto desu.",
-      "translation": "For me, health is the most important thing.",
+      "translation": "Đối với tôi, sức khỏe là điều quan trọng nhất.",
       "examples": [
         {
           "jp": "あの会社にとって、このプロジェクトは重要な意味があります。",
           "romaji": "Ano kaisha ni totte, kono purojekuto wa juuyou na imi ga arimasu.",
-          "vi": "For that company, this project has significant meaning."
+          "vi": "Đối với công ty kia, dự án này có ý nghĩa rất quan trọng."
         },
         {
           "jp": "子供たちにとって、おもちゃは楽しいものです。",
           "romaji": "Kodomotachi ni totte, omocha wa tanoshii mono desu.",
-          "vi": "For children, toys are fun things."
+          "vi": "Đối với trẻ em, đồ chơi là thứ mang lại nhiều niềm vui."
         },
         {
           "jp": "外国人にとって、日本語は難しい言語の一つです。",
           "romaji": "Gaikokujin ni totte, nihongo wa muzukashii gengo no hitotsu desu.",
-          "vi": "For foreigners, Japanese is one of the difficult languages."
+          "vi": "Đối với người nước ngoài, tiếng Nhật là một trong những ngôn ngữ khó."
         }
       ]
     },
@@ -2366,22 +2366,22 @@
       "rule": "Động từ-casual + によって, Tính từ い + によって, Tính từ な + によって, Danh từ + によって",
       "example": "その事故は悪天候によって引き起こされた。",
       "exampleRomaji": "Sono jiko wa akutenkou ni yotte hikiokosareta.",
-      "translation": "The accident was caused by bad weather.",
+      "translation": "Vụ tai nạn đó xảy ra là do thời tiết xấu.",
       "examples": [
         {
           "jp": "生活習慣によって、健康状態が変わります。",
           "romaji": "Seikatsu shuukan ni yotte, kenkou joutai ga kawarimasu.",
-          "vi": "Health conditions change depending on lifestyle habits."
+          "vi": "Tùy theo thói quen sinh hoạt mà tình trạng sức khỏe sẽ thay đổi."
         },
         {
           "jp": "彼の成功は努力によって得られたものだ。",
           "romaji": "Kare no seikou wa doryoku ni yotte erareta mono da.",
-          "vi": "His success was achieved through hard work."
+          "vi": "Thành công của anh ấy có được là nhờ vào sự nỗ lực."
         },
         {
           "jp": "結果は試験の難易度によって異なります。",
           "romaji": "Kekka wa shiken no nan'ido ni yotte kotonarimasu.",
-          "vi": "The results vary depending on the difficulty of the exam."
+          "vi": "Kết quả sẽ khác nhau tùy theo độ khó của kỳ thi."
         }
       ]
     },
@@ -2395,22 +2395,22 @@
       "rule": "Danh từ + によれば",
       "example": "天気予報によれば、明日は晴れるでしょう。",
       "exampleRomaji": "Tenki yohou ni yoreba, ashita wa hareru deshou.",
-      "translation": "According to the weather forecast, it will be sunny tomorrow.",
+      "translation": "Theo dự báo thời tiết thì ngày mai trời sẽ nắng.",
       "examples": [
         {
           "jp": "先生によれば、この問題は簡単だそうです。",
           "romaji": "Sensei ni yoreba, kono mondai wa kantan da sou desu.",
-          "vi": "According to the teacher, this problem seems to be easy."
+          "vi": "Theo lời thầy giáo, nghe nói câu hỏi này rất dễ."
         },
         {
           "jp": "調査によれば、若者の喫煙率が減っているということです。",
           "romaji": "Chousa ni yoreba, wakamono no kitsuenritsu ga hette iru to iu koto desu.",
-          "vi": "According to the survey, the smoking rate among young people is decreasing."
+          "vi": "Theo kết quả khảo sát, tỷ lệ hút thuốc ở giới trẻ đang giảm dần."
         },
         {
           "jp": "新聞記事によれば、その企業は倒産の危機にあるらしい。",
           "romaji": "Shinbun kiji ni yoreba, sono kigyou wa tousan no kiki ni aru rashii.",
-          "vi": "According to the newspaper article, the company appears to be on the verge of bankruptcy."
+          "vi": "Theo bài báo thì dường như doanh nghiệp đó đang đứng trước nguy cơ phá sản."
         }
       ]
     },
@@ -2424,22 +2424,22 @@
       "rule": "Động từ-casual + に対して, Tính từ い + に対して, Tính từ な + に対して, Danh từ + に対して",
       "example": "子供たちに対して、親は常にやさしくあるべきです。",
       "exampleRomaji": "Kodomotachi ni taishite, oya wa tsune ni yasashiku aru beki desu.",
-      "translation": "Parents should always be kind towards their children.",
+      "translation": "Đối với con cái, cha mẹ lúc nào cũng nên dịu dàng.",
       "examples": [
         {
           "jp": "彼は質問に対して正直に答えました。",
           "romaji": "Kare wa shitsumon ni taishite shoujiki ni kotaemashita.",
-          "vi": "He answered the questions honestly."
+          "vi": "Anh ấy đã trả lời câu hỏi một cách thành thật."
         },
         {
           "jp": "田中さんは成功したに対して、佐藤さんは失敗しました。",
           "romaji": "Tanaka-san wa seikou shita ni taishite, Satou-san wa shippai shimashita.",
-          "vi": "In contrast to Tanaka-san's success, Satou-san failed."
+          "vi": "Trái ngược với việc anh Tanaka đã thành công, anh Sato lại thất bại."
         },
         {
           "jp": "彼の意見に対して、私は反対の立場を取りました。",
           "romaji": "Kare no iken ni taishite, watashi wa hantai no tachiba wo torimashita.",
-          "vi": "In response to his opinion, I took an opposing stance."
+          "vi": "Đối với ý kiến của anh ấy, tôi đã giữ lập trường phản đối."
         }
       ]
     },
@@ -2453,22 +2453,22 @@
       "rule": "Động từ-casual + に比べて, Tính từ い + に比べて, Tính từ な + だ/である + に比べて, Danh từ + だ/である + に比べて",
       "example": "夏に比べて、冬は寒いです。",
       "exampleRomaji": "Natsu ni kurabete, fuyu wa samui desu.",
-      "translation": "Winter is cold compared to summer.",
+      "translation": "So với mùa hè thì mùa đông lạnh hơn.",
       "examples": [
         {
           "jp": "このトマトは赤いトマトに比べて美味しくない。",
           "romaji": "Kono tomato wa akai tomato ni kurabete oishikunai.",
-          "vi": "This tomato is not as delicious compared to the red tomatoes."
+          "vi": "So với những quả cà chua đỏ thì quả cà chua này không ngon bằng."
         },
         {
           "jp": "彼は私に比べて英語が上手です。",
           "romaji": "Kare wa watashi ni kurabete eigo ga jouzu desu.",
-          "vi": "He is better at English compared to me."
+          "vi": "So với tôi thì anh ấy giỏi tiếng Anh hơn."
         },
         {
           "jp": "東京に比べて、京都は静かな町です。",
           "romaji": "Toukyou ni kurabete, Kyouto wa shizukana machi desu.",
-          "vi": "Kyoto is a quieter city compared to Tokyo."
+          "vi": "So với Tokyo thì Kyoto là một thành phố yên tĩnh."
         }
       ]
     },
@@ -2482,22 +2482,22 @@
       "rule": "Danh từ + に関して",
       "example": "健康に関して気を付けることが大切です。",
       "exampleRomaji": "Kenkou ni kanshite ki wo tsukeru koto ga taisetsu desu.",
-      "translation": "It is important to be careful regarding health.",
+      "translation": "Việc chú ý đến các vấn đề liên quan đến sức khỏe là rất quan trọng.",
       "examples": [
         {
           "jp": "このプロジェクトに関しては、彼がすべての詳細を知っています。",
           "romaji": "Kono purojekuto ni kanshite wa, kare ga subete no shousai wo shitteimasu.",
-          "vi": "Regarding this project, he knows all the details."
+          "vi": "Liên quan đến dự án này, anh ấy nắm rõ mọi chi tiết."
         },
         {
           "jp": "環境問題に関して、私たちはもっと責任を持たなければなりません。",
           "romaji": "Kankyou mondai ni kanshite, watashitachi wa motto sekinin wo motanakereba narimasen.",
-          "vi": "Concerning environmental issues, we must take more responsibility."
+          "vi": "Liên quan đến các vấn đề môi trường, chúng ta phải có trách nhiệm hơn nữa."
         },
         {
           "jp": "この事件に関しての情報はまだ十分ではありません。",
           "romaji": "Kono jiken ni kanshite no jouhou wa mada juubun de wa arimasen.",
-          "vi": "The information regarding this incident is still insufficient."
+          "vi": "Thông tin liên quan đến vụ việc này hiện vẫn chưa đầy đủ."
         }
       ]
     },
@@ -2511,22 +2511,22 @@
       "rule": "Noun1 + の + Noun2",
       "example": "これは私の傘です。",
       "exampleRomaji": "Kore wa watashi no kasa desu.",
-      "translation": "This is my umbrella.",
+      "translation": "Đây là chiếc ô của tôi.",
       "examples": [
         {
           "jp": "あのビルは東京の有名な観光スポットです。",
           "romaji": "Ano biru wa Toukyou no yuumei na kankou supotto desu.",
-          "vi": "That building is a famous tourist spot in Tokyo."
+          "vi": "Tòa nhà kia là một địa điểm du lịch nổi tiếng của Tokyo."
         },
         {
           "jp": "彼は部長の秘書です。",
           "romaji": "Kare wa buchou no hisho desu.",
-          "vi": "He is the chief's secretary."
+          "vi": "Anh ấy là thư ký của trưởng phòng."
         },
         {
           "jp": "彼女は音楽の先生です。",
           "romaji": "Kanojo wa ongaku no sensei desu.",
-          "vi": "She is a music teacher."
+          "vi": "Cô ấy là giáo viên âm nhạc."
         }
       ]
     },
@@ -2540,22 +2540,22 @@
       "rule": "Động từ-ますstem + ばかり, Tính từ い + ばかり, Tính từ な + ばかり, Danh từ + ばかり",
       "example": "彼はゲームばかりしている。",
       "exampleRomaji": "Kare wa geemu bakari shite iru.",
-      "translation": "He is always playing games.",
+      "translation": "Anh ấy chỉ toàn chơi trò chơi điện tử thôi.",
       "examples": [
         {
           "jp": "この部屋は綺麗なものばかりだ。",
           "romaji": "Kono heya wa kirei na mono bakari da.",
-          "vi": "This room has nothing but clean things."
+          "vi": "Căn phòng này toàn là những món đồ đẹp đẽ."
         },
         {
           "jp": "彼女は勉強ばかりしていて、遊んでいる暇がない。",
           "romaji": "Kanojo wa benkyou bakari shite ite, asonde iru hima ga nai.",
-          "vi": "She is always studying and has no time to play."
+          "vi": "Cô ấy chỉ toàn học hành nên chẳng có thời gian đi chơi."
         },
         {
           "jp": "彼の話は嘘ばかりで、信じることができない。",
           "romaji": "Kare no hanashi wa uso bakari de, shinjiru koto ga dekinai.",
-          "vi": "His words are nothing but lies, and I cannot believe them."
+          "vi": "Lời anh ấy nói toàn là dối trá nên tôi không thể tin được."
         }
       ]
     },
@@ -2569,22 +2569,22 @@
       "rule": "Động từ-casual + ばかりか/も, Tính từ い + ばかりか/も, Tính từ な + だ + ばかりか/も, Danh từ + だ + ばかりか/も",
       "example": "彼女は英語ばかりか、フランス語も話せます。",
       "exampleRomaji": "Kanojo wa eigo bakarika, furansugo mo hanasemasu.",
-      "translation": "Not only can she speak English, but she can also speak French.",
+      "translation": "Cô ấy không những nói được tiếng Anh mà còn nói được cả tiếng Pháp.",
       "examples": [
         {
           "jp": "このレストランは味が良いばかりか、サービスも素晴らしい。",
           "romaji": "Kono resutoran wa aji ga yoi bakarika, saabisu mo subarashii.",
-          "vi": "Not only does this restaurant have great taste, but the service is also wonderful."
+          "vi": "Nhà hàng này không những có hương vị thơm ngon mà dịch vụ cũng tuyệt vời."
         },
         {
           "jp": "パーティは楽しかったばかりか、料理も美味しかった。",
           "romaji": "Paatii wa tanoshikatta bakarika, ryouri mo oishikatta.",
-          "vi": "Not only was the party fun, but the food was also delicious."
+          "vi": "Bữa tiệc không những rất vui mà đồ ăn cũng rất ngon."
         },
         {
           "jp": "彼は頭がいいばかりか、スポーツも得意だ。",
           "romaji": "Kare wa atama ga ii bakarika, supootsu mo tokui da.",
-          "vi": "Not only is he smart, but he is also good at sports."
+          "vi": "Anh ấy không những thông minh mà còn giỏi cả thể thao."
         }
       ]
     },
@@ -2598,22 +2598,22 @@
       "rule": "Động từ-casual + はずだ, Tính từ い + はずだ, Tính từ な + なはずだ, Danh từ + のはずだ",
       "example": "彼はもう着いたはずだ。",
       "exampleRomaji": "Kare wa mou tsuita hazu da.",
-      "translation": "He should have arrived by now.",
+      "translation": "Chắc hẳn anh ấy đã đến nơi rồi.",
       "examples": [
         {
           "jp": "この薬を飲むと、痛みがなくなるはずだ。",
           "romaji": "Kono kusuri wo nomu to, itami ga nakunaru hazu da.",
-          "vi": "If you take this medicine, the pain should go away."
+          "vi": "Nếu uống thuốc này thì chắc chắn cơn đau sẽ hết."
         },
         {
           "jp": "明日は晴れるはずだ。",
           "romaji": "Ashita wa hareru hazu da.",
-          "vi": "It is supposed to be sunny tomorrow."
+          "vi": "Ngày mai chắc chắn trời sẽ nắng."
         },
         {
           "jp": "彼女は元気なはずだ。",
           "romaji": "Kanojo wa genki na hazu da.",
-          "vi": "She is supposed to be well."
+          "vi": "Chắc hẳn cô ấy vẫn khỏe mạnh."
         }
       ]
     },
@@ -2627,22 +2627,22 @@
       "rule": "Động từ-ば form + ～のに, Tính từ い-ば form + ～のに, Tính từ な + であれば + ～のに, Danh từ + であれば + ～のに",
       "example": "もっと早く来れば、電車に間に合ったのに。",
       "exampleRomaji": "Motto hayaku kureba, densha ni maniatta noni.",
-      "translation": "If only I had come earlier, I would have made it to the train.",
+      "translation": "Giá mà đến sớm hơn thì đã kịp chuyến tàu rồi.",
       "examples": [
         {
           "jp": "もっと勉強すれば、試験に合格したのに。",
           "romaji": "Motto benkyou sureba, shiken ni goukaku shita noni.",
-          "vi": "I wish I had studied more, I would have passed the exam."
+          "vi": "Giá mà học hành chăm chỉ hơn thì đã đỗ kỳ thi rồi."
         },
         {
           "jp": "彼女がもっと優しければ、彼と上手くいくのに。",
           "romaji": "Kanojo ga motto yasashikereba, kare to umaku iku noni.",
-          "vi": "If only she were kinder, she would get along with him."
+          "vi": "Giá mà cô ấy dịu dàng hơn thì đã hòa thuận với anh ấy rồi."
         },
         {
           "jp": "日本語が上手であれば、この本が読めるのに。",
           "romaji": "Nihongo ga jouzu de areba, kono hon ga yomeru noni.",
-          "vi": "I wish I were good at Japanese, then I could read this book."
+          "vi": "Giá mà giỏi tiếng Nhật thì tôi đã có thể đọc cuốn sách này rồi."
         }
       ]
     },
@@ -2656,22 +2656,22 @@
       "rule": "Động từ-casual + ば + Động từ-casual + ほど, Tính từ い + ば + Tính từ い + ほど, Tính từ な + であれば + Tính từ な + ほど",
       "example": "早く起きれば起きるほど、時間がたくさんある。",
       "exampleRomaji": "Hayaku okireba okiru hodo, jikan ga takusan aru.",
-      "translation": "The earlier you wake up, the more time you have.",
+      "translation": "Càng dậy sớm thì càng có nhiều thời gian.",
       "examples": [
         {
           "jp": "練習すればするほど、上達します。",
           "romaji": "Renshuu sureba suru hodo, joutatsu shimasu.",
-          "vi": "The more you practice, the more you will improve."
+          "vi": "Càng luyện tập nhiều thì sẽ càng tiến bộ."
         },
         {
           "jp": "料理が美味しければ美味しいほど、皆が喜びます。",
           "romaji": "Ryouri ga oishikereba oishii hodo, mina ga yorokobimasu.",
-          "vi": "The more delicious the food is, the happier everyone will be."
+          "vi": "Món ăn càng ngon thì mọi người càng vui."
         },
         {
           "jp": "日本語が上手であれば上手なほど、日本の生活が楽になります。",
           "romaji": "Nihongo ga jouzu de areba jouzu na hodo, Nihon no seikatsu ga raku ni narimasu.",
-          "vi": "The better your Japanese is, the easier life in Japan will be."
+          "vi": "Tiếng Nhật càng giỏi thì cuộc sống ở Nhật sẽ càng trở nên dễ dàng hơn."
         }
       ]
     },
@@ -2685,22 +2685,22 @@
       "rule": "Noun1 + はもちろん + Noun2 + も",
       "example": "彼は数学はもちろん、英語も得意です。",
       "exampleRomaji": "Kare wa suugaku wa mochiron, eigo mo tokui desu.",
-      "translation": "Not only is he good at math, but he is also good at English.",
+      "translation": "Anh ấy đương nhiên là giỏi toán, mà tiếng Anh cũng rất giỏi.",
       "examples": [
         {
           "jp": "このレストランは和食はもちろん、洋食も美味しいです。",
           "romaji": "Kono resutoran wa washoku wa mochiron, youshoku mo oishii desu.",
-          "vi": "This restaurant not only has delicious Japanese food but also delicious Western food."
+          "vi": "Nhà hàng này đương nhiên là có món Nhật ngon, mà món Âu cũng rất ngon."
         },
         {
           "jp": "私の趣味は音楽はもちろん、読書も大好きです。",
           "romaji": "Watashi no shumi wa ongaku wa mochiron, dokusho mo daisuki desu.",
-          "vi": "My hobbies are not only listening to music, but I also love reading."
+          "vi": "Sở thích của tôi đương nhiên là âm nhạc, mà tôi cũng rất thích đọc sách nữa."
         },
         {
           "jp": "東京は観光はもちろん、ビジネスも盛んです。",
           "romaji": "Toukyou wa kankou wa mochiron, bijinesu mo sakan desu.",
-          "vi": "Tokyo is not only famous for sightseeing but also has a thriving business scene."
+          "vi": "Tokyo đương nhiên là phát triển mạnh về du lịch, mà hoạt động kinh doanh cũng rất sôi động."
         }
       ]
     },
@@ -2714,22 +2714,22 @@
       "rule": "Động từ-ば-form + よかった, Tính từ い-く + ばよかった, Tính từ な + ならよかった",
       "example": "もっと早く起きればよかった。",
       "exampleRomaji": "Motto hayaku okireba yokatta.",
-      "translation": "I wish I had woken up earlier.",
+      "translation": "Giá mà tôi đã dậy sớm hơn thì tốt biết mấy.",
       "examples": [
         {
           "jp": "昨日のパーティーに行けばよかった。",
           "romaji": "Kinou no paatii ni ikeba yokatta.",
-          "vi": "I wish I had gone to yesterday's party."
+          "vi": "Giá mà tôi đã đi dự bữa tiệc hôm qua thì tốt rồi."
         },
         {
           "jp": "もっと安いものを買えばよかった。",
           "romaji": "Motto yasui mono wo kaeba yokatta.",
-          "vi": "I wish I had bought something cheaper."
+          "vi": "Giá mà tôi đã mua thứ rẻ hơn thì tốt rồi."
         },
         {
           "jp": "あの時、もっと勉強すればよかった。",
           "romaji": "Ano toki, motto benkyou sureba yokatta.",
-          "vi": "I wish I had studied more at that time."
+          "vi": "Giá mà lúc đó tôi đã học hành chăm chỉ hơn thì tốt rồi."
         }
       ]
     },
@@ -2743,22 +2743,22 @@
       "rule": "Động từ (Thể từ điển) + ふりをする, Tính từ い + ふりをする, Tính từ な + ふりをする, Danh từ + ふりをする",
       "example": "彼は知らないふりをしました。",
       "exampleRomaji": "Kare wa shiranai furi wo shimashita.",
-      "translation": "He pretended not to know.",
+      "translation": "Anh ấy đã giả vờ như không biết.",
       "examples": [
         {
           "jp": "彼女は病気のふりをして、学校を休みました。",
           "romaji": "Kanojo wa byouki no furi wo shite, gakkou wo yasumimashita.",
-          "vi": "She pretended to be sick and skipped school."
+          "vi": "Cô ấy đã giả vờ bị ốm để nghỉ học."
         },
         {
           "jp": "彼は嬉しいふりをしていますが、本当は悲しいです。",
           "romaji": "Kare wa ureshii furi wo shiteimasu ga, hontou wa kanashii desu.",
-          "vi": "He is pretending to be happy, but he is actually sad."
+          "vi": "Anh ấy đang giả vờ vui vẻ nhưng thực ra lại rất buồn."
         },
         {
           "jp": "彼女はリーダーのふりをして、チームを率いました。",
           "romaji": "Kanojo wa riidaa no furi wo shite, chiimu wo hikimashita.",
-          "vi": "She pretended to be a leader and led the team."
+          "vi": "Cô ấy đã giả làm người lãnh đạo và dẫn dắt cả đội."
         }
       ]
     },
@@ -2772,22 +2772,22 @@
       "rule": "Động từ-Thể từ điển + べきだ",
       "example": "勉強するべきだ。",
       "exampleRomaji": "Benkyou suru beki da.",
-      "translation": "You should study.",
+      "translation": "Bạn nên học bài.",
       "examples": [
         {
           "jp": "早く寝るべきだ。",
           "romaji": "Hayaku neru beki da.",
-          "vi": "You should sleep early."
+          "vi": "Bạn nên đi ngủ sớm."
         },
         {
           "jp": "静かにするべきだ。",
           "romaji": "Shizuka ni suru beki da.",
-          "vi": "You should be quiet."
+          "vi": "Bạn nên giữ yên lặng."
         },
         {
           "jp": "彼に謝るべきだ。",
           "romaji": "Kare ni ayamaru beki da.",
-          "vi": "You should apologize to him."
+          "vi": "Bạn nên xin lỗi anh ấy."
         }
       ]
     },
@@ -2801,22 +2801,22 @@
       "rule": "Động từ-casual + ほど, Tính từ い + ほど, Tính từ な + ほど, Danh từ + ほど",
       "example": "彼女は私ほど速く走ることができません。",
       "exampleRomaji": "Kanojo wa watashi hodo hayaku hashiru koto ga dekimasen.",
-      "translation": "She cannot run as fast as me.",
+      "translation": "Cô ấy không thể chạy nhanh bằng tôi.",
       "examples": [
         {
           "jp": "このケーキはあのケーキほど美味しくない。",
           "romaji": "Kono keeki wa ano keeki hodo oishikunai.",
-          "vi": "This cake is not as delicious as that cake."
+          "vi": "Chiếc bánh ngọt này không ngon bằng chiếc bánh kia."
         },
         {
           "jp": "日本ほど四季がはっきりしている国はない。",
           "romaji": "Nihon hodo shiki ga hakkiri shite iru kuni wa nai.",
-          "vi": "There is no country with as distinct seasons as Japan."
+          "vi": "Không có đất nước nào có bốn mùa rõ rệt như Nhật Bản."
         },
         {
           "jp": "東京は大阪ほど人が多くない。",
           "romaji": "Toukyou wa Oosaka hodo hito ga ookunai.",
-          "vi": "Tokyo does not have as many people as Osaka."
+          "vi": "Tokyo không có nhiều người bằng Osaka."
         }
       ]
     },
@@ -2830,22 +2830,22 @@
       "rule": "Động từ-ます form, remove final る + ように",
       "example": "明日のテストで良い点をとりますように。",
       "exampleRomaji": "Ashita no tesuto de ii ten wo torimasu you ni.",
-      "translation": "I hope I get good grades on tomorrow's test.",
+      "translation": "Cầu mong sao tôi sẽ đạt điểm cao trong bài kiểm tra ngày mai.",
       "examples": [
         {
           "jp": "彼が無事に帰ってきますように。",
           "romaji": "Kare ga buji ni kaette kimasu you ni.",
-          "vi": "I hope he comes back safely."
+          "vi": "Cầu mong sao anh ấy sẽ trở về bình an."
         },
         {
           "jp": "みんなが健康でいられますように。",
           "romaji": "Minna ga kenkou de iraremasu you ni.",
-          "vi": "I hope everyone stays healthy."
+          "vi": "Cầu mong sao mọi người đều luôn khỏe mạnh."
         },
         {
           "jp": "彼女に幸せになりますように。",
           "romaji": "Kanojo ni shiawase ni narimasu you ni.",
-          "vi": "I hope she becomes happy."
+          "vi": "Cầu mong sao cô ấy sẽ được hạnh phúc."
         }
       ]
     },
@@ -2859,22 +2859,22 @@
       "rule": "まったく + Động từ-negative, まったく + Tính từ い-negative, まったく + Tính từ な-negative",
       "example": "彼は、まったく覚えていない。",
       "exampleRomaji": "Kare wa, mattaku oboete inai.",
-      "translation": "He doesn't remember at all.",
+      "translation": "Anh ấy hoàn toàn không nhớ gì cả.",
       "examples": [
         {
           "jp": "この部屋はまったく暖かくない。",
           "romaji": "Kono heya wa mattaku atatakakunai.",
-          "vi": "This room is not warm at all."
+          "vi": "Căn phòng này hoàn toàn không ấm áp chút nào."
         },
         {
           "jp": "彼女はまったく遅れていない。",
           "romaji": "Kanojo wa mattaku okurete inai.",
-          "vi": "She is not late at all."
+          "vi": "Cô ấy hoàn toàn không đến muộn chút nào."
         },
         {
           "jp": "これはまったく便利ではない。",
           "romaji": "Kore wa mattaku benri de wa nai.",
-          "vi": "This is not convenient at all."
+          "vi": "Cái này hoàn toàn không tiện lợi chút nào."
         }
       ]
     },
@@ -2888,22 +2888,22 @@
       "rule": "Động từ-casual + まで, Tính từ い + まで, Tính từ な + まで, Danh từ + まで",
       "example": "10時まで働きます。",
       "exampleRomaji": "Ju-ji made hatarakimasu.",
-      "translation": "I will work until 10 o'clock.",
+      "translation": "Tôi sẽ làm việc đến 10 giờ.",
       "examples": [
         {
           "jp": "東京まで電車で行きます。",
           "romaji": "Toukyou made densha de ikimasu.",
-          "vi": "I will go by train as far as Tokyo."
+          "vi": "Tôi sẽ đi tàu điện đến tận Tokyo."
         },
         {
           "jp": "彼は疲れるまで走りました。",
           "romaji": "Kare wa tsukareru made hashirimashita.",
-          "vi": "He ran until he got tired."
+          "vi": "Anh ấy đã chạy cho đến khi mệt lử."
         },
         {
           "jp": "5ページまで読んでください。",
           "romaji": "Go-peeji made yonde kudasai.",
-          "vi": "Please read up to page 5."
+          "vi": "Xin hãy đọc cho đến trang 5."
         }
       ]
     },
@@ -2917,22 +2917,22 @@
       "rule": "Động từ bỏ ます + まま, Tính từ い + まま, Tính từ な + なまま, Danh từ + のまま",
       "example": "部屋の窓を開けたまま寝ました。",
       "exampleRomaji": "Heya no mado wo aketa mama nemashita.",
-      "translation": "I slept with the window of the room open.",
+      "translation": "Tôi đã ngủ mà vẫn để nguyên cửa sổ phòng mở.",
       "examples": [
         {
           "jp": "熱いままのコーヒーを飲んで、舌を焦がしました。",
           "romaji": "Atsui mama no koohii wo nonde, shita wo kogashimashita.",
-          "vi": "I drank the coffee while it was still hot and burned my tongue."
+          "vi": "Tôi đã uống cà phê lúc vẫn còn nóng nguyên nên bị bỏng lưỡi."
         },
         {
           "jp": "彼は忙しいなまま、休みの日も仕事をしています。",
           "romaji": "Kare wa isogashii na mama, yasumi no hi mo shigoto wo shiteimasu.",
-          "vi": "He continues to be busy, working even on his days off."
+          "vi": "Anh ấy cứ bận rộn mãi như thế, đến ngày nghỉ cũng vẫn làm việc."
         },
         {
           "jp": "彼女は故郷にいるまま、外国に行かないで仕事を見つけた。",
           "romaji": "Kanojo wa furusato ni iru mama, gaikoku ni ikanaide shigoto wo mitsuketa.",
-          "vi": "She found a job without going abroad, staying in her hometown."
+          "vi": "Cô ấy vẫn ở nguyên tại quê nhà, không đi nước ngoài mà tìm được việc làm."
         }
       ]
     },
@@ -2946,22 +2946,22 @@
       "rule": "まるで + phrase/câu + よう",
       "example": "彼女はまるで天使のように美しい。",
       "exampleRomaji": "Kanojo wa maru de tenshi no you ni utsukushii.",
-      "translation": "She is as beautiful as an angel.",
+      "translation": "Cô ấy đẹp hệt như một thiên thần.",
       "examples": [
         {
           "jp": "彼はまるでロボットのように仕事をしている。",
           "romaji": "Kare wa maru de robotto no you ni shigoto wo shite iru.",
-          "vi": "He works as if he is a robot."
+          "vi": "Anh ấy làm việc giống hệt như một người máy."
         },
         {
           "jp": "あの家はまるでお城のようだ。",
           "romaji": "Ano ie wa maru de oshiro no you da.",
-          "vi": "That house is just like a castle."
+          "vi": "Ngôi nhà kia trông giống hệt như một tòa lâu đài."
         },
         {
           "jp": "ここはまるで楽園のような場所です。",
           "romaji": "Koko wa maru de rakuen no you na basho desu.",
-          "vi": "This place is as though it's a paradise."
+          "vi": "Nơi này giống hệt như một chốn thiên đường vậy."
         }
       ]
     },
@@ -2975,22 +2975,22 @@
       "rule": "Động từ-て form + みる",
       "example": "彼は走ってみたが、まだ膝が痛いと感じた。",
       "exampleRomaji": "Kare wa hashitte mita ga, mada hiza ga itai to kanjita.",
-      "translation": "He tried running, but he still felt pain in his knee.",
+      "translation": "Anh ấy đã thử chạy xem sao, nhưng vẫn cảm thấy đầu gối còn đau.",
       "examples": [
         {
           "jp": "彼女は料理を作ってみたが、失敗してしまった。",
           "romaji": "Kanojo wa ryouri o tsukutte mita ga, shippai shite shimatta.",
-          "vi": "She tried cooking but ended up failing."
+          "vi": "Cô ấy đã thử nấu ăn nhưng lại làm hỏng mất."
         },
         {
           "jp": "初めてのデートで、彼は彼女にサプライズをしようと考え、歌ってみた。",
           "romaji": "Hajimete no deeto de, kare wa kanojo ni sapuraizu o shiyou to kangae, utatte mita.",
-          "vi": "On their first date, he thought of surprising her and tried singing."
+          "vi": "Trong buổi hẹn hò đầu tiên, anh ấy định tạo bất ngờ cho cô ấy nên đã thử hát một bài."
         },
         {
           "jp": "このケーキは美味しそうだから、味見に食べてみる。",
           "romaji": "Kono keeki wa oishisou dakara, ajimi ni tabete miru.",
-          "vi": "Since this cake looks delicious, I will try tasting it."
+          "vi": "Chiếc bánh kem này trông có vẻ ngon quá, tôi sẽ ăn thử xem vị thế nào."
         }
       ]
     },
@@ -3004,22 +3004,22 @@
       "rule": "Động từ-casual + みたいだ, Tính từ い + みたいだ, Tính từ な + みたいだ, Danh từ + みたいだ",
       "example": "彼は怒っているみたいだ。",
       "exampleRomaji": "Kare wa okotte iru mitai da.",
-      "translation": "He seems to be angry.",
+      "translation": "Anh ấy có vẻ đang giận đấy.",
       "examples": [
         {
           "jp": "そのビルは古いみたいだ。",
           "romaji": "Sono biru wa furui mitai da.",
-          "vi": "That building looks old."
+          "vi": "Tòa nhà đó có vẻ cũ rồi."
         },
         {
           "jp": "彼女は疲れているみたいだ。",
           "romaji": "Kanojo wa tsukarete iru mitai da.",
-          "vi": "She seems to be tired."
+          "vi": "Cô ấy có vẻ đang mệt mỏi."
         },
         {
           "jp": "この料理は辛いみたいだ。",
           "romaji": "Kono ryouri wa karai mitai da.",
-          "vi": "This dish seems to be spicy."
+          "vi": "Món ăn này có vẻ cay đấy."
         }
       ]
     },
@@ -3033,22 +3033,22 @@
       "rule": "めったに + Động từ[ない-form] / めったに + Tính từ い[ない-form] / めったに + Tính từ な[じゃない/ではない-form]",
       "example": "彼はめったに外食しない。",
       "exampleRomaji": "Kare wa metta ni gaishoku shinai.",
-      "translation": "He hardly ever eats out.",
+      "translation": "Anh ấy hiếm khi đi ăn ngoài.",
       "examples": [
         {
           "jp": "私はめったに寿司を食べない。",
           "romaji": "Watashi wa metta ni sushi wo tabenai.",
-          "vi": "I seldom eat sushi."
+          "vi": "Tôi hiếm khi ăn sushi."
         },
         {
           "jp": "この地域はめったに雪が降らない。",
           "romaji": "Kono chiiki wa metta ni yuki ga furanai.",
-          "vi": "It hardly ever snows in this area."
+          "vi": "Khu vực này hiếm khi có tuyết rơi."
         },
         {
           "jp": "彼女はめったに怒らない。",
           "romaji": "Kanojo wa metta ni okoranai.",
-          "vi": "She hardly ever gets angry."
+          "vi": "Cô ấy hiếm khi nổi giận."
         }
       ]
     },
@@ -3062,22 +3062,22 @@
       "rule": "Động từ-negative + めったにない, Tính từ い-negative + めったにない, Tính từ な-negative + めったにない, Danh từ-negative + めったにない",
       "example": "この町では雪が降ることはめったにない。",
       "exampleRomaji": "Kono machi de wa yuki ga furu koto wa metta ni nai.",
-      "translation": "It hardly ever snows in this town.",
+      "translation": "Ở thị trấn này hiếm khi có chuyện tuyết rơi.",
       "examples": [
         {
           "jp": "彼はめったに外食しない。",
           "romaji": "Kare wa metta ni gaishoku shinai.",
-          "vi": "He rarely eats out."
+          "vi": "Anh ấy hiếm khi ăn ở ngoài."
         },
         {
           "jp": "友達が遊びに来るのはめったにない。",
           "romaji": "Tomodachi ga asobi ni kuru no wa metta ni nai.",
-          "vi": "Friends seldom come to visit."
+          "vi": "Chuyện bạn bè đến chơi thì hiếm lắm."
         },
         {
           "jp": "彼女はめったに怒らない。",
           "romaji": "Kanojo wa metta ni okoranai.",
-          "vi": "She hardly ever gets angry."
+          "vi": "Cô ấy hiếm khi tức giận."
         }
       ]
     },
@@ -3091,22 +3091,22 @@
       "rule": "もしかすると + câu + かもしれない",
       "example": "もしかすると彼は遅刻するかもしれない。",
       "exampleRomaji": "Moshikasuru to kare wa chikoku suru kamoshirenai.",
-      "translation": "Maybe he might be late.",
+      "translation": "Biết đâu chừng anh ấy có thể sẽ đến muộn.",
       "examples": [
         {
           "jp": "もしかすると彼女は疲れているかもしれない。",
           "romaji": "Moshikasuru to kanojo wa tsukarete iru kamoshirenai.",
-          "vi": "Perhaps she might be tired."
+          "vi": "Biết đâu chừng cô ấy đang mệt cũng nên."
         },
         {
           "jp": "もしかすると雨が降るかもしれない。",
           "romaji": "Moshikasuru to ame ga furu kamoshirenai.",
-          "vi": "It might rain, maybe."
+          "vi": "Biết đâu chừng trời có thể sẽ mưa."
         },
         {
           "jp": "もしかすると彼らはその映画が好きじゃないかもしれない。",
           "romaji": "Moshikasuru to karera wa sono eiga ga suki janai kamoshirenai.",
-          "vi": "Maybe they might not like that movie."
+          "vi": "Biết đâu chừng họ lại không thích bộ phim đó."
         }
       ]
     },
@@ -3120,22 +3120,22 @@
       "rule": "もし + Động từ-casual past + なら, もし + Tính từ い-casual past + なら, もし + Tính từ な + だったなら, もし + Danh từ + だったなら",
       "example": "もし雨が降ったなら、傘を持って行きましょう。",
       "exampleRomaji": "Moshi ame ga futta nara, kasa wo motte ikimashou.",
-      "translation": "If it rains, let's bring an umbrella.",
+      "translation": "Nếu như trời mưa thì chúng ta hãy mang theo ô nhé.",
       "examples": [
         {
           "jp": "もしケーキが美味しくなかったなら、誰も食べないでしょう。",
           "romaji": "Moshi keeki ga oishikunakatta nara, daremo tabenai deshou.",
-          "vi": "If the cake was not delicious, nobody would eat it."
+          "vi": "Nếu như bánh kem mà không ngon thì chắc sẽ chẳng ai ăn đâu."
         },
         {
           "jp": "もし彼が病気だったなら、すぐに病院に行かせてあげてください。",
           "romaji": "Moshi kare ga byouki datta nara, sugu ni byouin ni ikasete agete kudasai.",
-          "vi": "If he was sick, please take him to the hospital right away."
+          "vi": "Nếu như anh ấy bị ốm thì xin hãy cho anh ấy đến bệnh viện ngay nhé."
         },
         {
           "jp": "もし彼女が学生だったなら、このレストランは割引があるでしょう。",
           "romaji": "Moshi kanojo ga gakusei datta nara, kono resutoran wa waribiki ga aru deshou.",
-          "vi": "If she were a student, there would be a discount at this restaurant."
+          "vi": "Nếu như cô ấy là sinh viên thì nhà hàng này chắc sẽ có giảm giá đấy."
         }
       ]
     },
@@ -3149,22 +3149,22 @@
       "rule": "もし + Động từ-て form + も / もし + Tính từ い(く) + ても / もし + Tính từ な/Danh từ + でも",
       "example": "もし雨が降っても、ピクニックに行きます。",
       "exampleRomaji": "Moshi ame ga futtemo, pikunikku ni ikimasu.",
-      "translation": "Even if it rains, we will go on a picnic.",
+      "translation": "Giả sử trời có mưa thì chúng tôi vẫn đi dã ngoại.",
       "examples": [
         {
           "jp": "もし彼が謝っても、まだ怒っているでしょう。",
           "romaji": "Moshi kare ga ayamattemo, mada okotteiru deshou.",
-          "vi": "Even if he apologizes, I will still be angry."
+          "vi": "Giả sử anh ấy có xin lỗi đi nữa thì chắc tôi vẫn còn giận."
         },
         {
           "jp": "もし試験に合格しても、まだ勉強を続けます。",
           "romaji": "Moshi shiken ni goukaku shitemo, mada benkyou wo tsuzukemasu.",
-          "vi": "Even if I pass the exam, I will still continue studying."
+          "vi": "Dù có đỗ kỳ thi đi nữa thì tôi vẫn sẽ tiếp tục học."
         },
         {
           "jp": "もし彼女が遅く来ても、待っています。",
           "romaji": "Moshi kanojo ga osoku kite mo, matteimasu.",
-          "vi": "Even if she comes late, I will wait."
+          "vi": "Dù cô ấy có đến muộn thì tôi vẫn sẽ đợi."
         }
       ]
     },
@@ -3178,22 +3178,22 @@
       "rule": "Động từ-casual + なら, Tính từ い + なら, Tính từ な + なら, Danh từ + なら",
       "example": "もしも明日雨が降ったなら、出かけません。",
       "exampleRomaji": "Moshimo ashita ame ga futta nara, dekakemasen.",
-      "translation": "If it rains tomorrow, I won't go out.",
+      "translation": "Nếu giả sử ngày mai trời mưa thì tôi sẽ không ra ngoài.",
       "examples": [
         {
           "jp": "もしも彼が来なかったなら、私たちだけでパーティーをします。",
           "romaji": "Moshimo kare ga konakatta nara, watashitachi dake de paatii wo shimasu.",
-          "vi": "If he doesn't come, we'll have the party just by ourselves."
+          "vi": "Nếu giả sử anh ấy không đến thì chúng ta sẽ tự tổ chức tiệc với nhau."
         },
         {
           "jp": "もしも彼女が疲れているなら、休ませてあげてください。",
           "romaji": "Moshimo kanojo ga tsukarete iru nara, yasumasete agete kudasai.",
-          "vi": "If she is tired, please let her rest."
+          "vi": "Nếu giả sử cô ấy đang mệt thì xin hãy để cô ấy nghỉ ngơi."
         },
         {
           "jp": "もしもそれが真実なら、認めなければなりません。",
           "romaji": "Moshimo sore ga shinjitsu nara, mitomenakereba narimasen.",
-          "vi": "If that is true, we have to admit it."
+          "vi": "Nếu giả sử điều đó là sự thật thì chúng ta bắt buộc phải thừa nhận."
         }
       ]
     },
@@ -3207,22 +3207,22 @@
       "rule": "Động từ-Thể ý hướng + としない",
       "example": "彼は勉強しようとしない。",
       "exampleRomaji": "Kare wa benkyou shiyou to shinai.",
-      "translation": "He doesn't show any sign of trying to study.",
+      "translation": "Anh ấy không hề chịu học bài.",
       "examples": [
         {
           "jp": "彼女は謝ろうとしない。",
           "romaji": "Kanojo wa ayamarou to shinai.",
-          "vi": "She doesn't show any intention of apologizing."
+          "vi": "Cô ấy không hề có ý định xin lỗi."
         },
         {
           "jp": "息子は部屋を片付けようとしない。",
           "romaji": "Musuko wa heya wo katazuke you to shinai.",
-          "vi": "My son doesn't show any intention of cleaning his room."
+          "vi": "Con trai tôi không chịu dọn dẹp phòng gì cả."
         },
         {
           "jp": "犬は散歩に行こうとしない。",
           "romaji": "Inu wa sanpo ni ikou to shinai.",
-          "vi": "The dog doesn't show any sign of wanting to go for a walk."
+          "vi": "Con chó không chịu đi dạo."
         }
       ]
     },
@@ -3236,22 +3236,22 @@
       "rule": "Động từ-volitional + と思う",
       "example": "今日は早く寝ようと思います。",
       "exampleRomaji": "Kyou wa hayaku neyou to omoimasu.",
-      "translation": "I think I will go to bed early today.",
+      "translation": "Hôm nay tôi định sẽ đi ngủ sớm.",
       "examples": [
         {
           "jp": "明日美術館に行こうと思っています。",
           "romaji": "Ashita bijutsukan ni ikou to omotteimasu.",
-          "vi": "I am planning to go to the art museum tomorrow."
+          "vi": "Ngày mai tôi đang định sẽ đi bảo tàng mỹ thuật."
         },
         {
           "jp": "新しいカメラを買おうと思います。",
           "romaji": "Atarashii kamera wo kaou to omoimasu.",
-          "vi": "I think I will buy a new camera."
+          "vi": "Tôi định sẽ mua một chiếc máy ảnh mới."
         },
         {
           "jp": "来週友達と映画を見ようと思っています。",
           "romaji": "Raishuu tomodachi to eiga wo miyou to omotteimasu.",
-          "vi": "I am planning to watch a movie with my friend next week."
+          "vi": "Tuần sau tôi đang định sẽ đi xem phim với bạn."
         }
       ]
     },
@@ -3265,22 +3265,22 @@
       "rule": "Động từ-casual + ように, Tính từ い + ように, Tính từ な + に, Danh từ + のように",
       "example": "早く家に帰るように、仕事を急いで終わらせました。",
       "exampleRomaji": "Hayaku ie ni kaeru you ni, shigoto wo isoide owarasemashita.",
-      "translation": "In order to get home early, I hurried to finish my work.",
+      "translation": "Để về nhà sớm, tôi đã vội vàng làm cho xong công việc.",
       "examples": [
         {
           "jp": "彼女は美しい花のように見えました。",
           "romaji": "Kanojo wa utsukushii hana no you ni miemashita.",
-          "vi": "She looked like a beautiful flower."
+          "vi": "Cô ấy trông giống như một bông hoa xinh đẹp."
         },
         {
           "jp": "この部屋がきれいになるように、掃除をしましょう。",
           "romaji": "Kono heya ga kirei ni naru you ni, souji wo shimashou.",
-          "vi": "Let's clean so that this room becomes clean."
+          "vi": "Hãy dọn dẹp để căn phòng này trở nên sạch sẽ nhé."
         },
         {
           "jp": "山田さんは元気なように振る舞っていましたが、実際は疲れているらしいです。",
           "romaji": "Yamada-san wa genki na you ni furumatte imashita ga, jissai wa tsukarete iru rashii desu.",
-          "vi": "Yamada-san was acting as if he was energetic, but he actually seems to be tired."
+          "vi": "Anh Yamada cư xử như thể mình rất khỏe khoắn, nhưng thực ra nghe nói anh ấy đang mệt."
         }
       ]
     },
@@ -3294,22 +3294,22 @@
       "rule": "Động từ-casual + ように, Tính từ い + ように, Tính từ な + だように, Danh từ + のように",
       "example": "子供が安全に過ごせるように、家の中を整理します。",
       "exampleRomaji": "Kodomo ga anzen ni sugoseru you ni, ie no naka wo seiri shimasu.",
-      "translation": "I will organize the inside of the house so that the children can spend time safely.",
+      "translation": "Tôi sắp xếp lại trong nhà sao cho trẻ em có thể sinh hoạt an toàn.",
       "examples": [
         {
           "jp": "美しい花のように、彼女は笑顔が素敵です。",
           "romaji": "Utsukushii hana no you ni, kanojo wa egao ga suteki desu.",
-          "vi": "Like a beautiful flower, her smile is lovely."
+          "vi": "Giống như một bông hoa xinh đẹp, nụ cười của cô ấy thật rạng rỡ."
         },
         {
           "jp": "自然に英語を話せるように、毎日練習しています。",
           "romaji": "Shizen ni eigo wo hanaseru you ni, mainichi renshuu shiteimasu.",
-          "vi": "I practice every day to be able to speak English naturally."
+          "vi": "Tôi luyện tập mỗi ngày để có thể nói tiếng Anh một cách tự nhiên."
         },
         {
           "jp": "成功するように、計画を立てましょう。",
           "romaji": "Seikou suru you ni, keikaku wo tatemashou.",
-          "vi": "Let's make a plan to succeed."
+          "vi": "Hãy cùng lập kế hoạch để có thể thành công nhé."
         }
       ]
     },
@@ -3323,22 +3323,22 @@
       "rule": "Động từ-casual + ように, Tính từ い + ように, Tính từ な + に, Danh từ + のように",
       "example": "分かりやすいように説明してください。",
       "exampleRomaji": "Wakariyasui you ni setsumei shite kudasai.",
-      "translation": "Please explain it in a way that is easy to understand.",
+      "translation": "Xin hãy giải thích sao cho thật dễ hiểu.",
       "examples": [
         {
           "jp": "彼は鳥のように歌います。",
           "romaji": "Kare wa tori no you ni utaimasu.",
-          "vi": "He sings like a bird."
+          "vi": "Anh ấy hát như một chú chim vậy."
         },
         {
           "jp": "友達と仲良くするように努めています。",
           "romaji": "Tomodachi to nakayoku suru you ni tsutometeimasu.",
-          "vi": "I am trying to get along well with my friends."
+          "vi": "Tôi đang cố gắng để hòa thuận với bạn bè."
         },
         {
           "jp": "日本語が上手になるように勉強しています。",
           "romaji": "Nihongo ga jouzu ni naru you ni benkyou shiteimasu.",
-          "vi": "I am studying to become better at Japanese."
+          "vi": "Tôi đang học để trở nên giỏi tiếng Nhật hơn."
         }
       ]
     },
@@ -3352,22 +3352,22 @@
       "rule": "Động từ-Thể từ điển + ようにしましょう / Động từ-Thể phủ định + ようにしましょう",
       "example": "毎日運動するようにしましょう。",
       "exampleRomaji": "Mainichi undou suru you ni shimashou.",
-      "translation": "Let's try to exercise every day.",
+      "translation": "Chúng ta hãy cố gắng tập thể dục mỗi ngày nhé.",
       "examples": [
         {
           "jp": "早く寝るようにしましょう。",
           "romaji": "Hayaku neru you ni shimashou.",
-          "vi": "Let's make sure to go to bed early."
+          "vi": "Chúng ta hãy cố gắng đi ngủ sớm nhé."
         },
         {
           "jp": "親切にするようにしましょう。",
           "romaji": "Shinsetsu ni suru you ni shimashou.",
-          "vi": "Let's try to be kind."
+          "vi": "Chúng ta hãy cố gắng đối xử tử tế với mọi người nhé."
         },
         {
           "jp": "時間を無駄にしないようにしましょう。",
           "romaji": "Jikan wo muda ni shinai you ni shimashou.",
-          "vi": "Let's make sure not to waste time."
+          "vi": "Chúng ta hãy cố gắng đừng lãng phí thời gian nhé."
         }
       ]
     },
@@ -3381,22 +3381,22 @@
       "rule": "Động từ-casual + ようになった",
       "example": "彼は料理を作るようになった。",
       "exampleRomaji": "Kare wa ryouri wo tsukuru you ni natta.",
-      "translation": "He became able to cook.",
+      "translation": "Anh ấy đã bắt đầu nấu ăn rồi.",
       "examples": [
         {
           "jp": "その子は読めるようになった。",
           "romaji": "Sono ko wa yomeru you ni natta.",
-          "vi": "That child started to be able to read."
+          "vi": "Đứa bé đó đã có thể đọc được rồi."
         },
         {
           "jp": "会議は週に一度開催されるようになった。",
           "romaji": "Kaigi wa shuu ni ichido kaisai sareru you ni natta.",
-          "vi": "The meeting started to be held once a week."
+          "vi": "Cuộc họp đã bắt đầu được tổ chức mỗi tuần một lần."
         },
         {
           "jp": "日本語がわかるようになった。",
           "romaji": "Nihongo ga wakaru you ni natta.",
-          "vi": "I became able to understand Japanese."
+          "vi": "Tôi đã có thể hiểu được tiếng Nhật rồi."
         }
       ]
     },
@@ -3410,22 +3410,22 @@
       "rule": "Động từ-Thể từ điển + ように言う / Động từ-nai form + ように言う",
       "example": "先生は私にもっと勉強するように言った。",
       "exampleRomaji": "Sensei wa watashi ni motto benkyou suru you ni itta.",
-      "translation": "The teacher told me to study more.",
+      "translation": "Thầy giáo đã bảo tôi hãy học nhiều hơn nữa.",
       "examples": [
         {
           "jp": "彼女は彼に待つように言いました。",
           "romaji": "Kanojo wa kare ni matsu you ni iimashita.",
-          "vi": "She told him to wait."
+          "vi": "Cô ấy đã bảo anh ấy hãy đợi."
         },
         {
           "jp": "母は私に部屋を片付けるように言いました。",
           "romaji": "Haha wa watashi ni heya wo katazukeru you ni iimashita.",
-          "vi": "My mother told me to clean my room."
+          "vi": "Mẹ tôi đã bảo tôi dọn dẹp phòng."
         },
         {
           "jp": "先生は生徒に質問をするように言った。",
           "romaji": "Sensei wa seito ni shitsumon wo suru you ni itta.",
-          "vi": "The teacher told the student to ask a question."
+          "vi": "Thầy giáo đã bảo học sinh hãy đặt câu hỏi."
         }
       ]
     },
@@ -3439,22 +3439,22 @@
       "rule": "Động từ-casual + らしい, Tính từ い + らしい, Tính từ な + だらしい, Danh từ + だらしい",
       "example": "彼はインフルエンザらしい。",
       "exampleRomaji": "Kare wa infuruenza rashii.",
-      "translation": "Apparently, he has the flu.",
+      "translation": "Nghe nói anh ấy bị cúm thì phải.",
       "examples": [
         {
           "jp": "明日雪が降るらしい。",
           "romaji": "Ashita yuki ga furu rashii.",
-          "vi": "I heard it will snow tomorrow."
+          "vi": "Nghe nói ngày mai trời sẽ có tuyết rơi."
         },
         {
           "jp": "このレストランは美味しいらしい。",
           "romaji": "Kono resutoran wa oishii rashii.",
-          "vi": "I heard that this restaurant is delicious."
+          "vi": "Nghe nói nhà hàng này ăn ngon lắm."
         },
         {
           "jp": "彼女は医者だらしい。",
           "romaji": "Kanojo wa isha darashii.",
-          "vi": "It seems that she is a doctor."
+          "vi": "Nghe nói cô ấy là bác sĩ đấy."
         }
       ]
     },
@@ -3468,22 +3468,22 @@
       "rule": "Động từ (passive form, Thể quá khứ) + られた",
       "example": "この本はたくさんの人に読まれた。",
       "exampleRomaji": "Kono hon wa takusan no hito ni yomareta.",
-      "translation": "This book was read by many people.",
+      "translation": "Cuốn sách này đã được rất nhiều người đọc.",
       "examples": [
         {
           "jp": "彼は友達に騙された。",
           "romaji": "Kare wa tomodachi ni damasareta.",
-          "vi": "He was deceived by his friend."
+          "vi": "Anh ấy đã bị bạn lừa."
         },
         {
           "jp": "昨日、私の財布が盗まれました。",
           "romaji": "Kinou, watashi no saifu ga nusumaremashita.",
-          "vi": "Yesterday, my wallet was stolen."
+          "vi": "Hôm qua, ví tiền của tôi đã bị đánh cắp."
         },
         {
           "jp": "彼女は映画に感動させられた。",
           "romaji": "Kanojo wa eiga ni kandou saserareta.",
-          "vi": "She was deeply moved by the movie."
+          "vi": "Cô ấy đã bị bộ phim làm cho cảm động sâu sắc."
         }
       ]
     },
@@ -3497,22 +3497,22 @@
       "rule": "Động từ-て form + いる",
       "example": "窓が開けられている。",
       "exampleRomaji": "Mado ga akerarete iru.",
-      "translation": "The window is open (someone opened it and it remains open).",
+      "translation": "Cửa sổ đang được mở sẵn.",
       "examples": [
         {
           "jp": "ケーキが全部食べられている。",
           "romaji": "Keeki ga zenbu taberarete iru.",
-          "vi": "The whole cake has been eaten."
+          "vi": "Chiếc bánh kem đã bị ăn hết sạch rồi."
         },
         {
           "jp": "彼女は病気で寝込んでいる。",
           "romaji": "Kanojo wa byouki de nekonde iru.",
-          "vi": "She is bedridden due to illness."
+          "vi": "Cô ấy đang bị ốm nằm liệt giường."
         },
         {
           "jp": "宿題が終わっている。",
           "romaji": "Shukudai ga owatte iru.",
-          "vi": "The homework is finished (has been done)."
+          "vi": "Bài tập về nhà đã làm xong rồi."
         }
       ]
     },
@@ -3526,22 +3526,22 @@
       "rule": "Động từ-casual + わけがない, Tính từ い + わけがない, Tính từ な + なわけがない, Danh từ + のわけがない",
       "example": "彼がそんなことを言うわけがない。",
       "exampleRomaji": "Kare ga sonna koto wo iu wake ga nai.",
-      "translation": "There's no way he would say something like that.",
+      "translation": "Không đời nào anh ấy lại nói ra những lời như thế được.",
       "examples": [
         {
           "jp": "あのレストランがまずいわけがない。",
           "romaji": "Ano resutoran ga mazui wake ga nai.",
-          "vi": "There's no way that restaurant tastes bad."
+          "vi": "Không đời nào nhà hàng kia lại nấu dở được."
         },
         {
           "jp": "彼女が優しくないわけがない。",
           "romaji": "Kanojo ga yasashiku nai wake ga nai.",
-          "vi": "There's no way she's not kind."
+          "vi": "Không đời nào có chuyện cô ấy không tốt bụng được."
         },
         {
           "jp": "彼が試験に合格しないわけがない。",
           "romaji": "Kare ga shiken ni goukaku shinai wake ga nai.",
-          "vi": "There's no way he won't pass the exam."
+          "vi": "Không đời nào anh ấy lại không đỗ kỳ thi được."
         }
       ]
     },
@@ -3555,22 +3555,22 @@
       "rule": "Động từ-casual + わけだ, Tính từ い + わけだ, Tính từ な + なわけだ, Danh từ + のわけだ",
       "example": "彼は風邪を引いている。だから、声がかすれているわけだ。",
       "exampleRomaji": "Kare wa kaze wo hiite iru. Dakara, koe ga kasurete iru wake da.",
-      "translation": "He has a cold. That's why his voice is hoarse.",
+      "translation": "Anh ấy đang bị cảm lạnh. Thảo nào giọng anh ấy bị khàn như vậy.",
       "examples": [
         {
           "jp": "今日は忙しかった。だから、疲れたわけだ。",
           "romaji": "Kyou wa isogashikatta. Dakara, tsukareta wake da.",
-          "vi": "Today was busy. No wonder I'm tired."
+          "vi": "Hôm nay bận rộn quá. Bảo sao mà tôi thấy mệt thế."
         },
         {
           "jp": "田中さんはたくさん勉強している。だから、試験に合格したわけだ。",
           "romaji": "Tanaka-san wa takusan benkyou shite iru. Dakara, shiken ni goukaku shita wake da.",
-          "vi": "Tanaka has been studying a lot. It means he passed the exam."
+          "vi": "Anh Tanaka đã học rất chăm chỉ. Thảo nào anh ấy đỗ kỳ thi."
         },
         {
           "jp": "彼女は有名な歌手の娘なんだ。だから、歌が上手なわけだ。",
           "romaji": "Kanojo wa yuumei na kashu no musume nan da. Dakara, uta ga jouzu na wake da.",
-          "vi": "She's the daughter of a famous singer. That's why she's good at singing."
+          "vi": "Cô ấy là con gái của một ca sĩ nổi tiếng đấy. Thảo nào cô ấy hát hay thế."
         }
       ]
     },
@@ -3584,22 +3584,22 @@
       "rule": "Động từ-casual + わけではない, Tính từ い + わけではない, Tính từ な + だわけではない, Danh từ + だわけではない",
       "example": "彼が忙しいからといって、友達がいないわけではない。",
       "exampleRomaji": "Kare ga isogashii kara to itte, tomodachi ga inai wake dewa nai.",
-      "translation": "Just because he's busy doesn't mean he has no friends.",
+      "translation": "Tuy anh ấy bận rộn, nhưng không có nghĩa là anh ấy không có bạn bè.",
       "examples": [
         {
           "jp": "この映画は面白くないわけではないが、好みではない。",
           "romaji": "Kono eiga wa omoshirokunai wake dewa nai ga, konomi dewa nai.",
-          "vi": "It's not that this movie isn't interesting; it's just not my taste."
+          "vi": "Không phải là bộ phim này không hay, chỉ là không hợp sở thích của tôi thôi."
         },
         {
           "jp": "彼女が病気だからといって、毎日寝ているわけではない。",
           "romaji": "Kanojo ga byouki dakara to itte, mainichi nete iru wake dewa nai.",
-          "vi": "Just because she's sick doesn't mean she's in bed all day."
+          "vi": "Tuy cô ấy bị bệnh, nhưng không có nghĩa là ngày nào cô ấy cũng nằm trên giường."
         },
         {
           "jp": "彼が大学に行っていないからといって、バカだわけではない。",
           "romaji": "Kare ga daigaku ni itte inai kara to itte, baka da wake dewa nai.",
-          "vi": "Just because he didn't go to college doesn't mean he's stupid."
+          "vi": "Không phải cứ anh ấy không học đại học thì có nghĩa là anh ấy ngốc nghếch đâu."
         }
       ]
     },
@@ -3613,22 +3613,22 @@
       "rule": "Động từ-casual + わけにはいかない",
       "example": "こんなところで寝るわけにはいかない。",
       "exampleRomaji": "Konna tokoro de neru wake ni wa ikanai.",
-      "translation": "I can't possibly sleep in a place like this.",
+      "translation": "Tôi không thể nào ngủ ở một nơi như thế này được.",
       "examples": [
         {
           "jp": "試験が明日だから、遊びに行くわけにはいかない。",
           "romaji": "Shiken ga ashita dakara, asobi ni iku wake ni wa ikanai.",
-          "vi": "I can't afford to go out to have fun, since the exam is tomorrow."
+          "vi": "Ngày mai thi rồi nên tôi không thể đi chơi được."
         },
         {
           "jp": "こんなに高いものを買うわけにはいかない。",
           "romaji": "Konna ni takai mono wo kau wake ni wa ikanai.",
-          "vi": "I can't allow myself to purchase something so expensive."
+          "vi": "Tôi không thể nào mua một món đồ đắt đỏ đến thế này được."
         },
         {
           "jp": "体調が悪いから、パーティーに参加するわけにはいかない。",
           "romaji": "Taichou ga warui kara, paatii ni sanka suru wake ni wa ikanai.",
-          "vi": "Since I'm not feeling well, I can't attend the party."
+          "vi": "Vì sức khỏe không tốt nên tôi không thể tham gia bữa tiệc được."
         }
       ]
     },
@@ -3642,22 +3642,22 @@
       "rule": "Động từ-casual + わりには, Tính từ い + わりには, Tính từ な + だわりには, Danh từ + だわりには",
       "example": "彼はあまり勉強しないわりには、テストの点数が高いです。",
       "exampleRomaji": "Kare wa amari benkyou shinai wari ni wa, tesuto no tensuu ga takai desu.",
-      "translation": "Despite not studying much, he gets high scores on tests.",
+      "translation": "So với việc không học hành mấy thì điểm kiểm tra của anh ấy lại rất cao.",
       "examples": [
         {
           "jp": "この料理は見た目が悪いわりには、味は美味しいです。",
           "romaji": "Kono ryouri wa mitame ga warui wari ni wa, aji wa oishii desu.",
-          "vi": "Even though this dish doesn't look good, it tastes delicious."
+          "vi": "Món ăn này tuy nhìn bề ngoài không đẹp mắt nhưng ăn vào lại rất ngon."
         },
         {
           "jp": "彼女は若いわりには、とても落ち着いていますね。",
           "romaji": "Kanojo wa wakai wari ni wa, totemo ochitsuite imasu ne.",
-          "vi": "Considering she's young, she's very calm."
+          "vi": "So với độ tuổi còn trẻ thì cô ấy thật là chín chắn và điềm tĩnh đấy."
         },
         {
           "jp": "この部屋は狭いわりには、家賃が高いです。",
           "romaji": "Kono heya wa semai wari ni wa, yachin ga takai desu.",
-          "vi": "Despite being small, this room’s rent is high."
+          "vi": "Căn phòng này tuy chật hẹp nhưng so ra tiền thuê nhà lại đắt."
         }
       ]
     },
@@ -3671,22 +3671,22 @@
       "rule": "Động từ-casual + んだって, Tính từ い + んだって, Tính từ な + なんだって, Danh từ + なんだって",
       "example": "彼は東京に行くんだって。",
       "exampleRomaji": "Kare wa Toukyou ni iku n datte.",
-      "translation": "I heard he's going to Tokyo.",
+      "translation": "Nghe bảo anh ấy sắp đi Tokyo đấy.",
       "examples": [
         {
           "jp": "この映画、面白いんだって。",
           "romaji": "Kono eiga, omoshiroi n datte.",
-          "vi": "They said this movie is interesting."
+          "vi": "Nghe bảo bộ phim này hay lắm đấy."
         },
         {
           "jp": "彼女は有名な歌手なんだって。",
           "romaji": "Kanojo wa yuumei na kashu na n datte.",
-          "vi": "I heard she's a famous singer."
+          "vi": "Nghe bảo cô ấy là một ca sĩ nổi tiếng đấy."
         },
         {
           "jp": "あのレストラン、夜景がきれいなんだって。",
           "romaji": "Ano resutoran, yakei ga kirei na n datte.",
-          "vi": "They said the night view at that restaurant is beautiful."
+          "vi": "Nghe bảo nhà hàng kia có cảnh đêm đẹp lắm đấy."
         }
       ]
     },
@@ -3700,22 +3700,22 @@
       "rule": "Động từ-casual + んだもん, Tính từ い + んだもん, Tính từ な + なんだもん, Danh từ + なんだもん",
       "example": "遅れたんだもん、ごめん。",
       "exampleRomaji": "Okureta nda mon, gomen.",
-      "translation": "I was late, that's why I'm sorry.",
+      "translation": "Tại vì tớ đến muộn mất mà, xin lỗi nhé.",
       "examples": [
         {
           "jp": "おいしいんだもん、もうちょっと食べたい。",
           "romaji": "Oishii nda mon, mou chotto tabetai.",
-          "vi": "It's delicious, that's why I want to eat more."
+          "vi": "Tại nó ngon quá mà, tớ muốn ăn thêm chút nữa."
         },
         {
           "jp": "疲れているんだもん、早く寝たい。",
           "romaji": "Tsukarete iru nda mon, hayaku netai.",
-          "vi": "I'm tired, that's why I want to go to bed early."
+          "vi": "Tại tớ đang mệt mà, tớ muốn đi ngủ sớm."
         },
         {
           "jp": "彼は友達なんだもん、手伝わないわけにはいかない。",
           "romaji": "Kare wa tomodachi nan da mon, tetsudawanai wake ni wa ikanai.",
-          "vi": "He's my friend, that's why I can't not help him."
+          "vi": "Tại anh ấy là bạn mà, không thể không giúp được."
         }
       ]
     },
@@ -3729,22 +3729,22 @@
       "rule": "Động từ-ますstem + 上げる",
       "example": "レポートを書き上げるまで、寝られません。",
       "exampleRomaji": "Repooto o kakiageru made, neraremasen.",
-      "translation": "I cannot sleep until I finish writing the report.",
+      "translation": "Cho đến khi viết xong hoàn toàn bản báo cáo thì tôi không thể đi ngủ được.",
       "examples": [
         {
           "jp": "彼女は早速部屋の掃除を始め、一時間で掃除をやり上げた。",
           "romaji": "Kanojo wa sassoku heya no souji o hajime, ichijikan de souji o yariageta.",
-          "vi": "She started cleaning the room right away and finished cleaning it in an hour."
+          "vi": "Cô ấy lập tức bắt tay vào dọn dẹp phòng và đã dọn xong hoàn toàn chỉ trong một tiếng."
         },
         {
           "jp": "試験前夜、勉強をやり上げてから寝た。",
           "romaji": "Shiken zenya, benkyou o yariagete kara neta.",
-          "vi": "I went to bed after finishing studying on the night before the exam."
+          "vi": "Đêm trước ngày thi, tôi đã học xong trọn vẹn phần bài ôn rồi mới đi ngủ."
         },
         {
           "jp": "このプロジェクトをやり上げるためには、みんなの協力が必要です。",
           "romaji": "Kono purojekuto o yariageru tame ni wa, minna no kyouryoku ga hitsuyou desu.",
-          "vi": "To finish this project, everyone's cooperation is needed."
+          "vi": "Để hoàn thành trọn vẹn dự án này, rất cần sự hợp tác của tất cả mọi người."
         }
       ]
     },
@@ -3758,22 +3758,22 @@
       "rule": "Động từ-stem + 切れない",
       "example": "この本を一晩で読み切れない。",
       "exampleRomaji": "Kono hon wo hitoban de yomikirenai.",
-      "translation": "I cannot finish reading this book in one night.",
+      "translation": "Tôi không thể nào đọc hết cuốn sách này trong một đêm được.",
       "examples": [
         {
           "jp": "彼は泣き切れないほど嬉しかった。",
           "romaji": "Kare wa nakikirenai hodo ureshikatta.",
-          "vi": "He was so happy that he couldn't stop crying."
+          "vi": "Anh ấy vui sướng đến mức khóc mãi không thể ngừng được."
         },
         {
           "jp": "この部屋を一日で掃除し切れない。",
           "romaji": "Kono heya wo ichinichi de soujishikirenai.",
-          "vi": "I cannot finish cleaning this room in one day."
+          "vi": "Tôi không thể dọn dẹp hết căn phòng này trong một ngày được."
         },
         {
           "jp": "彼女は話し切れないほどの悩みがある。",
           "romaji": "Kanojo wa hanashikirenai hodo no nayami ga aru.",
-          "vi": "She has so many worries that she can't finish talking about them."
+          "vi": "Cô ấy có nhiều nỗi lo âu đến mức kể mãi cũng không sao hết được."
         }
       ]
     },
@@ -3787,22 +3787,22 @@
       "rule": "必ずしも + Statement + とは限らない",
       "example": "高いものが必ずしも良いとは限らない。",
       "exampleRomaji": "Takai mono ga kanarazushimo yoi to wa kagiranai.",
-      "translation": "Expensive things are not necessarily better.",
+      "translation": "Đồ đắt tiền không hẳn lúc nào cũng tốt.",
       "examples": [
         {
           "jp": "有名な人が必ずしも幸せとは限らない。",
           "romaji": "Yuumei na hito ga kanarazushimo shiawase to wa kagiranai.",
-          "vi": "Famous people are not necessarily happy."
+          "vi": "Người nổi tiếng không hẳn lúc nào cũng hạnh phúc."
         },
         {
           "jp": "外国語が話せる人が必ずしも英語が得意とは限らない。",
           "romaji": "Gaikokugo ga hanaseru hito ga kanarazushimo eigo ga tokui to wa kagiranai.",
-          "vi": "People who can speak a foreign language are not always good at English."
+          "vi": "Người nói được ngoại ngữ không hẳn lúc nào cũng giỏi tiếng Anh."
         },
         {
           "jp": "勉強時間が多い生徒が必ずしも試験で点数が高いとは限らない。",
           "romaji": "Benkyou jikan ga ooi seito ga kanarazushimo shiken de tensuu ga takai to wa kagiranai.",
-          "vi": "Students who study a lot are not necessarily scoring high on exams."
+          "vi": "Học sinh có thời gian học nhiều không hẳn lúc nào cũng đạt điểm cao trong kỳ thi."
         }
       ]
     },
@@ -3816,22 +3816,22 @@
       "rule": "Động từ-て form + いる + 最中に, Danh từ + の + 最中に",
       "example": "昼寝をしている最中に電話が鳴った。",
       "exampleRomaji": "Hirune o shiteiru saichuu ni denwa ga natta.",
-      "translation": "The phone rang while I was taking a nap.",
+      "translation": "Đúng ngay lúc tôi đang ngủ trưa thì chuông điện thoại reo lên.",
       "examples": [
         {
           "jp": "料理を作っている最中に火事が起こった。",
           "romaji": "Ryouri o tsukutteiru saichuu ni kaji ga okotta.",
-          "vi": "A fire broke out in the middle of cooking."
+          "vi": "Đúng giữa lúc đang nấu ăn thì hỏa hoạn xảy ra."
         },
         {
           "jp": "会議の最中に急な用事で出なければならなかった。",
           "romaji": "Kaigi no saichuu ni kyuu na youji de denakereba naranakatta.",
-          "vi": "I had to leave during the meeting because of an urgent matter."
+          "vi": "Đúng giữa lúc đang họp thì tôi có việc gấp nên phải ra ngoài."
         },
         {
           "jp": "試験の最中に地震が起こった。",
           "romaji": "Shiken no saichuu ni jishin ga okotta.",
-          "vi": "An earthquake occurred during the exam."
+          "vi": "Đúng ngay giữa lúc đang làm bài thi thì động đất xảy ra."
         }
       ]
     },
@@ -3845,22 +3845,22 @@
       "rule": "決して + Động từ (Thể phủ định)",
       "example": "彼は決して遅刻しない。",
       "exampleRomaji": "Kare wa kesshite chikoku shinai.",
-      "translation": "He never arrives late.",
+      "translation": "Anh ấy tuyệt đối không bao giờ đi muộn.",
       "examples": [
         {
           "jp": "この秘密を決して誰にも言わないでください。",
           "romaji": "Kono himitsu o kesshite darenimo iwanai de kudasai.",
-          "vi": "Please never tell this secret to anyone."
+          "vi": "Xin tuyệt đối đừng tiết lộ bí mật này cho bất kỳ ai."
         },
         {
           "jp": "決して諦めないで、最後までがんばりましょう。",
           "romaji": "Kesshite akiramenai de, saigo made ganbarimashou.",
-          "vi": "Never give up and keep trying until the end."
+          "vi": "Tuyệt đối đừng bỏ cuộc, hãy cùng cố gắng đến phút cuối cùng nhé."
         },
         {
           "jp": "彼女は決して嘘をつかない人です。",
           "romaji": "Kanojo wa kesshite uso o tsukanai hito desu.",
-          "vi": "She is a person who never lies."
+          "vi": "Cô ấy là người tuyệt đối không bao giờ nói dối."
         }
       ]
     }
