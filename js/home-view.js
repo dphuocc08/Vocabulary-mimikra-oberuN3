@@ -126,6 +126,7 @@
         renderModeSwitcher();
         renderMistakeBanner();
         renderUnitsList();
+        global.MimiStudy.renderHome();
         renderCatalogPanels();
     }
 
@@ -642,6 +643,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             ${batchesHtml}
                         </div>
+                        ${global.MimiStudy.readingMarkup(unit)}
                         <div class="lib-unit-footer">
                             <button type="button" onclick="MimiApp.startUnitAllQuiz('${escapeJsAttr(unit.id)}')"
                                 class="lib-btn-unit-all">

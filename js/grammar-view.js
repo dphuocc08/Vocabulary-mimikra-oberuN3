@@ -331,6 +331,14 @@
             <div class="lib-grammar-examples-stack">${examplesHtml}</div>
             ${quizSectionHtml}
         `;
+        if (hasQuiz && pickedIdx !== null && pickedIdx !== lesson.correct) {
+            const explain = document.createElement("button");
+            explain.type = "button";
+            explain.className = "lib-btn-outline";
+            explain.textContent = "Vì sao mình sai?";
+            explain.onclick = () => global.MimiStudy.explain(lesson.question, options[pickedIdx], options[lesson.correct]);
+            bodyEl.append(explain);
+        }
     }
 
     function openGrammarLesson(index) {

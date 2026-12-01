@@ -918,7 +918,7 @@
         if (isFullyCorrect) {
             state.correctCount++;
             Storage.addMasteredId(target.id);
-            if (state.currentSessionMeta.isMistakeBank) {
+            if (state.currentSessionMeta.isMistakeBank || (state.currentSessionMeta.isDailyReview && Storage.isWrongId(target.id))) {
                 Storage.removeWrongId(target.id);
                 state.currentResult.graduatedFromBank = true;
             }
@@ -928,6 +928,7 @@
             Storage.addWrongId(target.id);
             state.currentResult.addedToBank = true;
         }
+        Storage.scheduleReview(target.id, isFullyCorrect);
         recordAnswerHistoryEntry(isFullyCorrect);
     }
 
@@ -945,6 +946,7 @@
 
         // Flip score only if Step 1 was also passed (or skipped for Kana-only words)
         if (state.currentResult.step1Correct) {
+            Storage.scheduleReview(target.id, true);
             state.wrongCount = Math.max(0, state.wrongCount - 1);
             state.correctCount++;
             state.wrongItems = state.wrongItems.filter((item) => item.id !== target.id);
@@ -1052,6 +1054,16 @@
                 resSub.textContent = `Cách đọc: ${target.reading} — Nghĩa: ${target.meaning}`;
             }
         }
+
+        const explain = document.getElementById("explain-mistake");
+        explain.hidden = isStep1Ok && (q.mode !== "two_step" || isStep2Ok);
+        explain.onclick = () => {
+            const picked = q.options?.[state.currentResult.selectedOptionIndex]?.text;
+            const mistakes = [];
+            if (!isStep1Ok) mistakes.push("Đã chọn " + (picked || "(bỏ trống)"));
+            if (q.mode === "two_step" && !isStep2Ok) mistakes.push("Nghĩa đã nhập " + (userInput || "(bỏ trống)"));
+            global.MimiStudy.explain(target.sentence, mistakes.join(". "), target.word + " (" + target.reading + ") – " + target.meaning);
+        };
 
         // Mistake bank badge
         const bankStatusEl = document.getElementById("exp-bank-status");

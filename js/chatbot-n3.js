@@ -1,8 +1,4 @@
 (() => {
-  // Preview the mascot on the existing page with ?chatbot-demo=1.
-  const showMascotDemo = ['localhost', '127.0.0.1'].includes(location.hostname)
-    && new URLSearchParams(location.search).get('chatbot-demo') === '1';
-
   const suggestions = [
     'Dịch “Chúc bạn một ngày tốt lành” sang tiếng Nhật.',
     'Gợi ý cách học từ vựng hiệu quả.',
@@ -32,7 +28,7 @@
   const panelGap = 12;
   const viewportMargin = 16;
   const minimumWidth = 280;
-  const minimumHeight = showMascotDemo ? 340 : 260;
+  const minimumHeight = 260;
 
   const host = element('div');
   const shadow = host.attachShadow({ mode: 'open' });
@@ -49,11 +45,22 @@
     button, input { font: inherit; }
     button { cursor: pointer; }
     button:focus-visible, input:focus-visible { outline: 2px solid var(--lib-rust); outline-offset: 2px; }
-    .launcher, .send {
+    .send {
       border: 0; background: var(--lib-pine); color: #fff; font-weight: 650;
       border-radius: 999px; padding: 10px 16px;
     }
-    .launcher { display: block; margin-left: auto; box-shadow: 0 5px 18px #172e3a38; }
+    .launcher {
+      display: grid; justify-items: center; gap: 13px;
+      border: 0; border-radius: 14px; padding: 4px 8px; margin-left: auto;
+      color: var(--lib-ink); background: transparent;
+    }
+    .launcher[aria-expanded="true"] .mascot-bubble { display: none; }
+    .launcher:hover .mascot-bubble, .launcher:focus-visible .mascot-bubble {
+      border-color: var(--lib-rust);
+    }
+    .launcher:hover .mascot-bubble::after, .launcher:focus-visible .mascot-bubble::after {
+      border-color: var(--lib-rust);
+    }
     .panel {
       position: absolute; right: 0; bottom: calc(100% + 12px);
       display: flex; flex-direction: column;
@@ -88,17 +95,11 @@
     header, form { display: flex; gap: 8px; align-items: center; padding: 12px; background: var(--lib-paper-card); }
     header { justify-content: space-between; border-bottom: 1px solid var(--lib-line-soft); padding-left: 16px; }
     h2 { margin: 0; font-size: 17px; }
-    .mascot-intro {
-      display: grid; justify-items: center; gap: 14px;
-      flex-shrink: 0; padding: 12px 12px 14px;
-      background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--lib-pine) 18%, var(--lib-paper)) 0%, var(--lib-paper) 72%);
-      border-bottom: 1px solid var(--lib-line-soft);
-    }
     .mascot-bubble {
       position: relative; padding: 6px 14px;
       border: 1px solid var(--lib-line); border-radius: 14px;
       background: var(--lib-paper-card); color: var(--lib-ink);
-      font-size: 14px; font-weight: 650; text-align: center;
+      font-size: 14px; font-weight: 700; text-align: center;
     }
     .mascot-bubble::after {
       content: ''; position: absolute; bottom: -5px; left: calc(50% - 4px);
@@ -176,13 +177,22 @@
   const send = button('Gửi', 'send');
   send.type = 'submit';
   form.append(input, send);
-  const launcher = button('Chatbot', 'launcher');
+  const launcher = button('', 'launcher');
+  const hint = element('span', 'mascot-bubble', 'Bạn đang thắc mắc gì?');
+  const robot = element('span', 'robot');
+  robot.setAttribute('aria-hidden', 'true');
+  robot.append(element('span', 'robot-face'));
+  launcher.append(hint, robot);
   launcher.lang = 'vi';
+  const openLabel = hint.textContent + ' Mở chat';
+  launcher.setAttribute('aria-label', openLabel);
   launcher.setAttribute('aria-controls', panel.id);
 
   function setOpen(open) {
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
+    launcher.setAttribute('aria-label', open ? 'Thu gọn chat' : openLabel);
+    if (open && customSize) applySize(customSize, getResizeBounds());
     (open ? input : launcher).focus();
   }
 
@@ -257,7 +267,7 @@
     if (drag?.pointerId === event.pointerId) drag = undefined;
   });
   window.addEventListener('resize', () => {
-    if (customSize) applySize(customSize, getResizeBounds());
+    if (customSize && !panel.hidden) applySize(customSize, getResizeBounds());
   });
 
   function addMessage(text, className = '') {
@@ -267,9 +277,7 @@
     return message;
   }
 
-  if (!showMascotDemo) {
-    addMessage('Chào bạn! Bạn có thể hỏi mình về tiếng Nhật hoặc chủ đề khác mà bạn quan tâm.');
-  }
+  addMessage('Chào bạn! Bạn có thể hỏi mình về tiếng Nhật hoặc chủ đề khác mà bạn quan tâm.');
   const prompts = element('div', 'suggestions');
   for (const suggestion of suggestions) {
     const prompt = button(suggestion, 'suggestion');
@@ -280,12 +288,21 @@
 
   let pending = false;
 
-  async function ask(question) {
+  document.addEventListener('mimi-explain', ({ detail }) => {
+    setOpen(true);
+    if (pending) {
+      addMessage('Gemini đang trả lời câu trước. Khi xong, bạn hãy bấm lại “Vì sao mình sai?”.');
+      return;
+    }
+    ask(detail, 'Vì sao mình sai?');
+  });
+
+  async function ask(question, label = question) {
     if (!question || pending) return;
     pending = true;
     send.disabled = true;
     for (const prompt of prompts.children) prompt.disabled = true;
-    addMessage(question, 'user');
+    addMessage(label, 'user');
     const status = addMessage('Gemini đang trả lời…');
     log.scrollTop = log.scrollHeight;
     try {
@@ -341,15 +358,6 @@
       grip.setAttribute('aria-hidden', 'true');
     }
     panel.append(grip);
-  }
-  if (showMascotDemo) {
-    const intro = element('div', 'mascot-intro');
-    const robot = element('div', 'robot');
-    robot.setAttribute('aria-hidden', 'true');
-    robot.append(element('span', 'robot-face'));
-    intro.append(element('p', 'mascot-bubble', 'Bạn đang thắc mắc gì?'), robot);
-    header.after(intro);
-    setOpen(true);
   }
   shadow.append(style, panel, launcher);
   if (document.body) document.body.append(host);

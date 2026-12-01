@@ -1,5 +1,6 @@
 (function (global) {
     const KEYS = {
+        REVIEWS: "mimi_review_schedule",
         WRONG_IDS: "mimi_n3_wrong_vocab_ids",
         MASTERED_IDS: "mimi_n3_mastered_ids",
         COMPLETED_BATCHES: "mimi_n3_completed_batches",
@@ -75,6 +76,33 @@
             }
         }
         return result;
+    }
+
+    const intervals = [1, 3, 7, 14, 30];
+
+    function cleanSchedule(raw) {
+        const clean = {};
+        for (const [id, entry] of Object.entries(raw || {})) {
+            if (/^[1-9]\d*$/.test(id) && Number.isFinite(entry?.due) &&
+                Number.isInteger(entry.stage) && entry.stage >= -1 && entry.stage < intervals.length) clean[id] = entry;
+        }
+        return clean;
+    }
+
+    function getReviewSchedule() {
+        return cleanSchedule(readJson(KEYS.REVIEWS, {}));
+    }
+
+    function scheduleReview(id, correct) {
+        const schedule = getReviewSchedule();
+        const previous = schedule[id];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (correct && previous?.stage >= 0 && previous.due > today.getTime()) return;
+        const stage = correct ? Math.min((previous?.stage ?? -1) + 1, intervals.length - 1) : -1;
+        today.setDate(today.getDate() + (correct ? intervals[stage] : 0));
+        schedule[id] = { due: today.getTime(), stage };
+        writeJson(KEYS.REVIEWS, schedule);
     }
 
     function getWrongIds() {
@@ -420,6 +448,7 @@
     function exportBackup() {
         const lastCompletedBatch = getLastCompletedBatch();
         const data = {
+            reviewSchedule: getReviewSchedule(),
             wrongIds: getWrongIds(),
             masteredIds: getMasteredIds(),
             completedBatches: getCompletedBatches(),
@@ -467,6 +496,7 @@
             }
         }
 
+        writeJson(KEYS.REVIEWS, cleanSchedule(parsed.data.reviewSchedule));
         writeJson(KEYS.WRONG_IDS, cleanWrong);
         writeJson(KEYS.MASTERED_IDS, cleanMastered);
         writeJson(KEYS.COMPLETED_BATCHES, cleanBatches);
@@ -493,6 +523,8 @@
 
     const api = {
         KEYS,
+        getReviewSchedule,
+        scheduleReview,
         getWrongIds,
         addWrongId,
         removeWrongId,
