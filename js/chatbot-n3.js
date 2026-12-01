@@ -1,35 +1,20 @@
 (() => {
-  const { loadGrammar } = window.MimiGrammarView;
-  const { normalizeVi } = window.MimiQuizEngine;
-  const suggestions = ['～うちに dùng thế nào?', 'Cho ví dụ về ～ように', 'So sánh ～おかげで và ～せいで'];
-  const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/gu;
-  const japaneseText = (value) => (value.normalize('NFKC').match(japanese) ?? []).join('');
+  // Preview the mascot on the existing page with ?chatbot-demo=1.
+  const showMascotDemo = ['localhost', '127.0.0.1'].includes(location.hostname)
+    && new URLSearchParams(location.search).get('chatbot-demo') === '1';
 
-  function findGrammar(entries, question) {
-    const jpQuery = japaneseText(question);
-    const romanQuery = ` ${normalizeVi(question)} `;
-    const matches = entries.flatMap((entry) => {
-      const jpPattern = japaneseText(entry.pattern);
-      const romanText = (entry.romaji || '').replace(/^A (.+) B$/, '$1');
-      const romanPattern = normalizeVi(romanText);
-      const jpIndex = jpQuery.indexOf(jpPattern);
-      const romanIndex = romanQuery.indexOf(` ${romanPattern} `);
-      const hits = [];
-      if (jpPattern && jpIndex >= 0 && (jpPattern.length > 1 || jpPattern === jpQuery)) {
-        hits.push({ entry, type: 'jp', start: jpIndex, end: jpIndex + jpPattern.length });
-      }
-      if (romanPattern && romanIndex >= 0 && (romanPattern.length > 2 || romanQuery === ` ${romanPattern} `)) {
-        hits.push({ entry, type: 'romaji', start: romanIndex, end: romanIndex + romanPattern.length + 2 });
-      }
-      return hits;
-    });
-    const precise = matches.filter((hit) => !matches.some((other) => (
-      hit.type === other.type && other.start <= hit.start && other.end >= hit.end
-      && other.end - other.start > hit.end - hit.start
-    )));
-    precise.sort((a, b) => a.type === b.type ? a.start - b.start : a.type === 'jp' ? -1 : 1);
-    return [...new Set(precise.map(({ entry }) => entry))].slice(0, 4);
-  }
+  const suggestions = [
+    'Dịch “Chúc bạn một ngày tốt lành” sang tiếng Nhật.',
+    'Gợi ý cách học từ vựng hiệu quả.',
+    'Vì sao bầu trời có màu xanh?',
+  ];
+
+  const answerStyle = [
+    'Trả lời thẳng vào câu hỏi, mặc định trong 1–3 câu và khoảng 60 từ hoặc ít hơn.',
+    'Nếu hỏi nghĩa một từ, nêu nghĩa ngay và chỉ thêm một ví dụ ngắn khi cần.',
+    'Nếu được yêu cầu dịch, ưu tiên bản dịch. Nếu người dùng muốn giải thích chi tiết, có thể trả lời dài hơn.',
+    'Dùng văn bản thường, không dùng Markdown hay lời mời hỏi thêm.',
+  ].join(' ');
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -44,13 +29,18 @@
     return node;
   }
 
+  const panelGap = 12;
+  const viewportMargin = 16;
+  const minimumWidth = 280;
+  const minimumHeight = showMascotDemo ? 340 : 260;
+
   const host = element('div');
   const shadow = host.attachShadow({ mode: 'open' });
   const style = element('style');
   style.textContent = `
     :host {
       all: initial; color: var(--lib-ink); font: 15px/1.5 system-ui, sans-serif;
-      position: fixed; z-index: 25;
+      position: fixed; z-index: 35;
       right: max(16px, env(safe-area-inset-right));
       bottom: max(16px, env(safe-area-inset-bottom));
     }
@@ -65,24 +55,95 @@
     }
     .launcher { display: block; margin-left: auto; box-shadow: 0 5px 18px #172e3a38; }
     .panel {
-      display: flex; flex-direction: column; width: min(390px, calc(100vw - 48px));
-      height: min(540px, calc(100dvh - 100px)); margin-bottom: 12px;
+      position: absolute; right: 0; bottom: calc(100% + 12px);
+      display: flex; flex-direction: column;
+      width: min(390px, calc(100vw - 48px));
+      height: min(540px, calc(100dvh - 160px));
       border: 1px solid var(--lib-line); border-radius: 20px; overflow: hidden;
       background: var(--lib-paper); box-shadow: 0 14px 42px #172e3a38;
+    }
+    .resize-grip {
+      position: absolute; z-index: 1; border: 0; padding: 0;
+      border-radius: 4px; background: transparent; touch-action: none;
+    }
+    .resize-grip:hover, .resize-grip:focus-visible {
+      background: color-mix(in srgb, var(--lib-rust) 24%, transparent);
+    }
+    .resize-grip[data-edge="n"], .resize-grip[data-edge="s"] {
+      left: 18px; right: 18px; height: 8px; cursor: ns-resize;
+    }
+    .resize-grip[data-edge="w"], .resize-grip[data-edge="e"] {
+      top: 18px; bottom: 18px; width: 8px; cursor: ew-resize;
+    }
+    .resize-grip[data-edge^="n"] { top: 0; }
+    .resize-grip[data-edge^="s"] { bottom: 0; }
+    .resize-grip[data-edge$="w"] { left: 0; }
+    .resize-grip[data-edge$="e"] { right: 0; }
+    .resize-grip[data-edge="nw"], .resize-grip[data-edge="se"] {
+      width: 18px; height: 18px; cursor: nwse-resize;
+    }
+    .resize-grip[data-edge="ne"], .resize-grip[data-edge="sw"] {
+      width: 18px; height: 18px; cursor: nesw-resize;
     }
     header, form { display: flex; gap: 8px; align-items: center; padding: 12px; background: var(--lib-paper-card); }
     header { justify-content: space-between; border-bottom: 1px solid var(--lib-line-soft); padding-left: 16px; }
     h2 { margin: 0; font-size: 17px; }
-    .close { border: 0; border-radius: 50%; background: var(--lib-paper-soft); color: var(--lib-ink); width: 36px; height: 36px; }
+    .mascot-intro {
+      display: grid; justify-items: center; gap: 14px;
+      flex-shrink: 0; padding: 12px 12px 14px;
+      background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--lib-pine) 18%, var(--lib-paper)) 0%, var(--lib-paper) 72%);
+      border-bottom: 1px solid var(--lib-line-soft);
+    }
+    .mascot-bubble {
+      position: relative; padding: 6px 14px;
+      border: 1px solid var(--lib-line); border-radius: 14px;
+      background: var(--lib-paper-card); color: var(--lib-ink);
+      font-size: 14px; font-weight: 650; text-align: center;
+    }
+    .mascot-bubble::after {
+      content: ''; position: absolute; bottom: -5px; left: calc(50% - 4px);
+      width: 8px; height: 8px; transform: rotate(45deg);
+      background: var(--lib-paper-card);
+      border-right: 1px solid var(--lib-line); border-bottom: 1px solid var(--lib-line);
+    }
+    .robot {
+      position: relative; display: grid; place-items: center;
+      width: 52px; height: 34px; margin-top: 7px;
+      border: 2px solid #a75746; border-radius: 12px;
+      background: #f6dfb9; box-shadow: 0 3px 0 #263f3930;
+    }
+    .robot::before {
+      content: ''; position: absolute; inset: -8px auto auto calc(50% - 5px);
+      width: 10px; height: 10px; border: 2px solid #a75746;
+      background: #f0b480; border-radius: 50%;
+    }
+    .robot::after {
+      content: ''; position: absolute; top: 9px; left: -7px;
+      width: 5px; height: 12px; background: #a75746;
+      border-radius: 3px; box-shadow: 57px 0 0 #a75746;
+    }
+    .robot-face {
+      display: grid; place-items: center; position: relative;
+      width: 36px; height: 20px; border-radius: 7px;
+      background: #213a35;
+    }
+    .robot-face::before {
+      content: ''; position: absolute; top: 5px; left: 8px;
+      width: 5px; height: 6px; border-radius: 50%;
+      background: #b6e9d3; box-shadow: 15px 0 0 #b6e9d3;
+    }
+    .robot-face::after {
+      content: ''; position: absolute; top: 12px; left: 14px;
+      width: 8px; height: 4px; border-bottom: 2px solid #b6e9d3;
+      border-radius: 0 0 8px 8px;
+    }
+    .chat-action { border: 0; border-radius: 999px; background: var(--lib-paper-soft); color: var(--lib-ink); height: 36px; }
+    .chat-action:hover { background: var(--lib-line-soft); }
+    .close { width: 36px; }
     .log { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px; }
     .message { width: fit-content; max-width: 100%; padding: 9px 12px; margin: 0 0 8px; border-radius: 12px; overflow-wrap: anywhere; background: var(--lib-paper-card); border: 1px solid var(--lib-line-soft); }
     .user { margin-left: auto; background: var(--lib-paper-soft); }
-    p { margin: 0; }
-    p + p, section + section, section > p, ul { margin-top: 6px; }
-    h3 { margin: 0; color: var(--lib-rust); font-size: 15px; }
-    ul { margin-bottom: 0; padding-left: 20px; }
-    li + li { margin-top: 5px; }
-    small { display: block; color: var(--lib-soft); }
+    p { margin: 0; white-space: pre-wrap; }
     .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .suggestion { border: 1px solid var(--lib-line); background: var(--lib-paper-card); color: var(--lib-rust); border-radius: 999px; padding: 6px 9px; text-align: left; font-size: 13px; }
     form { border-top: 1px solid var(--lib-line-soft); }
@@ -95,10 +156,10 @@
   panel.hidden = true;
   panel.lang = 'vi';
   const header = element('header');
-  const heading = element('h2', '', 'Trợ lý ngữ pháp N3');
+  const heading = element('h2', '', 'Chatbot');
   heading.id = 'chatbot-n3-heading';
   panel.setAttribute('aria-labelledby', heading.id);
-  const close = button('×', 'close');
+  const close = button('×', 'chat-action close');
   close.setAttribute('aria-label', 'Đóng chat');
   header.append(heading, close);
   const log = element('div', 'log');
@@ -108,14 +169,14 @@
   const form = element('form');
   const input = element('input');
   input.type = 'text';
-  input.placeholder = 'Nhập mẫu câu hoặc romaji';
-  input.setAttribute('aria-label', 'Câu hỏi ngữ pháp');
+  input.placeholder = 'Nhập câu hỏi của bạn…';
+  input.setAttribute('aria-label', 'Câu hỏi cho chatbot');
   input.autocomplete = 'off';
   input.maxLength = 300;
   const send = button('Gửi', 'send');
   send.type = 'submit';
   form.append(input, send);
-  const launcher = button('Chat ngữ pháp N3', 'launcher');
+  const launcher = button('Chatbot', 'launcher');
   launcher.lang = 'vi';
   launcher.setAttribute('aria-controls', panel.id);
 
@@ -133,6 +194,72 @@
     if (event.key === 'Escape' && !panel.hidden && !event.isComposing) setOpen(false);
   });
 
+  let customSize;
+  let drag;
+
+  function getResizeBounds() {
+    const anchor = launcher.getBoundingClientRect();
+    return { right: anchor.right, bottom: anchor.top - panelGap };
+  }
+
+  function applySize(size, bounds) {
+    const atBottom = log.scrollHeight - log.clientHeight - log.scrollTop <= 2;
+    const maxWidth = Math.max(1, bounds.right - viewportMargin);
+    const maxHeight = Math.max(1, bounds.bottom - viewportMargin);
+    const width = Math.min(size.width, maxWidth);
+    const height = Math.min(size.height, maxHeight);
+    const insetRight = Math.min(size.insetRight, maxWidth - width);
+    const insetBottom = Math.min(size.insetBottom, maxHeight - height);
+    customSize = { width, height, insetRight, insetBottom };
+    panel.style.width = width + 'px';
+    panel.style.height = height + 'px';
+    panel.style.right = insetRight + 'px';
+    panel.style.bottom = 'calc(100% + ' + (panelGap + insetBottom) + 'px)';
+    if (atBottom) log.scrollTop = log.scrollHeight;
+  }
+
+  function dragEdge(edge, rect, dx, dy) {
+    const bounds = getResizeBounds();
+    const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+    const minWidth = Math.min(minimumWidth, bounds.right - viewportMargin);
+    const minHeight = Math.min(minimumHeight, bounds.bottom - viewportMargin);
+    const left = edge.includes('w')
+      ? clamp(rect.left + dx, viewportMargin, rect.right - minWidth) : rect.left;
+    const right = edge.includes('e')
+      ? clamp(rect.right + dx, rect.left + minWidth, bounds.right) : rect.right;
+    const top = edge.includes('n')
+      ? clamp(rect.top + dy, viewportMargin, rect.bottom - minHeight) : rect.top;
+    const bottom = edge.includes('s')
+      ? clamp(rect.bottom + dy, rect.top + minHeight, bounds.bottom) : rect.bottom;
+    applySize({
+      width: right - left,
+      height: bottom - top,
+      insetRight: bounds.right - right,
+      insetBottom: bounds.bottom - bottom,
+    }, bounds);
+  }
+
+  panel.addEventListener('pointerdown', (event) => {
+    const edge = event.target.dataset.edge;
+    if (!edge || drag || event.button !== 0) return;
+    event.preventDefault();
+    event.target.setPointerCapture(event.pointerId);
+    drag = {
+      edge, rect: panel.getBoundingClientRect(),
+      x: event.clientX, y: event.clientY, pointerId: event.pointerId,
+    };
+  });
+  panel.addEventListener('pointermove', (event) => {
+    if (drag?.pointerId !== event.pointerId) return;
+    dragEdge(drag.edge, drag.rect, event.clientX - drag.x, event.clientY - drag.y);
+  });
+  panel.addEventListener('lostpointercapture', (event) => {
+    if (drag?.pointerId === event.pointerId) drag = undefined;
+  });
+  window.addEventListener('resize', () => {
+    if (customSize) applySize(customSize, getResizeBounds());
+  });
+
   function addMessage(text, className = '') {
     const message = element('div', `message ${className}`.trim());
     if (text) message.append(element('p', '', text));
@@ -140,37 +267,9 @@
     return message;
   }
 
-  function renderEntry(entry, mode) {
-    const section = element('section');
-    const title = element('h3', '', entry.pattern);
-    title.lang = 'ja';
-    section.append(title);
-    if (mode === 'summary' && entry.usage) section.append(element('p', '', entry.usage));
-    if (mode !== 'examples' && entry.rule) {
-      const formation = element('p', '', 'Cấu trúc: ');
-      formation.append(element('span', '', entry.rule));
-      section.append(formation);
-    }
-    if (mode !== 'formation') {
-      const examples = [
-        { jp: entry.example, vi: entry.translation },
-        ...(Array.isArray(entry.examples) ? entry.examples : [])
-      ].filter(example => example.jp);
-      const list = element('ul');
-      for (const example of examples.slice(0, mode === 'examples' ? 4 : 1)) {
-        const item = element('li');
-        const sentence = element('span', '', example.jp);
-        sentence.lang = 'ja';
-        item.append(sentence);
-        if (example.vi) item.append(element('small', '', example.vi));
-        list.append(item);
-      }
-      if (list.childElementCount) section.append(list);
-    }
-    return section;
+  if (!showMascotDemo) {
+    addMessage('Chào bạn! Bạn có thể hỏi mình về tiếng Nhật hoặc chủ đề khác mà bạn quan tâm.');
   }
-
-  addMessage('Bạn muốn tra mẫu ngữ pháp nào? Nhập mẫu tiếng Nhật hoặc romaji.');
   const prompts = element('div', 'suggestions');
   for (const suggestion of suggestions) {
     const prompt = button(suggestion, 'suggestion');
@@ -179,7 +278,6 @@
   }
   log.append(prompts);
 
-  let lastMatches = [];
   let pending = false;
 
   async function ask(question) {
@@ -188,22 +286,24 @@
     send.disabled = true;
     for (const prompt of prompts.children) prompt.disabled = true;
     addMessage(question, 'user');
-    const status = addMessage('Đang tra dữ liệu…');
+    const status = addMessage('Gemini đang trả lời…');
     log.scrollTop = log.scrollHeight;
     try {
-                const response = await fetch(
-            "https://mimikara-chat.letu112233998877.workers.dev/chat",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ question }),
-            }
-          );
+      const response = await fetch(
+        'https://mimikara-chat.letu112233998877.workers.dev/chat',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: answerStyle + '\n\nCâu hỏi của người dùng:\n' + question,
+          }),
+        },
+      );
 
-          const data = await response.json();
-          addMessage(response.ok ? data.answer : data.error);
+      const data = await response.json();
+      addMessage(response.ok ? data.answer : data.error);
     } catch {
-      addMessage('Mình chưa kết nối được với Gemini. Bạn thử lại nhé..');
+      addMessage('Mình chưa kết nối được với Gemini. Bạn thử lại nhé.');
     } finally {
       status.remove();
       pending = false;
@@ -223,6 +323,34 @@
   });
 
   panel.append(header, log, form);
+  for (const edge of ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw']) {
+    const grip = edge === 'nw'
+      ? button('', 'resize-grip')
+      : element('div', 'resize-grip');
+    grip.dataset.edge = edge;
+    if (edge === 'nw') {
+      grip.setAttribute('aria-label', 'Đổi kích thước ô chat bằng phím mũi tên');
+      grip.addEventListener('keydown', (event) => {
+        const steps = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] };
+        const step = steps[event.key];
+        if (!step) return;
+        event.preventDefault();
+        dragEdge(edge, panel.getBoundingClientRect(), ...step);
+      });
+    } else {
+      grip.setAttribute('aria-hidden', 'true');
+    }
+    panel.append(grip);
+  }
+  if (showMascotDemo) {
+    const intro = element('div', 'mascot-intro');
+    const robot = element('div', 'robot');
+    robot.setAttribute('aria-hidden', 'true');
+    robot.append(element('span', 'robot-face'));
+    intro.append(element('p', 'mascot-bubble', 'Bạn đang thắc mắc gì?'), robot);
+    header.after(intro);
+    setOpen(true);
+  }
   shadow.append(style, panel, launcher);
   if (document.body) document.body.append(host);
   else document.addEventListener('DOMContentLoaded', () => document.body.append(host), { once: true });
