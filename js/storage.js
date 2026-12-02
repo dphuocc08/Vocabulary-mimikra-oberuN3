@@ -1,6 +1,7 @@
 (function (global) {
     const KEYS = {
         REVIEWS: "mimi_review_schedule",
+        SAVED_VOCAB_IDS: "mimi_saved_vocab_ids",
         WRONG_IDS: "mimi_n3_wrong_vocab_ids",
         MASTERED_IDS: "mimi_n3_mastered_ids",
         COMPLETED_BATCHES: "mimi_n3_completed_batches",
@@ -107,6 +108,19 @@
 
     function getWrongIds() {
         return sanitizeIdArray(readJson(KEYS.WRONG_IDS, []));
+    }
+
+    function getSavedVocabIds() {
+        return sanitizeIdArray(readJson(KEYS.SAVED_VOCAB_IDS, []));
+    }
+
+    function setVocabSaved(id, saved) {
+        const numId = Number(id);
+        if (!Number.isInteger(numId) || numId <= 0) return false;
+        const ids = new Set(getSavedVocabIds());
+        if (saved) ids.add(numId);
+        else ids.delete(numId);
+        return writeJson(KEYS.SAVED_VOCAB_IDS, [...ids]);
     }
 
     function addWrongId(id) {
@@ -449,6 +463,7 @@
         const lastCompletedBatch = getLastCompletedBatch();
         const data = {
             reviewSchedule: getReviewSchedule(),
+            savedVocabIds: getSavedVocabIds(),
             wrongIds: getWrongIds(),
             masteredIds: getMasteredIds(),
             completedBatches: getCompletedBatches(),
@@ -497,6 +512,9 @@
         }
 
         writeJson(KEYS.REVIEWS, cleanSchedule(parsed.data.reviewSchedule));
+        if (Array.isArray(parsed.data.savedVocabIds)) {
+            writeJson(KEYS.SAVED_VOCAB_IDS, sanitizeIdArray(parsed.data.savedVocabIds));
+        }
         writeJson(KEYS.WRONG_IDS, cleanWrong);
         writeJson(KEYS.MASTERED_IDS, cleanMastered);
         writeJson(KEYS.COMPLETED_BATCHES, cleanBatches);
@@ -525,6 +543,8 @@
         KEYS,
         getReviewSchedule,
         scheduleReview,
+        getSavedVocabIds,
+        setVocabSaved,
         getWrongIds,
         addWrongId,
         removeWrongId,

@@ -1056,6 +1056,7 @@
         }
 
         const explain = document.getElementById("explain-mistake");
+        global.MimiStudy.bindSaveButton(target.id);
         explain.hidden = isStep1Ok && (q.mode !== "two_step" || isStep2Ok);
         explain.onclick = () => {
             const picked = q.options?.[state.currentResult.selectedOptionIndex]?.text;

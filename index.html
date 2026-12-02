@@ -144,7 +144,21 @@
                 <section class="lib-collection study-actions" aria-label="Ôn tập theo cấp độ">
                     <div><h2>Hôm nay ôn gì?</h2><p id="due-text"></p><button type="button" id="due-start" class="lib-btn-primary" disabled>Ôn từ đến hạn</button></div>
                     <div id="mini-test-card" hidden><h2>Kiểm tra N3</h2><p id="test-note"></p><button type="button" id="test-start" class="lib-btn-outline">Làm bài 10 phút</button></div>
+                    <div>
+                        <h2>Từ vựng đã lưu</h2>
+                        <p id="saved-vocab-count"></p>
+                        <button type="button" id="saved-vocab-open" class="lib-btn-outline">Xem từ đã lưu</button>
+                    </div>
                 </section>
+                <dialog id="saved-vocab-dialog" class="study-dialog" aria-labelledby="saved-vocab-heading">
+                    <h2 id="saved-vocab-heading">Từ vựng đã lưu</h2>
+                    <p id="saved-vocab-message" role="status"></p>
+                    <div class="study-choices">
+                        <button type="button" id="saved-vocab-start" class="lib-btn-primary">Ôn từ đã lưu</button>
+                        <form method="dialog"><button class="lib-btn-outline">Đóng</button></form>
+                    </div>
+                    <ul id="saved-vocab-list" class="saved-vocab-list"></ul>
+                </dialog>
                 <section id="lib-contents" class="lib-catalog" aria-labelledby="catalog-heading">
                     <div class="lib-sectitle">
                         <h2 id="catalog-heading">Mục lục N3</h2>
@@ -438,8 +452,12 @@
                     </div>
                 </div>
 
-                <button type="button" id="explain-mistake" class="lib-btn-outline" hidden>Vì sao mình sai?</button>
-                    <div id="exp-bank-status" class="hidden"></div>
+                <div class="study-choices">
+                    <button type="button" id="explain-mistake" class="lib-btn-outline" hidden>Vì sao mình sai?</button>
+                    <button type="button" id="save-vocab" class="lib-btn-outline" aria-pressed="false">Lưu từ</button>
+                </div>
+                <p id="save-vocab-status" class="text-sm" role="status"></p>
+                <div id="exp-bank-status" class="hidden"></div>
 
                 <div class="bg-white/95 rounded-xl p-4 border border-slate-200/80 space-y-2.5 text-sm">
                     <div class="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-2">

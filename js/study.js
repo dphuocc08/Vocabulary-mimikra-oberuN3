@@ -3,6 +3,9 @@
     const storage = MimiStorage;
     const engine = MimiQuizEngine;
     const byId = id => document.getElementById(id);
+    const savedDialog = byId("saved-vocab-dialog");
+    const savedList = byId("saved-vocab-list");
+    const savedStart = byId("saved-vocab-start");
 
     function explain(sentence, chosen, correct) {
         const detail = [
@@ -41,7 +44,82 @@
         const ready = level === "N3" && studiedPool().length >= 10;
         byId("test-start").disabled = !ready;
         byId("test-note").textContent = ready ? "10 câu từ các unit bạn đã học." : "Làm một câu trong unit N3 để mở bài kiểm tra.";
+        const saved = savedVocab();
+        byId("saved-vocab-count").textContent = state.isLoadingLevel
+            ? "Đang tải từ vựng…"
+            : level + " · " + saved.length + " từ đã lưu.";
+        byId("saved-vocab-open").disabled = state.isLoadingLevel;
+        if (savedDialog.open) renderSavedVocab(saved);
     }
+
+    function savedVocab() {
+        const ids = new Set(storage.getSavedVocabIds());
+        return getCurrentLevelVocab().filter(item => ids.has(Number(item.id)));
+    }
+
+    function bindSaveButton(itemId) {
+        const id = Number(itemId);
+        const button = byId("save-vocab");
+        const status = byId("save-vocab-status");
+        const sync = () => {
+            const saved = storage.getSavedVocabIds().includes(id);
+            button.setAttribute("aria-pressed", String(saved));
+            status.textContent = saved ? "Đã lưu từ này." : "";
+        };
+        sync();
+        button.onclick = () => {
+            const saved = storage.getSavedVocabIds().includes(id);
+            if (!storage.setVocabSaved(id, !saved)) {
+                status.textContent = "Không thể cập nhật danh sách từ đã lưu.";
+                return;
+            }
+            sync();
+            if (saved) status.textContent = "Đã bỏ lưu từ này.";
+        };
+    }
+
+    function renderSavedVocab(items) {
+        byId("saved-vocab-heading").textContent = "Từ vựng đã lưu · " + state.currentLevel.toUpperCase();
+        byId("saved-vocab-message").textContent = items.length
+            ? items.length + " từ đã lưu."
+            : "Chọn Lưu từ sau khi trả lời để thêm từ vào đây.";
+        savedStart.disabled = !items.length || state.isLoadingLevel;
+        savedList.innerHTML = items.map(item => `
+            <li>
+                <span><strong lang="ja">${escapeHtml(item.word)}</strong> <span lang="ja">${escapeHtml(item.reading)}</span><br>${escapeHtml(item.meaning)}</span>
+                <button type="button" class="lib-btn-outline" data-saved-id="${item.id}" aria-label="Bỏ lưu ${escapeHtml(item.word)}">Bỏ lưu</button>
+            </li>`).join("");
+    }
+
+    byId("saved-vocab-open").onclick = () => {
+        if (state.isLoadingLevel) return;
+        renderSavedVocab(savedVocab());
+        savedDialog.showModal();
+    };
+
+    savedList.onclick = event => {
+        const button = event.target.closest("[data-saved-id]");
+        if (!button) return;
+        const index = Array.from(savedList.children).indexOf(button.closest("li"));
+        if (!storage.setVocabSaved(button.dataset.savedId, false)) {
+            byId("saved-vocab-message").textContent = "Không thể bỏ lưu từ này.";
+            return;
+        }
+        renderHome();
+        const next = savedList.children[Math.min(index, savedList.children.length - 1)];
+        (next?.querySelector("button") || savedDialog.querySelector("form button")).focus();
+    };
+
+    savedStart.onclick = () => {
+        if (state.isLoadingLevel) return;
+        const items = savedVocab();
+        if (!items.length) return renderHome();
+        savedDialog.close();
+        MimiQuizController.launchQuiz(items, {
+            label: "Ôn từ đã lưu " + state.currentLevel.toUpperCase(),
+            levelId: state.currentLevel, sourceItems: items, studyMode: state.studyMode
+        });
+    };
 
     byId("due-start").onclick = () => {
         if (state.isLoadingLevel) return;
@@ -164,5 +242,5 @@
         } else if (!exam.done) tick();
         dialog.showModal();
     };
-    window.MimiStudy = { explain, renderHome, readingMarkup };
+    window.MimiStudy = { explain, renderHome, readingMarkup, bindSaveButton };
 })();
