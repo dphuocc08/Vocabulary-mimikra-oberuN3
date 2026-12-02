@@ -358,6 +358,7 @@
 
         const lessonKey = lesson.id || `${currentLevelId}-${activeIndex}`;
         selectedChoiceByLesson.set(lessonKey, choiceIndex);
+        global.MimiStudy.recordStudyAnswer();
         renderActiveLesson(lesson, activeIndex);
     }
 

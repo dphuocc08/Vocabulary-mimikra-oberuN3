@@ -2120,6 +2120,17 @@ html.dark .footer-social-fb:hover {
 }
 
 .study-actions { display:flex; flex-wrap:wrap; gap:1.25rem 3rem; }
+.study-streak {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:.8rem 2rem;
+}
+.study-streak h2 { font-size:1.2rem; font-weight:700; }
+.study-streak dl { display:flex; gap:1.5rem; }
+.study-streak dt { font-size:.85rem; }
+.study-streak dd { color:var(--lib-rust); font-weight:700; font-size:1.2rem; }
 .study-actions h2, .study-dialog h2 { font-weight:700; font-size:1.2rem; }
 .study-actions p, .study-dialog p { margin:.5rem 0 .85rem; }
 .study-actions button:disabled { opacity:.55; cursor:default; }

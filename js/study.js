@@ -36,7 +36,35 @@
             .flatMap(unit => unit.items);
     }
 
+    function renderStreak() {
+        const { current, best, studiedToday } = storage.getStudyStreak();
+        byId("streak-current").textContent = current + " ngày";
+        byId("streak-best").textContent = best + " ngày";
+        let note = "Trả lời một câu để bắt đầu chuỗi ngày học.";
+        if (studiedToday) note = "Đã ghi nhận hôm nay. Hẹn bạn ngày mai!";
+        else if (current) note = "Trả lời một câu hôm nay để nối tiếp chuỗi.";
+        byId("streak-note").textContent = note;
+    }
+
+    function recordStudyAnswer() {
+        if (storage.recordStudyDay()) renderStreak();
+    }
+
+    let midnightTimer;
+    function refreshStreakClock() {
+        clearTimeout(midnightTimer);
+        renderStreak();
+        const midnight = new Date();
+        midnight.setHours(24, 0, 0, 0);
+        midnightTimer = setTimeout(refreshStreakClock, Math.max(1, midnight.getTime() - Date.now()));
+    }
+    refreshStreakClock();
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshStreakClock();
+    });
+
     function renderHome() {
+        renderStreak();
         const count = dueItems().length;
         const level = state.currentLevel.toUpperCase();
         byId("due-text").textContent = count ? level + " · " + count + " từ đến lượt ôn." : level + " · Chưa có từ đến hạn.";
@@ -165,6 +193,7 @@
         if (btn.dataset.meaning) {
             block.querySelector(".reading-gloss").textContent = btn.textContent + " — " + btn.dataset.meaning;
         } else if (btn.hasAttribute("data-reading-choice")) {
+            recordStudyAnswer();
             const answer = MimiReadings[block.dataset.unit].answer;
             block.querySelector(".reading-result").textContent = btn.textContent === answer ? "✓ Chính xác!" : "Đáp án đúng là " + answer;
         }
@@ -190,6 +219,7 @@
         dialog.querySelector("form").onchange = event => {
             if (Date.now() >= exam.end) return finish();
             exam.picks[Number(event.target.name.slice(1))] = Number(event.target.value);
+            recordStudyAnswer();
         };
         tick();
     }
@@ -252,5 +282,5 @@
         } else if (!exam.done) tick();
         dialog.showModal();
     };
-    window.MimiStudy = { explain, renderHome, readingMarkup, bindSaveButton };
+    window.MimiStudy = { explain, renderHome, readingMarkup, bindSaveButton, recordStudyAnswer };
 })();

@@ -915,6 +915,7 @@
 
     function finalizeQuestionOutcome(isFullyCorrect) {
         const target = state.currentResult.target;
+        global.MimiStudy.recordStudyAnswer();
         if (isFullyCorrect) {
             state.correctCount++;
             Storage.addMasteredId(target.id);

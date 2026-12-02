@@ -96,6 +96,7 @@
         }
         const question = session.questions[session.index];
         const correct = normalizeKana(entered) === normalizeKana(question.reading);
+        MimiStudy.recordStudyAnswer();
         if (!correct) session.missed.push({ ...question, entered });
         feedback.innerHTML = `<strong>${correct ? "✓ Chính xác!" : "Chưa đúng."}</strong>
             <span lang="ja">${escapeHtml(question.reading)}</span>

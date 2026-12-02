@@ -17,6 +17,58 @@
     const VALID_THEMES = new Set(["light", "dark"]);
     const ACTIVE_SESSION_VERSION = 1;
 
+    const STUDY_DAY_PREFIX = "mimi_study_day_";
+    const DAY_MS = 86400000;
+
+    // Represent a local calendar date as an integer so adjacent dates always differ by one.
+    function localDay(date) {
+        return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY_MS;
+    }
+
+    function recordStudyDay(day = localDay(new Date())) {
+        if (!Number.isInteger(day) || day < 0 || day > localDay(new Date())) return false;
+        const key = STUDY_DAY_PREFIX + day;
+        return safeGetItem(key) !== "1" && safeSetItem(key, "1");
+    }
+
+    function recoverBatchDays(batches) {
+        for (const batch of Object.values(batches || {})) {
+            if (batch?.total > 0 && typeof batch.lastPlayedAt === "string") {
+                recordStudyDay(localDay(new Date(batch.lastPlayedAt)));
+            }
+        }
+    }
+
+    function getStudyDays() {
+        const days = [];
+        try {
+            const store = global.localStorage;
+            for (let index = 0; index < store.length; index++) {
+                const key = store.key(index);
+                if (!key?.startsWith(STUDY_DAY_PREFIX)) continue;
+                const suffix = key.slice(STUDY_DAY_PREFIX.length);
+                if (/^\d+$/.test(suffix) && store.getItem(key) === "1") days.push(Number(suffix));
+            }
+        } catch {
+            // Browsers may disable local storage.
+        }
+        return days.sort((a, b) => a - b);
+    }
+
+    function getStudyStreak() {
+        const today = localDay(new Date());
+        const days = getStudyDays().filter(day => day <= today);
+        let previous;
+        let run = 0;
+        let best = 0;
+        for (const day of days) {
+            run = day === previous + 1 ? run + 1 : 1;
+            best = Math.max(best, run);
+            previous = day;
+        }
+        return { current: previous >= today - 1 ? run : 0, best, studiedToday: previous === today };
+    }
+
     function safeGetItem(key) {
         try {
             if (typeof global.localStorage === "undefined") return null;
@@ -462,6 +514,7 @@
     function exportBackup() {
         const lastCompletedBatch = getLastCompletedBatch();
         const data = {
+            studyDays: getStudyDays(),
             reviewSchedule: getReviewSchedule(),
             savedVocabIds: getSavedVocabIds(),
             wrongIds: getWrongIds(),
@@ -495,6 +548,11 @@
         }
 
         const { wrongIds, masteredIds, completedBatches, studyMode } = parsed.data;
+        if (Array.isArray(parsed.data.studyDays)) {
+            parsed.data.studyDays.forEach(day => recordStudyDay(day));
+        } else {
+            recoverBatchDays(completedBatches);
+        }
         const cleanWrong = sanitizeIdArray(wrongIds);
         const cleanMastered = sanitizeIdArray(masteredIds);
 
@@ -541,6 +599,8 @@
 
     const api = {
         KEYS,
+        getStudyStreak,
+        recordStudyDay,
         getReviewSchedule,
         scheduleReview,
         getSavedVocabIds,
@@ -572,6 +632,10 @@
         importBackup
     };
 
+    if (safeGetItem("mimi_streak_migrated") !== "1") {
+        recoverBatchDays(getCompletedBatches());
+        safeSetItem("mimi_streak_migrated", "1");
+    }
     global.MimiStorage = api;
     if (typeof module !== "undefined" && module.exports) {
         module.exports = api;
