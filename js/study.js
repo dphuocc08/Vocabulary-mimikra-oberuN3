@@ -6,6 +6,7 @@
     const savedDialog = byId("saved-vocab-dialog");
     const savedList = byId("saved-vocab-list");
     const savedStart = byId("saved-vocab-start");
+    const savedDictation = byId("saved-dictation-start");
 
     function explain(sentence, chosen, correct) {
         const detail = [
@@ -84,6 +85,7 @@
             ? items.length + " từ đã lưu."
             : "Chọn Lưu từ sau khi trả lời để thêm từ vào đây.";
         savedStart.disabled = !items.length || state.isLoadingLevel;
+        savedDictation.disabled = !items.length || state.isLoadingLevel;
         savedList.innerHTML = items.map(item => `
             <li>
                 <span><strong lang="ja">${escapeHtml(item.word)}</strong> <span lang="ja">${escapeHtml(item.reading)}</span><br>${escapeHtml(item.meaning)}</span>
@@ -119,6 +121,14 @@
             label: "Ôn từ đã lưu " + state.currentLevel.toUpperCase(),
             levelId: state.currentLevel, sourceItems: items, studyMode: state.studyMode
         });
+    };
+
+    savedDictation.onclick = () => {
+        if (state.isLoadingLevel) return;
+        const items = savedVocab();
+        if (!items.length) return renderHome();
+        savedDialog.close();
+        MimiDictation.start(items, "Từ đã lưu · " + state.currentLevel.toUpperCase());
     };
 
     byId("due-start").onclick = () => {

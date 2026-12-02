@@ -96,6 +96,12 @@
         return speakSpecific(state.currentAudioReading, { ...opts, rate: SLOW_RATE });
     }
 
+    function stop() {
+        activePlayId++;
+        clearWatchdog();
+        global.speechSynthesis?.cancel();
+    }
+
     function setupKeyboardShortcuts() {
         document.addEventListener("keydown", (e) => {
             const quizScreen = document.getElementById("quiz-screen");
@@ -153,6 +159,7 @@
         speakSpecific,
         speakWord,
         speakWordSlow,
+        stop,
         setupKeyboardShortcuts
     };
 })(window);

@@ -897,6 +897,8 @@ html.dark .lib-batch-badge.is-done {
 .lib-unit-footer {
     margin-top: 12px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: flex-end;
 }
 
@@ -2143,4 +2145,15 @@ html.dark .footer-social-fb:hover {
 }
 .saved-vocab-list button { flex-shrink:0; }
 #save-vocab[aria-pressed="true"] { background:var(--lib-rust-bg); border-color:var(--lib-rust-bg); color:#fff; }
+#dictation-dialog [hidden] { display:none; }
+#dictation-answer {
+    width:100%;
+    padding:.65rem .8rem;
+    color:var(--lib-ink);
+    background:var(--lib-paper-card);
+    border:1px solid var(--lib-line);
+    border-radius:8px;
+}
+#dictation-score { font-weight:700; margin:.75rem 0; }
+.dictation-close { margin-top:1rem; }
 .test-toolbar { position:sticky; top:0; align-items:center; justify-content:space-between; background:var(--lib-paper-card); }

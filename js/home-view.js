@@ -645,6 +645,9 @@
                         </div>
                         ${global.MimiStudy.readingMarkup(unit)}
                         <div class="lib-unit-footer">
+                            <button type="button" data-dictation-unit="${escapeHtml(unit.id)}" class="lib-btn-outline"${totalItems ? "" : " disabled"}>
+                                Nghe và gõ chính tả
+                            </button>
                             <button type="button" onclick="MimiApp.startUnitAllQuiz('${escapeJsAttr(unit.id)}')"
                                 class="lib-btn-unit-all">
                                 <span>Ôn toàn bộ ${escapeHtml(unit.code)} (${totalItems} từ)</span>
