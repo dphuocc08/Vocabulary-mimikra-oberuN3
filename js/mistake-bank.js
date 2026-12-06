@@ -19,6 +19,7 @@
 
         const countBadge = document.getElementById("mistake-page-count");
         const startAllBtn = document.getElementById("mistake-page-start-btn");
+        const flashcardBtn = document.getElementById("mistake-page-flashcard-btn");
         const clearAllBtn = document.getElementById("mistake-page-clear-btn");
         const listEl = document.getElementById("mistake-bank-list");
         const emptyEl = document.getElementById("mistake-bank-empty");
@@ -30,6 +31,7 @@
             headerMistakeCount.classList.toggle("hidden", items.length === 0);
         }
         startAllBtn.disabled = items.length === 0;
+        if (flashcardBtn) flashcardBtn.disabled = items.length === 0;
         clearAllBtn.disabled = items.length === 0;
 
         if (items.length === 0) {

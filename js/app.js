@@ -7,6 +7,7 @@
     const GrammarView = global.MimiGrammarView;
     const HomeView = global.MimiHomeView;
     const BatchPreview = global.MimiBatchPreview;
+    const Flashcard = global.MimiFlashcard;
     const Quiz = global.MimiQuizController;
     const Summary = global.MimiSummaryView;
     const MistakeBank = global.MimiMistakeBank;
@@ -43,6 +44,9 @@
         if (GlobalSearch && typeof GlobalSearch.setupGlobalSearchListener === "function") {
             GlobalSearch.setupGlobalSearchListener();
         }
+        if (Flashcard && typeof Flashcard.setupFlashcardListeners === "function") {
+            Flashcard.setupFlashcardListeners();
+        }
         MistakeBank.setupMistakeSearchListener();
     }
 
@@ -70,6 +74,23 @@
         openBatchPreview: BatchPreview ? BatchPreview.openBatchPreview : function () {},
         startQuizFromPreview: BatchPreview ? BatchPreview.startQuizFromPreview : function () {},
         closeBatchPreview: BatchPreview ? BatchPreview.closeBatchPreview : function () {},
+
+        // Flashcard
+        openBatchFlashcard: Flashcard ? Flashcard.openBatchFlashcard : function () {},
+        openUnitFlashcard: Flashcard ? Flashcard.openUnitFlashcard : function () {},
+        openFlashcardFromPreview: Flashcard ? Flashcard.openFromPreview : function () {},
+        openMistakeFlashcard: Flashcard ? Flashcard.openMistakeFlashcard : function () {},
+        openRandomFlashcard: Flashcard ? Flashcard.openRandomFlashcard : function () {},
+        flipFlashcard: Flashcard ? Flashcard.flipCard : function () {},
+        markFlashcard: Flashcard ? Flashcard.markCard : function () {},
+        prevFlashcard: Flashcard ? Flashcard.prevCard : function () {},
+        nextFlashcard: Flashcard ? Flashcard.nextCard : function () {},
+        shuffleFlashcards: Flashcard ? Flashcard.shuffleDeck : function () {},
+        restartFlashcards: Flashcard ? Flashcard.restartDeck : function () {},
+        toggleFlashcardFrontReading: Flashcard ? Flashcard.toggleFrontReading : function () {},
+        toggleFlashcardAutoSpeak: Flashcard ? Flashcard.toggleAutoSpeak : function () {},
+        startFlashcardLinkedQuiz: Flashcard ? Flashcard.startLinkedQuiz : function () {},
+        closeFlashcard: Flashcard ? Flashcard.closeFlashcard : function () {},
 
         // Quiz flow
         startBatchQuiz: Quiz.startBatchQuiz,

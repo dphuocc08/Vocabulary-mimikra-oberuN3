@@ -370,6 +370,9 @@
                     <button type="button" onclick="MimiApp.openBatchPreview('${unitIdAttr}', '${partAttr}')" class="lib-resume-secondary">
                         Xem từ
                     </button>
+                    <button type="button" onclick="MimiApp.openBatchFlashcard('${unitIdAttr}', '${partAttr}')" class="lib-resume-secondary">
+                        🃏 Lật thẻ
+                    </button>
                 </div>
                 <small class="lib-resume-meta">${escapeHtml(detailText)}</small>
             </div>
@@ -462,6 +465,7 @@
         const countEl = document.getElementById("mistake-banner-count");
         const descEl = document.getElementById("mistake-banner-desc");
         const startBtn = document.getElementById("mistake-banner-start-btn");
+        const flashcardBtn = document.getElementById("mistake-banner-flashcard-btn");
         const cardEl = document.getElementById("mistake-banner-card");
 
         if (!cardEl) return;
@@ -477,6 +481,9 @@
         }
         if (startBtn) {
             startBtn.disabled = count === 0;
+        }
+        if (flashcardBtn) {
+            flashcardBtn.disabled = count === 0;
         }
     }
 
@@ -612,10 +619,14 @@
                             </div>
                             <div class="lib-batch-count">${batch.items.length} từ vựng</div>
                         </div>
-                        <div class="grid grid-cols-2 gap-2 pt-2">
+                        <div class="grid grid-cols-3 gap-1.5 pt-2">
                             <button type="button" onclick="MimiApp.openBatchPreview('${unitIdAttr}', '${partAttr}')"
                                 class="lib-btn-outline">
                                 Xem từ
+                            </button>
+                            <button type="button" onclick="MimiApp.openBatchFlashcard('${unitIdAttr}', '${partAttr}')"
+                                class="lib-btn-outline">
+                                🃏 Lật thẻ
                             </button>
                             <button type="button" onclick="MimiApp.startBatchQuiz('${unitIdAttr}', '${partAttr}')"
                                 class="lib-btn-primary">
@@ -645,6 +656,10 @@
                         </div>
                         ${global.MimiStudy.readingMarkup(unit)}
                         <div class="lib-unit-footer">
+                            <button type="button" onclick="MimiApp.openUnitFlashcard('${escapeJsAttr(unit.id)}')"
+                                class="lib-btn-outline"${totalItems ? "" : " disabled"}>
+                                🃏 Flashcard cả bài
+                            </button>
                             <button type="button" data-dictation-unit="${escapeHtml(unit.id)}" class="lib-btn-outline"${totalItems ? "" : " disabled"}>
                                 Nghe và gõ chính tả
                             </button>

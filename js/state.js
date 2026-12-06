@@ -310,7 +310,7 @@
     }
 
     function showScreen(screenId) {
-        const screens = ["selection-screen", "batch-preview-screen", "quiz-screen", "summary-screen", "session-review-screen", "mistake-bank-screen"];
+        const screens = ["selection-screen", "batch-preview-screen", "flashcard-screen", "quiz-screen", "summary-screen", "session-review-screen", "mistake-bank-screen"];
         for (const id of screens) {
             const el = document.getElementById(id);
             if (el) {

@@ -9,12 +9,16 @@
         SELECTED_LEVEL: "mimi_selected_level",
         THEME: "mimi_theme",
         ACTIVE_SESSION: "mimi_active_batch_session",
-        LAST_COMPLETED_BATCH: "mimi_last_completed_batch"
+        LAST_COMPLETED_BATCH: "mimi_last_completed_batch",
+        DAILY_LOG: "mimi_daily_study_log",
+        DAILY_GOAL: "mimi_daily_goal"
     };
 
     const VALID_MODES = new Set(["two_step", "context_fill", "listen_meaning"]);
     const VALID_LEVELS = new Set(["n5", "n4", "n3", "n2"]);
     const VALID_THEMES = new Set(["light", "dark"]);
+    const VALID_DAILY_GOALS = [10, 20, 30, 50];
+    const DEFAULT_DAILY_GOAL = 20;
     const ACTIVE_SESSION_VERSION = 1;
 
     const STUDY_DAY_PREFIX = "mimi_study_day_";
@@ -511,10 +515,153 @@
         return safeRemoveItem(KEYS.LAST_COMPLETED_BATCH);
     }
 
+    function formatLocalDateKey(date) {
+        const d = date instanceof Date ? date : new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+    }
+
+    function parseDateKeyAtNoon(key) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ""));
+        if (!m) return null;
+        const year = Number(m[1]);
+        const month = Number(m[2]) - 1;
+        const day = Number(m[3]);
+        const dt = new Date(year, month, day, 12, 0, 0, 0);
+        if (dt.getFullYear() !== year || dt.getMonth() !== month || dt.getDate() !== day) {
+            return null;
+        }
+        return dt;
+    }
+
+    function cleanDailyLog(raw) {
+        if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+        const entries = [];
+        for (const [key, val] of Object.entries(raw)) {
+            if (!parseDateKeyAtNoon(key)) continue;
+            const num = Math.floor(Number(val));
+            if (Number.isFinite(num) && num > 0) {
+                entries.push([key, Math.min(num, 99999)]);
+            }
+        }
+        entries.sort((a, b) => a[0].localeCompare(b[0]));
+        const trimmed = entries.slice(-180);
+        const clean = {};
+        for (const [k, v] of trimmed) {
+            clean[k] = v;
+        }
+        return clean;
+    }
+
+    function emitStreakUpdate() {
+        try {
+            if (typeof global.dispatchEvent === "function" && typeof global.CustomEvent === "function") {
+                global.dispatchEvent(new global.CustomEvent("mimi-streak-updated"));
+            }
+        } catch (err) {
+            // Ignore custom event errors in non-DOM environments
+        }
+    }
+
+    function getDailyLog() {
+        return cleanDailyLog(readJson(KEYS.DAILY_LOG, {}));
+    }
+
+    function getDailyGoal() {
+        const raw = Number(safeGetItem(KEYS.DAILY_GOAL));
+        return VALID_DAILY_GOALS.includes(raw) ? raw : DEFAULT_DAILY_GOAL;
+    }
+
+    function setDailyGoal(goal) {
+        const num = Number(goal);
+        const nextGoal = VALID_DAILY_GOALS.includes(num) ? num : DEFAULT_DAILY_GOAL;
+        safeSetItem(KEYS.DAILY_GOAL, String(nextGoal));
+        emitStreakUpdate();
+        return nextGoal;
+    }
+
+    function recordStudyActivity(amount) {
+        const delta = Math.max(1, Math.min(500, Math.floor(Number(amount) || 1)));
+        const now = new Date();
+        recordStudyDay(localDay(now));
+        const log = getDailyLog();
+        const todayKey = formatLocalDateKey(now);
+        log[todayKey] = (log[todayKey] || 0) + delta;
+        writeJson(KEYS.DAILY_LOG, cleanDailyLog(log));
+        emitStreakUpdate();
+        return getStreakStats();
+    }
+
+    function getStreakStats() {
+        const log = getDailyLog();
+        const dailyGoal = getDailyGoal();
+        const studyDaysSet = new Set(getStudyDays());
+        for (const key of Object.keys(log)) {
+            const dt = parseDateKeyAtNoon(key);
+            if (dt && log[key] > 0) {
+                studyDaysSet.add(localDay(dt));
+            }
+        }
+
+        const now = new Date();
+        const todayDayNum = localDay(now);
+        const sortedDays = [...studyDaysSet].filter((d) => d <= todayDayNum).sort((a, b) => a - b);
+
+        let previous;
+        let run = 0;
+        let best = 0;
+        for (const day of sortedDays) {
+            run = day === previous + 1 ? run + 1 : 1;
+            best = Math.max(best, run);
+            previous = day;
+        }
+        const currentStreak = previous >= todayDayNum - 1 ? run : 0;
+        const longestStreak = Math.max(best, currentStreak);
+
+        const todayNoon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+        const todayKey = formatLocalDateKey(todayNoon);
+        const todayCount = log[todayKey] || (studyDaysSet.has(todayDayNum) ? 1 : 0);
+        const studiedToday = todayCount > 0 || studyDaysSet.has(todayDayNum);
+        const goalMetToday = todayCount >= dailyGoal;
+
+        const weekdayLabels = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+        const last7Days = [];
+        for (let offset = 6; offset >= 0; offset -= 1) {
+            const d = new Date(todayNoon.getTime());
+            d.setDate(d.getDate() - offset);
+            const key = formatLocalDateKey(d);
+            const dayInt = localDay(d);
+            const count = log[key] || (studyDaysSet.has(dayInt) ? 1 : 0);
+            last7Days.push({
+                dateKey: key,
+                dayLabel: weekdayLabels[d.getDay()],
+                count,
+                studied: count > 0,
+                goalMet: count >= dailyGoal,
+                isToday: offset === 0
+            });
+        }
+
+        return {
+            currentStreak,
+            longestStreak,
+            todayCount,
+            dailyGoal,
+            studiedToday,
+            goalMetToday,
+            goalProgressPct: Math.min(100, Math.round((todayCount / dailyGoal) * 100)),
+            last7Days
+        };
+    }
+
     function exportBackup() {
         const lastCompletedBatch = getLastCompletedBatch();
         const data = {
             studyDays: getStudyDays(),
+            dailyLog: getDailyLog(),
+            dailyGoal: getDailyGoal(),
             reviewSchedule: getReviewSchedule(),
             savedVocabIds: getSavedVocabIds(),
             wrongIds: getWrongIds(),
@@ -580,6 +727,17 @@
         if (parsed.data.selectedLevel) {
             setSelectedLevel(parsed.data.selectedLevel);
         }
+        if (parsed.data.dailyLog) {
+            const cleanedLog = cleanDailyLog(parsed.data.dailyLog);
+            writeJson(KEYS.DAILY_LOG, cleanedLog);
+            for (const key of Object.keys(cleanedLog)) {
+                const dt = parseDateKeyAtNoon(key);
+                if (dt) recordStudyDay(localDay(dt));
+            }
+        }
+        if (parsed.data.dailyGoal) {
+            setDailyGoal(parsed.data.dailyGoal);
+        }
 
         // Clear any stale local in-progress session when restoring a backup
         clearActiveSession();
@@ -628,6 +786,12 @@
         getLastCompletedBatch,
         setLastCompletedBatch,
         clearLastCompletedBatch,
+        VALID_DAILY_GOALS,
+        getDailyLog,
+        getDailyGoal,
+        setDailyGoal,
+        recordStudyActivity,
+        getStreakStats,
         exportBackup,
         importBackup
     };
