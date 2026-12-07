@@ -83,8 +83,11 @@
             isMistakeDeck: Boolean(safeMeta.isMistakeDeck)
         };
 
+        const vp = byId("fc-card-viewport");
+        if (vp) vp.querySelectorAll(".fc-card-ghost").forEach((el) => el.remove());
+
         showScreen("flashcard-screen");
-        renderDeckInstantSwitch("is-dealing-next");
+        transitionToCard("is-enter-rise", null);
 
         if (deck.autoSpeak) {
             speakCurrentWord(false);
@@ -224,7 +227,10 @@
         if (completeWrap) completeWrap.classList.add("hidden");
         if (stageWrap) stageWrap.classList.remove("hidden");
         renderActiveCard();
+        syncStackDepth();
     }
+
+    const ENTER_CLASSES = ["is-enter-next", "is-enter-prev", "is-enter-rise", "is-enter-shuffle"];
 
     function syncFlipState() {
         const cardBtn = byId("fc-card");
@@ -251,18 +257,77 @@
         }
     }
 
-    function renderDeckInstantSwitch(dealClass) {
+    function syncStackDepth() {
+        const viewport = byId("fc-card-viewport");
+        if (!viewport) return;
+        const cardsAhead = Math.max(0, deck.items.length - 1 - deck.index);
+        viewport.classList.toggle("has-stack-1", !deck.completed && cardsAhead >= 1);
+        viewport.classList.toggle("has-stack-2", !deck.completed && cardsAhead >= 2);
+    }
+
+    function spawnOutgoingGhost(exitKind) {
+        if (!exitKind) return;
+        const viewport = byId("fc-card-viewport");
+        const cardBtn = byId("fc-card");
+        const activeFace = byId(deck.flipped ? "fc-face-back" : "fc-face-front");
+        if (!viewport || !cardBtn || !activeFace || !activeFace.innerHTML.trim()) return;
+
+        if (global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        const existingGhosts = viewport.querySelectorAll(".fc-card-ghost");
+        if (existingGhosts.length >= 2) {
+            existingGhosts[0].remove();
+        }
+
+        const rect = activeFace.getBoundingClientRect();
+        const ghost = document.createElement("div");
+        ghost.className = `fc-card-ghost is-exit-${exitKind}${deck.flipped ? " is-back-surface" : ""}`;
+        ghost.setAttribute("aria-hidden", "true");
+        if (rect.height > 0) {
+            ghost.style.minHeight = `${Math.round(rect.height)}px`;
+        }
+
+        const clonedContent = activeFace.cloneNode(true);
+        clonedContent.removeAttribute("id");
+        clonedContent.removeAttribute("inert");
+        clonedContent.className = "fc-ghost-face";
+        clonedContent.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+        if (exitKind === "known" || exitKind === "again") {
+            const stamp = document.createElement("span");
+            stamp.className = `fc-fly-stamp ${exitKind === "known" ? "is-known" : "is-again"}`;
+            stamp.textContent = exitKind === "known" ? "✓ Đã thuộc" : "↻ Ôn lại";
+            ghost.appendChild(stamp);
+        }
+
+        ghost.appendChild(clonedContent);
+        viewport.appendChild(ghost);
+
+        const cleanup = () => {
+            if (ghost.parentNode) ghost.remove();
+        };
+        ghost.addEventListener("animationend", cleanup, { once: true });
+        setTimeout(cleanup, 480);
+    }
+
+    function transitionToCard(enterClass, exitKind) {
+        if (exitKind) {
+            spawnOutgoingGhost(exitKind);
+        }
         const cardBtn = byId("fc-card");
         if (cardBtn) {
             cardBtn.classList.add("no-flip-anim");
-            cardBtn.classList.remove("is-flipped", "is-dealing-next", "is-dealing-prev");
+            cardBtn.classList.remove("is-flipped", ...ENTER_CLASSES);
         }
         renderDeck();
+        syncStackDepth();
         if (cardBtn) {
             void cardBtn.offsetWidth;
             cardBtn.classList.remove("no-flip-anim");
-            if (dealClass && !deck.completed) {
-                cardBtn.classList.add(dealClass);
+            if (enterClass && !deck.completed) {
+                cardBtn.classList.add(enterClass);
             }
         }
     }
@@ -407,7 +472,7 @@
                 for (const it of deck.items) {
                     deck.grades.delete(it.id);
                 }
-                renderDeckInstantSwitch("is-dealing-next");
+                transitionToCard("is-enter-rise", null);
                 if (deck.autoSpeak) speakCurrentWord(false);
             };
         }
@@ -432,19 +497,24 @@
         if (deck.completed || deck.items.length === 0) return;
         const cardBtn = byId("fc-card");
         if (cardBtn) {
-            cardBtn.classList.remove("no-flip-anim", "is-dealing-next", "is-dealing-prev");
+            cardBtn.classList.remove("no-flip-anim", ...ENTER_CLASSES);
         }
         deck.flipped = !deck.flipped;
         syncFlipState();
     }
 
-    function advanceOrFinish() {
+    function advanceOrFinish(exitKind, enterClass) {
         if (deck.index + 1 < deck.items.length) {
+            const outMode = exitKind || "next";
+            const inMode = enterClass || "is-enter-next";
+            spawnOutgoingGhost(outMode);
             deck.index += 1;
             deck.flipped = false;
-            renderDeckInstantSwitch("is-dealing-next");
+            transitionToCard(inMode, null);
             if (deck.autoSpeak) speakCurrentWord(false);
         } else {
+            const viewport = byId("fc-card-viewport");
+            if (viewport) viewport.querySelectorAll(".fc-card-ghost").forEach((el) => el.remove());
             deck.completed = true;
             renderDeck();
         }
@@ -471,7 +541,7 @@
             Storage.recordStudyActivity(1);
         }
 
-        advanceOrFinish();
+        advanceOrFinish(isKnown ? "known" : "again", "is-enter-rise");
     }
 
     function prevCard() {
@@ -479,38 +549,41 @@
             deck.completed = false;
             deck.index = Math.max(0, deck.items.length - 1);
             deck.flipped = false;
-            renderDeckInstantSwitch("is-dealing-prev");
+            transitionToCard("is-enter-prev", null);
             return;
         }
         if (deck.index <= 0) return;
+        spawnOutgoingGhost("prev");
         deck.index -= 1;
         deck.flipped = false;
-        renderDeckInstantSwitch("is-dealing-prev");
+        transitionToCard("is-enter-prev", null);
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
     function nextCard() {
         if (deck.completed) return;
-        advanceOrFinish();
+        advanceOrFinish("next", "is-enter-next");
     }
 
     function shuffleDeck() {
         if (deck.items.length <= 1) return;
+        spawnOutgoingGhost("shuffle");
         deck.items = Engine.shuffle(deck.items.slice());
         deck.index = 0;
         deck.flipped = false;
         deck.completed = false;
-        renderDeckInstantSwitch("is-dealing-next");
+        transitionToCard("is-enter-shuffle", null);
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
     function restartDeck() {
+        spawnOutgoingGhost("prev");
         deck.items = deck.allItems.slice();
         deck.index = 0;
         deck.flipped = false;
         deck.grades.clear();
         deck.completed = false;
-        renderDeckInstantSwitch("is-dealing-next");
+        transitionToCard("is-enter-prev", null);
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
@@ -537,6 +610,8 @@
     }
 
     function closeFlashcard() {
+        const vp = byId("fc-card-viewport");
+        if (vp) vp.querySelectorAll(".fc-card-ghost").forEach((el) => el.remove());
         if (global.MimiHomeView) {
             global.MimiHomeView.renderHome();
         } else {
@@ -550,7 +625,7 @@
 
         screen.addEventListener("animationend", (event) => {
             if (event.target && event.target.id === "fc-card") {
-                event.target.classList.remove("is-dealing-next", "is-dealing-prev");
+                event.target.classList.remove(...ENTER_CLASSES);
             }
         });
 

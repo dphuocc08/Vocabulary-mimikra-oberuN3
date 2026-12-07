@@ -2850,7 +2850,56 @@ html.dark .fc-tally-chip.is-known {
     border-color: var(--lib-rust);
 }
 
+#flashcard-screen {
+    overflow-x: clip;
+}
+
+.fc-card-viewport {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.fc-card-viewport::before,
+.fc-card-viewport::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 24px;
+    border-radius: 0 0 14px 14px;
+    border: 1px solid var(--lib-line);
+    background-color: var(--lib-paper-soft);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.98);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fc-card-viewport::before {
+    left: 26px;
+    right: 26px;
+    bottom: 0;
+    z-index: 0;
+}
+
+.fc-card-viewport::after {
+    z-index: 1;
+}
+
+.fc-card-viewport.has-stack-1::after {
+    opacity: 0.85;
+    transform: translateY(0) scaleX(1);
+}
+
+.fc-card-viewport.has-stack-2::before {
+    opacity: 0.6;
+    transform: translateY(0) scaleX(1);
+}
+
 .fc-card {
+    position: relative;
+    z-index: 2;
     perspective: 1200px;
     -webkit-perspective: 1200px;
     cursor: pointer;
@@ -2883,20 +2932,24 @@ html.dark .fc-tally-chip.is-known {
     transform: rotateY(180deg);
 }
 
-.fc-face {
-    grid-area: 1 / 1;
-    min-width: 0;
+.fc-face,
+.fc-card-ghost {
     background-color: var(--lib-paper-card);
     border: 1.5px solid var(--lib-line);
     border-radius: 14px;
     padding: 20px 22px;
+    box-shadow: 0 12px 28px -18px rgba(38, 46, 42, 0.38);
+}
+
+.fc-face {
+    grid-area: 1 / 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    box-shadow: 0 12px 28px -18px rgba(38, 46, 42, 0.38);
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -2922,43 +2975,217 @@ html.dark .fc-tally-chip.is-known {
     pointer-events: none;
 }
 
-@keyframes fcDealNext {
-    from {
-        opacity: 0.45;
-        transform: translateX(18px) scale(0.985);
-    }
-    to {
+/* Outgoing Ghost Card & Incoming Card Choreography */
+.fc-card-ghost {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+
+.fc-card-ghost.is-back-surface {
+    background-color: var(--lib-paper);
+    border-color: var(--lib-pine);
+}
+
+.fc-card-ghost.is-exit-known {
+    border-color: var(--lib-pine);
+}
+
+.fc-card-ghost.is-exit-again {
+    border-color: var(--lib-rust-bg);
+}
+
+.fc-ghost-face {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.fc-fly-stamp {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    z-index: 2;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.fc-fly-stamp.is-known {
+    background-color: var(--lib-pine);
+    color: #fff7e5;
+    transform: rotate(6deg);
+}
+
+.fc-fly-stamp.is-again {
+    background-color: var(--lib-rust-bg);
+    color: #fff8e8;
+    left: 18px;
+    right: auto;
+    transform: rotate(-6deg);
+}
+
+@keyframes fcGhostExitNext {
+    0% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-56%, 8px, 0) rotate(-5deg) scale(0.94);
     }
 }
 
-@keyframes fcDealPrev {
-    from {
-        opacity: 0.45;
-        transform: translateX(-18px) scale(0.985);
-    }
-    to {
+@keyframes fcGhostExitPrev {
+    0% {
         opacity: 1;
-        transform: translateX(0) scale(1);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(56%, 8px, 0) rotate(5deg) scale(0.94);
     }
 }
 
-.fc-card.is-dealing-next {
-    animation: fcDealNext 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes fcGhostExitKnown {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(64%, -22px, 0) rotate(8deg) scale(0.92);
+    }
 }
 
-.fc-card.is-dealing-prev {
-    animation: fcDealPrev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes fcGhostExitAgain {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-64%, -22px, 0) rotate(-8deg) scale(0.92);
+    }
+}
+
+@keyframes fcGhostExitShuffle {
+    0% {
+        opacity: 0.95;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(-24px, -10px, 0) rotate(-6deg) scale(0.9);
+    }
+}
+
+@keyframes fcCardEnterNext {
+    0% {
+        opacity: 0.25;
+        transform: translate3d(44%, 10px, 0) rotate(3deg) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes fcCardEnterPrev {
+    0% {
+        opacity: 0.25;
+        transform: translate3d(-44%, 10px, 0) rotate(-3deg) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes fcCardEnterRise {
+    0% {
+        opacity: 0.35;
+        transform: translate3d(0, 18px, 0) scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes fcCardEnterShuffle {
+    0% {
+        opacity: 0.35;
+        transform: translate3d(18px, 8px, 0) rotate(3.5deg) scale(0.93);
+    }
+    55% {
+        opacity: 1;
+        transform: translate3d(-5px, -2px, 0) rotate(-1.2deg) scale(1.01);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+}
+
+.fc-card-ghost.is-exit-next {
+    animation: fcGhostExitNext 0.34s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.fc-card-ghost.is-exit-prev {
+    animation: fcGhostExitPrev 0.34s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.fc-card-ghost.is-exit-known {
+    animation: fcGhostExitKnown 0.38s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.fc-card-ghost.is-exit-again {
+    animation: fcGhostExitAgain 0.38s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.fc-card-ghost.is-exit-shuffle {
+    animation: fcGhostExitShuffle 0.32s ease-out forwards;
+}
+
+.fc-card.is-enter-next {
+    animation: fcCardEnterNext 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-card.is-enter-prev {
+    animation: fcCardEnterPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-card.is-enter-rise {
+    animation: fcCardEnterRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-card.is-enter-shuffle {
+    animation: fcCardEnterShuffle 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
     .fc-card-inner {
         transition-duration: 0.01ms;
     }
-    .fc-card.is-dealing-next,
-    .fc-card.is-dealing-prev {
-        animation: none;
+    .fc-card.is-enter-next,
+    .fc-card.is-enter-prev,
+    .fc-card.is-enter-rise,
+    .fc-card.is-enter-shuffle,
+    .fc-card-ghost {
+        animation: none !important;
     }
 }
 
