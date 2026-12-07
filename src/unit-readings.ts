@@ -1,4 +1,6 @@
-window.MimiReadings = {
+import type { ReadingStory } from "./types";
+
+export const UNIT_READINGS: Record<string, ReadingStory> = {
     // =========================================================
     // JLPT N5 — Minna no Nihongo I (Bài 1 – 25)
     // =========================================================
