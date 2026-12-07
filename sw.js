@@ -1,4 +1,4 @@
-const CACHE_NAME = "mimi-jlpt-v21";
+const CACHE_NAME = "mimi-jlpt-v22";
 
 const CORE_ASSETS = [
     "./",

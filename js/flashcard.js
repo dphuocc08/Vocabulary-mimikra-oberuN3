@@ -84,7 +84,7 @@
         };
 
         showScreen("flashcard-screen");
-        renderDeck();
+        renderDeckInstantSwitch("is-dealing-next");
 
         if (deck.autoSpeak) {
             speakCurrentWord(false);
@@ -226,11 +226,51 @@
         renderActiveCard();
     }
 
+    function syncFlipState() {
+        const cardBtn = byId("fc-card");
+        const frontEl = byId("fc-face-front");
+        const backEl = byId("fc-face-back");
+        if (cardBtn) {
+            cardBtn.classList.toggle("is-flipped", deck.flipped);
+            cardBtn.setAttribute(
+                "aria-label",
+                deck.flipped
+                    ? "Đang xem mặt sau · Bấm để lật lại mặt trước"
+                    : "Đang xem mặt trước · Bấm để lật xem nghĩa"
+            );
+        }
+        if (frontEl) {
+            frontEl.hidden = false;
+            frontEl.setAttribute("aria-hidden", String(deck.flipped));
+            if ("inert" in frontEl) frontEl.inert = deck.flipped;
+        }
+        if (backEl) {
+            backEl.hidden = false;
+            backEl.setAttribute("aria-hidden", String(!deck.flipped));
+            if ("inert" in backEl) backEl.inert = !deck.flipped;
+        }
+    }
+
+    function renderDeckInstantSwitch(dealClass) {
+        const cardBtn = byId("fc-card");
+        if (cardBtn) {
+            cardBtn.classList.add("no-flip-anim");
+            cardBtn.classList.remove("is-flipped", "is-dealing-next", "is-dealing-prev");
+        }
+        renderDeck();
+        if (cardBtn) {
+            void cardBtn.offsetWidth;
+            cardBtn.classList.remove("no-flip-anim");
+            if (dealClass && !deck.completed) {
+                cardBtn.classList.add(dealClass);
+            }
+        }
+    }
+
     function renderActiveCard() {
         const item = getCurrentItem();
         if (!item) return;
 
-        const cardBtn = byId("fc-card");
         const frontEl = byId("fc-face-front");
         const backEl = byId("fc-face-back");
         const prevBtn = byId("fc-prev-btn");
@@ -239,12 +279,7 @@
         if (prevBtn) prevBtn.disabled = deck.index <= 0;
         if (nextBtn) nextBtn.textContent = deck.index + 1 >= deck.items.length ? "Tổng kết →" : "Thẻ tiếp →";
 
-        if (cardBtn) {
-            cardBtn.classList.toggle("is-flipped", deck.flipped);
-            cardBtn.setAttribute("aria-label", deck.flipped ? "Đang xem mặt sau · Bấm để lật lại mặt trước" : "Đang xem mặt trước · Bấm để lật xem nghĩa");
-        }
-        if (frontEl) frontEl.hidden = deck.flipped;
-        if (backEl) backEl.hidden = !deck.flipped;
+        syncFlipState();
 
         const grade = deck.grades.get(item.id);
         const statusPill = grade === "known"
@@ -372,7 +407,7 @@
                 for (const it of deck.items) {
                     deck.grades.delete(it.id);
                 }
-                renderDeck();
+                renderDeckInstantSwitch("is-dealing-next");
                 if (deck.autoSpeak) speakCurrentWord(false);
             };
         }
@@ -395,15 +430,19 @@
 
     function flipCard() {
         if (deck.completed || deck.items.length === 0) return;
+        const cardBtn = byId("fc-card");
+        if (cardBtn) {
+            cardBtn.classList.remove("no-flip-anim", "is-dealing-next", "is-dealing-prev");
+        }
         deck.flipped = !deck.flipped;
-        renderActiveCard();
+        syncFlipState();
     }
 
     function advanceOrFinish() {
         if (deck.index + 1 < deck.items.length) {
             deck.index += 1;
             deck.flipped = false;
-            renderDeck();
+            renderDeckInstantSwitch("is-dealing-next");
             if (deck.autoSpeak) speakCurrentWord(false);
         } else {
             deck.completed = true;
@@ -440,13 +479,13 @@
             deck.completed = false;
             deck.index = Math.max(0, deck.items.length - 1);
             deck.flipped = false;
-            renderDeck();
+            renderDeckInstantSwitch("is-dealing-prev");
             return;
         }
         if (deck.index <= 0) return;
         deck.index -= 1;
         deck.flipped = false;
-        renderDeck();
+        renderDeckInstantSwitch("is-dealing-prev");
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
@@ -461,7 +500,7 @@
         deck.index = 0;
         deck.flipped = false;
         deck.completed = false;
-        renderDeck();
+        renderDeckInstantSwitch("is-dealing-next");
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
@@ -471,7 +510,7 @@
         deck.flipped = false;
         deck.grades.clear();
         deck.completed = false;
-        renderDeck();
+        renderDeckInstantSwitch("is-dealing-next");
         if (deck.autoSpeak) speakCurrentWord(false);
     }
 
@@ -508,6 +547,12 @@
     function setupFlashcardListeners() {
         const screen = byId("flashcard-screen");
         if (!screen) return;
+
+        screen.addEventListener("animationend", (event) => {
+            if (event.target && event.target.id === "fc-card") {
+                event.target.classList.remove("is-dealing-next", "is-dealing-prev");
+            }
+        });
 
         screen.addEventListener("click", (event) => {
             const audioBtn = event.target.closest("[data-fc-audio]");

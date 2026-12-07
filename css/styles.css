@@ -2851,39 +2851,115 @@ html.dark .fc-tally-chip.is-known {
 }
 
 .fc-card {
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fc-card:focus-visible {
+    outline: none;
+}
+
+.fc-card:focus-visible .fc-face {
+    box-shadow: 0 0 0 2px var(--lib-rust), 0 12px 28px -18px rgba(38, 46, 42, 0.42);
+}
+
+.fc-card-inner {
+    position: relative;
+    display: grid;
+    min-height: 315px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.fc-card.no-flip-anim .fc-card-inner {
+    transition: none !important;
+}
+
+.fc-card.is-flipped .fc-card-inner {
+    transform: rotateY(180deg);
+}
+
+.fc-face {
+    grid-area: 1 / 1;
+    min-width: 0;
     background-color: var(--lib-paper-card);
     border: 1.5px solid var(--lib-line);
     border-radius: 14px;
     padding: 20px 22px;
-    min-height: 310px;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    user-select: none;
-    box-shadow: 0 10px 26px -18px rgba(38, 46, 42, 0.35);
-    transition: border-color 0.18s ease, transform 0.14s ease, background-color 0.18s ease;
-}
-
-.fc-card:hover {
-    border-color: var(--lib-rust);
-}
-
-.fc-card:focus-visible {
-    outline: 2px solid var(--lib-rust);
-    outline-offset: 3px;
-}
-
-.fc-card.is-flipped {
-    background-color: var(--lib-paper);
-    border-color: var(--lib-pine);
-}
-
-.fc-face {
-    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 28px -18px rgba(38, 46, 42, 0.38);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fc-card:hover .fc-face-front {
+    border-color: var(--lib-rust);
+}
+
+.fc-face-front {
+    transform: rotateY(0deg) translateZ(1px);
+}
+
+.fc-face-back {
+    transform: rotateY(180deg) translateZ(1px);
+    background-color: var(--lib-paper);
+    border-color: var(--lib-pine);
+}
+
+.fc-card:not(.is-flipped) .fc-face-back {
+    pointer-events: none;
+}
+
+.fc-card.is-flipped .fc-face-front {
+    pointer-events: none;
+}
+
+@keyframes fcDealNext {
+    from {
+        opacity: 0.45;
+        transform: translateX(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes fcDealPrev {
+    from {
+        opacity: 0.45;
+        transform: translateX(-18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.fc-card.is-dealing-next {
+    animation: fcDealNext 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-card.is-dealing-prev {
+    animation: fcDealPrev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fc-card-inner {
+        transition-duration: 0.01ms;
+    }
+    .fc-card.is-dealing-next,
+    .fc-card.is-dealing-prev {
+        animation: none;
+    }
 }
 
 .fc-card-top {
