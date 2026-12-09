@@ -1,0 +1,51 @@
+{
+  "app": "mimi-kara-n3",
+  "version": 2,
+  "exportedAt": "2026-12-07T04:05:36.838Z",
+  "data": {
+    "studyDays": [
+      20793,
+      20794
+    ],
+    "dailyLog": {
+      "2026-12-07": 15
+    },
+    "dailyGoal": 30,
+    "reviewSchedule": {
+      "2": {
+        "due": 1796576400000,
+        "stage": -1
+      },
+      "3": {
+        "due": 1796662800000,
+        "stage": 0
+      }
+    },
+    "savedVocabIds": [
+      1
+    ],
+    "wrongIds": [
+      2
+    ],
+    "masteredIds": [
+      3
+    ],
+    "completedBatches": {
+      "unit01::Chặng 2 (031~060)": {
+        "bestPct": 90,
+        "lastPlayedAt": "2026-12-07T04:05:36.835Z",
+        "total": 30
+      }
+    },
+    "studyMode": "two_step",
+    "selectedLevel": "n3",
+    "lastCompletedBatch": {
+      "levelId": "n3",
+      "unitId": "unit01",
+      "unitCode": "Unit 01",
+      "part": "Chặng 2 (031~060)",
+      "batchKey": "unit01::Chặng 2 (031~060)",
+      "completedAt": "2026-12-06T12:00:00.000Z"
+    }
+  }
+}

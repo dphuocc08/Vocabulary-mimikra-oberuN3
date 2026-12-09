@@ -25,25 +25,23 @@
             } catch (e) {}
         })();
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:wght@500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body class="lib-body min-h-screen flex flex-col">
 
     <!-- Header -->
     <header class="lib-site-header sticky top-0 z-30">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <button type="button" onclick="MimiApp.backToMenu()" class="lib-brand text-left group">
+            <button type="button" data-app-action="home" class="lib-brand text-left group">
                 <span class="lib-stamp" aria-hidden="true">学</span>
                 <span class="lib-brand-name">Ngọc <span lang="ja">先生</span></span>
                 <span id="header-level-pill" class="lib-level-chip">N3</span>
             </button>
 
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <button id="header-streak-pill" type="button" onclick="MimiApp.jumpToLibrarySection('study-streak-section')"
+                <button id="header-streak-pill" type="button" data-jump-section="study-streak-section"
                     title="Chuỗi ngày học liên tiếp"
                     class="lib-streak-pill">
                     <span aria-hidden="true">🔥</span>
@@ -51,7 +49,6 @@
                 </button>
 
                 <button id="theme-toggle-btn" type="button" role="switch" aria-checked="false"
-                    onclick="MimiApp.toggleTheme()"
                     title="Chuyển sang chế độ tối"
                     aria-label="Chuyển chế độ sáng / tối"
                     class="lib-theme-switch">
@@ -69,6 +66,8 @@
                     <span class="lib-theme-switch-thumb" aria-hidden="true"></span>
                 </button>
 
+                <div id="auth-header-slot" class="lib-auth-wrap"></div>
+
                 <!-- Score & Progress Pill (Quiz Screen Only) -->
                 <div id="stats-bar" class="hidden flex items-center space-x-2.5 bg-slate-100 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium">
                     <span class="text-emerald-600 font-bold" id="score-correct">✓ 0</span>
@@ -84,29 +83,29 @@
         <nav id="header-nav" aria-label="Điều hướng thư viện" class="lib-subnav">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
                 <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                    <button id="nav-btn-home" type="button" onclick="MimiApp.backToMenu()" class="lib-nav-link is-active">
+                    <button id="nav-btn-home" type="button" data-app-action="home" class="lib-nav-link is-active">
                         Trang chủ
                     </button>
-                    <button type="button" onclick="MimiApp.jumpToLibrarySection('lib-shelf')" class="lib-nav-link">
+                    <button type="button" data-jump-section="lib-shelf" class="lib-nav-link">
                         Giáo trình
                     </button>
-                    <button type="button" onclick="MimiApp.jumpToLibrarySection('lib-contents')" class="lib-nav-link">
+                    <button type="button" data-jump-section="lib-contents" class="lib-nav-link">
                         Mục lục
                     </button>
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <button id="nav-btn-search" type="button" onclick="MimiApp.focusGlobalSearch()" class="lib-nav-link">
+                    <button id="nav-btn-search" type="button" class="lib-nav-link">
                         🔍 Tra từ
                     </button>
-                    <button id="nav-btn-mistakes" type="button" onclick="MimiApp.openMistakeBank()" class="lib-nav-link">
+                    <button id="nav-btn-mistakes" type="button" data-app-action="open-mistakes" class="lib-nav-link">
                         <span>📕 Sổ tay</span>
                         <span id="header-mistake-count" class="hidden lib-nav-badge">0</span>
                     </button>
-                    <button id="nav-btn-flashcard" type="button" onclick="MimiApp.openRandomFlashcard(20)" class="lib-nav-link">
+                    <button id="nav-btn-flashcard" type="button" class="lib-nav-link">
                         🃏 Flashcard
                     </button>
-                    <button id="nav-btn-random" type="button" onclick="MimiApp.startGlobalRandomQuiz(20)" class="lib-nav-link is-rust">
+                    <button id="nav-btn-random" type="button" class="lib-nav-link is-rust">
                         ⚡ Ôn nhanh
                     </button>
                 </div>
@@ -116,6 +115,137 @@
 
     <!-- Main Container -->
     <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+        <!-- Auth Feedback Banner (OAuth Cancel / Guest Import / Account Switch) -->
+        <div id="auth-notice-banner" class="hidden lib-auth-banner" role="status" aria-live="polite">
+            <span id="auth-notice-text" class="min-w-0"></span>
+            <button id="auth-notice-dismiss" type="button" aria-label="Đóng thông báo"
+                class="shrink-0 w-7 h-7 rounded-md hover:bg-slate-200/60 text-xs font-bold flex items-center justify-center">
+                ✕
+            </button>
+        </div>
+
+        <!-- Auth Modal Dialog (Đăng nhập / Đăng ký + Google OAuth) -->
+        <dialog id="auth-modal-dialog" class="study-dialog auth-modal-dialog" aria-labelledby="auth-modal-heading">
+            <div class="auth-modal-head">
+                <div>
+                    <h2 id="auth-modal-heading">Đăng nhập</h2>
+                    <p id="auth-modal-subtitle" class="auth-modal-sub">
+                        Đăng nhập để mở tiến độ học tập riêng của bạn trên thiết bị này.
+                    </p>
+                </div>
+                <form method="dialog">
+                    <button type="submit" class="auth-modal-close" aria-label="Đóng hộp thoại">✕</button>
+                </form>
+            </div>
+
+            <div class="auth-tab-bar" role="tablist" aria-label="Chọn Đăng nhập hoặc Đăng ký">
+                <button id="auth-tab-login" type="button" role="tab" aria-selected="true" class="auth-tab-btn is-active">
+                    Đăng nhập
+                </button>
+                <button id="auth-tab-register" type="button" role="tab" aria-selected="false" class="auth-tab-btn">
+                    Đăng ký
+                </button>
+            </div>
+
+            <form id="auth-credentials-form" class="auth-form" novalidate>
+                <div id="auth-field-name-wrap" class="hidden auth-form-field">
+                    <label for="auth-input-name">Tên hiển thị</label>
+                    <input id="auth-input-name" type="text" autocomplete="name" maxlength="60"
+                        placeholder="Ví dụ: Ngọc, Minh, Học viên N3..." />
+                </div>
+
+                <div class="auth-form-field">
+                    <label for="auth-input-email">Email</label>
+                    <input id="auth-input-email" type="email" autocomplete="email" required
+                        placeholder="tenban@gmail.com" />
+                </div>
+
+                <div class="auth-form-field">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="auth-input-password">Mật khẩu</label>
+                        <button id="auth-toggle-pw-btn" type="button" class="auth-pw-toggle">Hiện</button>
+                    </div>
+                    <input id="auth-input-password" type="password" autocomplete="current-password" required
+                        placeholder="Nhập mật khẩu của bạn" />
+                </div>
+
+                <div id="auth-field-confirm-wrap" class="hidden auth-form-field">
+                    <label for="auth-input-confirm">Nhập lại mật khẩu</label>
+                    <input id="auth-input-confirm" type="password" autocomplete="new-password"
+                        placeholder="Nhập lại đúng mật khẩu ở trên" />
+                </div>
+
+                <div id="auth-modal-feedback" class="hidden auth-feedback-box" role="alert"></div>
+
+                <button id="auth-submit-btn" type="submit" class="lib-btn-primary auth-submit-btn">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>hoặc</span></div>
+
+            <button id="google-signin-btn" type="button" class="lib-google-btn is-full">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span>Tiếp tục với Google</span>
+            </button>
+        </dialog>
+
+        <!-- Account Menu Dialog -->
+        <dialog id="account-dialog" class="study-dialog" aria-labelledby="account-dialog-heading">
+            <h2 id="account-dialog-heading">Tài khoản học tập</h2>
+            <div class="account-dialog-card">
+                <div id="account-dialog-name" class="font-bold text-base"></div>
+                <div id="account-dialog-email" class="text-xs text-slate-500 mt-0.5"></div>
+                <p id="account-dialog-sync-note" class="text-xs text-slate-600 mt-2.5 leading-relaxed"></p>
+            </div>
+            <div class="study-choices">
+                <button id="account-open-guest-import-btn" type="button" class="hidden lib-btn-outline">
+                    📥 Nhập tiến độ Khách trên máy này
+                </button>
+                <button id="account-signout-btn" type="button" class="lib-btn-rust">
+                    Đăng xuất
+                </button>
+                <form method="dialog"><button class="lib-btn-outline">Đóng</button></form>
+            </div>
+        </dialog>
+
+        <!-- One-Time Guest-to-Account Import Prompt -->
+        <dialog id="guest-import-dialog" class="study-dialog" aria-labelledby="guest-import-heading">
+            <h2 id="guest-import-heading">Nhập tiến độ học Khách?</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Phát hiện dữ liệu học Khách chưa gắn tài khoản trên thiết bị này. Bạn có muốn gộp vào tài khoản
+                <strong id="guest-import-target-account"></strong> không?
+            </p>
+            <div class="guest-import-summary-grid" aria-label="Tóm tắt dữ liệu Khách">
+                <div class="guest-import-stat">
+                    <strong id="guest-import-vocab-count">0</strong>
+                    <small>Từ vựng</small>
+                </div>
+                <div class="guest-import-stat">
+                    <strong id="guest-import-batch-count">0</strong>
+                    <small>Chặng hoàn tất</small>
+                </div>
+                <div class="guest-import-stat">
+                    <strong id="guest-import-day-count">0</strong>
+                    <small>Ngày học</small>
+                </div>
+            </div>
+            <p id="guest-import-detail-note" class="text-xs text-slate-500 mb-3"></p>
+            <div class="study-choices">
+                <button id="guest-import-confirm-btn" type="button" class="lib-btn-primary">
+                    Nhập vào tài khoản này
+                </button>
+                <button id="guest-import-skip-btn" type="button" class="lib-btn-outline">
+                    Để sau
+                </button>
+            </div>
+        </dialog>
 
         <!-- Screen 1: Home / Thư viện tiếng Nhật -->
         <section id="selection-screen" class="animate-fade-in">
@@ -169,7 +299,7 @@
                         <small>Chọn cấp độ để xem bài</small>
                     </div>
                     <div id="level-switcher" class="lib-books">
-                        <!-- Dynamically rendered by js/home-view.js -->
+                        <!-- Dynamically rendered by src/home-view.ts -->
                     </div>
                 </section>
 
@@ -188,7 +318,7 @@
                         <p id="test-note"></p>
                         <div class="study-card-btns">
                             <button type="button" id="test-start" class="lib-btn-outline">Làm bài 10 phút</button>
-                            <button type="button" onclick="MimiApp.openRandomFlashcard(20)" class="lib-btn-outline">🃏 20 thẻ nhanh</button>
+                            <button type="button" id="mini-random-flashcard" class="lib-btn-outline">🃏 20 thẻ nhanh</button>
                         </div>
                     </div>
                     <div class="study-hub-card">
@@ -247,11 +377,11 @@
                     <!-- N3 Subject Tabs (shown only when N3 is selected) -->
                     <div id="n3-subject-tabs" class="lib-subjects" role="tablist" aria-label="Nội dung N3">
                         <button type="button" role="tab" id="n3-tab-vocab" aria-controls="lib-vocab-panel" aria-selected="true" tabindex="0"
-                            onclick="MimiApp.selectN3Tab('vocab')">
+                            >
                             Từ vựng
                         </button>
                         <button type="button" role="tab" id="n3-tab-grammar" aria-controls="lib-grammar-panel" aria-selected="false" tabindex="-1"
-                            onclick="MimiApp.selectN3Tab('grammar')">
+                            >
                             Ngữ pháp
                         </button>
                     </div>
@@ -267,7 +397,7 @@
                                     <input id="global-search-input" type="search" autocomplete="off"
                                         placeholder="Tra nhanh từ vựng toàn kho N5 – N4 – N3 (Kanji, Hiragana, nghĩa Việt)..."
                                         class="lib-search-input" />
-                                    <button id="global-search-clear" type="button" onclick="MimiApp.clearGlobalSearch()"
+                                    <button id="global-search-clear" type="button"
                                         title="Xóa từ khóa"
                                         class="hidden absolute right-2 w-7 h-7 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition">
                                         ✕
@@ -287,7 +417,7 @@
                             <div class="lib-mode-block">
                                 <div class="lib-tool-label">Chế độ làm bài</div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <button id="mode-btn-two_step" type="button" onclick="MimiApp.setStudyMode('two_step')"
+                                    <button id="mode-btn-two_step" type="button"
                                         class="lib-mode-btn is-selected">
                                         <div class="flex items-center justify-between gap-1.5 mb-1">
                                             <span class="lib-mode-title">1. Luyện từ vựng (2 Bước)</span>
@@ -296,7 +426,7 @@
                                         <p class="lib-mode-desc">Nhìn Kanji → chọn Hiragana → gõ nghĩa tiếng Việt.</p>
                                     </button>
 
-                                    <button id="mode-btn-context_fill" type="button" onclick="MimiApp.setStudyMode('context_fill')"
+                                    <button id="mode-btn-context_fill" type="button"
                                         class="lib-mode-btn">
                                         <div class="flex items-center justify-between gap-1.5 mb-1">
                                             <span class="lib-mode-title">2. Điền từ theo ngữ cảnh</span>
@@ -305,7 +435,7 @@
                                         <p class="lib-mode-desc">Đọc câu ví dụ có chỗ trống + gợi ý → chọn từ đúng.</p>
                                     </button>
 
-                                    <button id="mode-btn-listen_meaning" type="button" onclick="MimiApp.setStudyMode('listen_meaning')"
+                                    <button id="mode-btn-listen_meaning" type="button"
                                         class="lib-mode-btn">
                                         <div class="flex items-center justify-between gap-1.5 mb-1">
                                             <span class="lib-mode-title">3. Nghe và chọn nghĩa</span>
@@ -328,15 +458,15 @@
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                    <button id="mistake-banner-view-btn" type="button" onclick="MimiApp.openMistakeBank()"
+                                    <button id="mistake-banner-view-btn" type="button"
                                         class="lib-btn-outline">
                                         Xem sổ tay
                                     </button>
-                                    <button id="mistake-banner-flashcard-btn" type="button" onclick="MimiApp.openMistakeFlashcard()"
+                                    <button id="mistake-banner-flashcard-btn" type="button"
                                         class="lib-btn-outline">
                                         🃏 Lật thẻ
                                     </button>
-                                    <button id="mistake-banner-start-btn" type="button" onclick="MimiApp.startMistakeBankQuiz()"
+                                    <button id="mistake-banner-start-btn" type="button"
                                         class="lib-btn-rust">
                                         Ôn ngay
                                     </button>
@@ -346,7 +476,7 @@
 
                         <!-- Units Catalog (Real Units & Batches) -->
                         <div id="units-container" class="lib-units-list">
-                            <!-- Dynamically injected by js/home-view.js -->
+                            <!-- Dynamically injected by src/home-view.ts -->
                         </div>
                     </div>
 
@@ -355,11 +485,11 @@
                         <div class="lib-grammar-layout">
                             <div class="lib-grammar-sidebar">
                                 <div id="grammar-lesson-nav" class="lib-lesson-nav" aria-label="Chọn bài ngữ pháp">
-                                    <!-- Dynamically rendered by js/grammar-view.js -->
+                                    <!-- Dynamically rendered by src/grammar-view.ts -->
                                 </div>
                             </div>
                             <article id="grammar-lesson-body" class="lib-grammar-lesson" aria-label="Nội dung bài ngữ pháp">
-                                <!-- Dynamically rendered by js/grammar-view.js -->
+                                <!-- Dynamically rendered by src/grammar-view.ts -->
                             </article>
                         </div>
                     </div>
@@ -370,7 +500,7 @@
         <!-- Screen 1b: Batch Word Preview -->
         <section id="batch-preview-screen" class="hidden animate-fade-in max-w-3xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <button type="button" onclick="MimiApp.closeBatchPreview()"
+                <button type="button" data-preview-action="close"
                     class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1 py-1.5 px-2.5 rounded-lg hover:bg-slate-200/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     <span>Quay lại</span>
@@ -394,12 +524,12 @@
                         <p id="preview-study-mode" class="text-xs font-medium text-indigo-700 pt-0.5"></p>
                     </div>
                     <div class="flex flex-col xs:flex-row sm:flex-col gap-2 shrink-0">
-                        <button id="preview-start-quiz-top-btn" type="button" onclick="MimiApp.startQuizFromPreview()"
+                        <button id="preview-start-quiz-top-btn" type="button" data-preview-action="start-quiz"
                             class="w-full sm:w-auto px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-xs transition flex items-center justify-center gap-1.5">
                             <span>Bắt đầu làm bài</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                         </button>
-                        <button type="button" onclick="MimiApp.openFlashcardFromPreview()"
+                        <button type="button" data-preview-action="open-flashcard"
                             class="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                             <span>🃏 Lật Flashcard</span>
                         </button>
@@ -413,16 +543,16 @@
             <div id="preview-word-list" class="space-y-3 mb-6"></div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <button type="button" onclick="MimiApp.closeBatchPreview()"
+                <button type="button" data-preview-action="close"
                     class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm transition text-center">
                     ← Quay lại chọn chặng
                 </button>
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button type="button" onclick="MimiApp.openFlashcardFromPreview()"
+                    <button type="button" data-preview-action="open-flashcard"
                         class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm transition text-center">
                         🃏 Lật Flashcard
                     </button>
-                    <button id="preview-start-quiz-bottom-btn" type="button" onclick="MimiApp.startQuizFromPreview()"
+                    <button id="preview-start-quiz-bottom-btn" type="button" data-preview-action="start-quiz"
                         class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-xs transition flex items-center justify-center gap-1.5">
                         <span>Bắt đầu làm bài chặng này</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
@@ -434,7 +564,7 @@
         <!-- Screen 1c: Interactive Flashcard Mode -->
         <section id="flashcard-screen" class="hidden animate-fade-in max-w-3xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <button type="button" onclick="MimiApp.closeFlashcard()"
+                <button type="button" data-fc-action="close"
                     class="lib-btn-outline flex items-center gap-1">
                     <span>← Quay lại</span>
                 </button>
@@ -451,19 +581,19 @@
                 </div>
                 <div class="fc-toolbar-btns">
                     <button id="fc-toggle-front-reading" type="button" aria-pressed="false"
-                        onclick="MimiApp.toggleFlashcardFrontReading()"
+                        data-fc-action="toggle-reading"
                         class="fc-tool-chip">
                         Hiện Hiragana mặt trước
                     </button>
                     <button id="fc-toggle-autospeak" type="button" aria-pressed="false"
-                        onclick="MimiApp.toggleFlashcardAutoSpeak()"
+                        data-fc-action="toggle-autospeak"
                         class="fc-tool-chip">
                         🔊 Tự phát âm
                     </button>
-                    <button type="button" onclick="MimiApp.shuffleFlashcards()" class="fc-tool-chip">
+                    <button type="button" data-fc-action="shuffle" class="fc-tool-chip">
                         🔀 Trộn thẻ
                     </button>
-                    <button type="button" onclick="MimiApp.restartFlashcards()" class="fc-tool-chip">
+                    <button type="button" data-fc-action="restart" class="fc-tool-chip">
                         ↺ Từ đầu
                     </button>
                 </div>
@@ -490,28 +620,28 @@
                 </div>
 
                 <div class="fc-grade-actions">
-                    <button type="button" onclick="MimiApp.markFlashcard(false)" class="fc-grade-btn is-again">
+                    <button type="button" data-fc-action="mark-again" class="fc-grade-btn is-again">
                         <span>↻ Cần ôn lại</span>
                         <kbd>1</kbd>
                     </button>
-                    <button type="button" onclick="MimiApp.flipFlashcard()" class="fc-grade-btn is-flip">
+                    <button type="button" data-fc-action="flip" class="fc-grade-btn is-flip">
                         <span>Lật thẻ</span>
                         <kbd>Space</kbd>
                     </button>
-                    <button type="button" onclick="MimiApp.markFlashcard(true)" class="fc-grade-btn is-known">
+                    <button type="button" data-fc-action="mark-known" class="fc-grade-btn is-known">
                         <span>✓ Đã thuộc</span>
                         <kbd>2</kbd>
                     </button>
                 </div>
 
                 <div class="fc-nav-row">
-                    <button id="fc-prev-btn" type="button" onclick="MimiApp.prevFlashcard()" class="lib-btn-outline">
+                    <button id="fc-prev-btn" type="button" data-fc-action="prev" class="lib-btn-outline">
                         ← Thẻ trước
                     </button>
-                    <button id="fc-start-quiz-btn" type="button" onclick="MimiApp.startFlashcardLinkedQuiz()" class="lib-btn-outline">
+                    <button id="fc-start-quiz-btn" type="button" data-fc-action="start-quiz" class="lib-btn-outline">
                         📝 Làm bài kiểm tra phần này
                     </button>
-                    <button id="fc-next-btn" type="button" onclick="MimiApp.nextFlashcard()" class="lib-btn-outline">
+                    <button id="fc-next-btn" type="button" data-fc-action="next" class="lib-btn-outline">
                         Thẻ tiếp →
                     </button>
                 </div>
@@ -523,7 +653,7 @@
         <!-- Screen 2: Quiz Interface -->
         <section id="quiz-screen" class="hidden animate-fade-in max-w-3xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <button type="button" onclick="MimiApp.backToMenu()"
+                <button type="button" data-quiz-action="back"
                     class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1 py-1 px-2 rounded-lg hover:bg-slate-200/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     <span>Chọn phần khác</span>
@@ -577,7 +707,7 @@
                             <div class="text-xs text-slate-500 mb-1">Câu ngữ cảnh:</div>
                             <p id="step2-context-sentence" class="jp-text text-base sm:text-lg font-medium text-slate-900 leading-relaxed"></p>
                         </div>
-                        <button type="button" onclick="MimiApp.speakWord()" title="Nghe lại (R)"
+                        <button type="button" data-quiz-action="speak-word" title="Nghe lại (R)"
                             class="p-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 text-xs font-medium shrink-0 transition">
                             🔊
                         </button>
@@ -588,7 +718,7 @@
                             <div class="min-w-0 leading-snug">
                                 <span id="step2-target-word" class="jp-text text-lg sm:text-xl font-bold text-slate-900"></span><span id="step2-target-reading" class="hidden jp-text text-sm sm:text-base font-semibold text-emerald-700"></span>
                             </div>
-                            <button id="step2-hiragana-toggle" type="button" onclick="MimiApp.toggleStep2Hiragana()"
+                            <button id="step2-hiragana-toggle" type="button" data-quiz-action="toggle-hira"
                                 aria-pressed="false"
                                 class="step2-hira-toggle hidden shrink-0 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold transition inline-flex items-center justify-center">
                                 Hiện Hiragana
@@ -602,7 +732,7 @@
                         <input type="text" id="meaning-input" autocomplete="off"
                             placeholder="Ví dụ: khát, ngửi, làm đổ, quyết định..."
                             class="flex-grow px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none text-slate-900 text-sm sm:text-base transition" />
-                        <button id="step2-submit-btn" type="button" onclick="MimiApp.submitStep2()"
+                        <button id="step2-submit-btn" type="button" data-quiz-action="submit-step2"
                             class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-xs transition shrink-0">
                             Kiểm tra & Xem giải thích
                         </button>
@@ -621,12 +751,12 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="MimiApp.speakWord()" title="Nghe phát âm (Phím R)"
+                        <button type="button" data-quiz-action="speak-word" title="Nghe phát âm (Phím R)"
                             class="p-2.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-slate-700 hover:text-emerald-600 transition shrink-0 shadow-xs flex items-center space-x-1.5 text-xs font-medium">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
                             <span>Nghe</span>
                         </button>
-                        <button type="button" onclick="MimiApp.speakWordSlow()" title="Nghe phát âm chậm (Phím S)"
+                        <button type="button" data-quiz-action="speak-slow" title="Nghe phát âm chậm (Phím S)"
                             class="p-2.5 rounded-xl bg-white/80 hover:bg-white border border-slate-200 text-slate-700 hover:text-emerald-600 transition shrink-0 shadow-xs flex items-center space-x-1 text-xs font-medium">
                             <span>🐢</span>
                             <span class="hidden sm:inline">Chậm</span>
@@ -656,7 +786,7 @@
                             <span class="font-semibold text-slate-700">Nghĩa bạn đã gõ: </span>
                             <span class="font-medium" id="exp-user-input"></span>
                         </div>
-                        <button id="override-btn" type="button" onclick="MimiApp.overrideStep2AsCorrect()"
+                        <button id="override-btn" type="button" data-quiz-action="override"
                             class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
                             ✓ Đánh dấu là Đúng (Chấm nhầm)
                         </button>
@@ -672,7 +802,7 @@
                 </div>
 
                 <div class="mt-4 flex justify-end">
-                    <button id="next-btn" type="button" onclick="MimiApp.nextQuestion()"
+                    <button id="next-btn" type="button" data-quiz-action="next"
                         class="w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl shadow-xs transition flex items-center justify-center space-x-2">
                         <span>Câu tiếp theo</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
@@ -714,19 +844,19 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
-                    <button id="open-session-review-btn" type="button" onclick="MimiApp.openSessionReview()"
+                    <button id="open-session-review-btn" type="button" data-summary-action="open-review"
                         class="hidden w-full sm:w-auto px-6 py-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold rounded-xl shadow-xs transition">
                         📋 Xem lại đáp án
                     </button>
-                    <button id="retry-wrong-btn" type="button" onclick="MimiApp.retryWrong()"
+                    <button id="retry-wrong-btn" type="button" data-summary-action="retry-wrong"
                         class="hidden w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl shadow-xs transition">
                         Ôn lại các câu sai
                     </button>
-                    <button type="button" onclick="MimiApp.restartCurrentSession()"
+                    <button type="button" data-summary-action="restart"
                         class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-xs transition">
                         Làm lại bài này
                     </button>
-                    <button type="button" onclick="MimiApp.backToMenu()"
+                    <button type="button" data-summary-action="home"
                         class="w-full sm:w-auto px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition">
                         Về trang chủ
                     </button>
@@ -737,7 +867,7 @@
         <!-- Screen 3b: Full Session Answer Review -->
         <section id="session-review-screen" class="hidden animate-fade-in max-w-3xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <button type="button" onclick="MimiApp.closeSessionReview()"
+                <button type="button" data-review-action="close"
                     class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1 py-1.5 px-2.5 rounded-lg hover:bg-slate-200/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     <span>Quay lại tổng kết</span>
@@ -759,11 +889,11 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-                    <button id="review-filter-all" type="button" onclick="MimiApp.setSessionReviewFilter('all')"
+                    <button id="review-filter-all" type="button" data-review-action="filter-all"
                         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-xs transition">
                         Tất cả (0)
                     </button>
-                    <button id="review-filter-wrong" type="button" onclick="MimiApp.setSessionReviewFilter('wrong')"
+                    <button id="review-filter-wrong" type="button" data-review-action="filter-wrong"
                         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                         Chỉ xem câu sai (0)
                     </button>
@@ -779,7 +909,7 @@
                 <p id="review-empty-title" class="font-bold text-slate-800 text-base">Không có câu sai nào trong lượt này!</p>
                 <p id="review-empty-desc" class="text-xs sm:text-sm text-slate-500"></p>
                 <div class="pt-2">
-                    <button type="button" onclick="MimiApp.setSessionReviewFilter('all')"
+                    <button type="button" data-review-action="filter-all"
                         class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
                         Xem tất cả đáp án
                     </button>
@@ -789,11 +919,11 @@
             <div id="session-review-list" class="space-y-3 mb-6"></div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <button type="button" onclick="MimiApp.closeSessionReview()"
+                <button type="button" data-review-action="close"
                     class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl text-sm transition text-center">
                     ← Quay lại tổng kết
                 </button>
-                <button type="button" onclick="MimiApp.backToMenu()"
+                <button type="button" data-review-action="home"
                     class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow-xs transition text-center">
                     Về trang chủ
                 </button>
@@ -803,7 +933,7 @@
         <!-- Screen 4: Mistake Bank Manager -->
         <section id="mistake-bank-screen" class="hidden animate-fade-in max-w-3xl mx-auto">
             <div class="flex items-center justify-between mb-4">
-                <button type="button" onclick="MimiApp.backToMenu()"
+                <button type="button" data-mistake-action="back"
                     class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center space-x-1 py-1 px-2 rounded-lg hover:bg-slate-200/50 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     <span>Về trang chủ</span>
@@ -824,15 +954,15 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button id="mistake-page-clear-btn" type="button" onclick="MimiApp.clearAllMistakeBank()"
+                        <button id="mistake-page-clear-btn" type="button" data-mistake-action="clear-all"
                             class="px-3.5 py-2.5 bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 rounded-xl text-xs sm:text-sm font-semibold transition disabled:opacity-40">
                             Xóa tất cả
                         </button>
-                        <button id="mistake-page-flashcard-btn" type="button" onclick="MimiApp.openMistakeFlashcard()"
+                        <button id="mistake-page-flashcard-btn" type="button" data-mistake-action="open-flashcard"
                             class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-semibold transition disabled:opacity-40">
                             🃏 Lật thẻ sổ tay
                         </button>
-                        <button id="mistake-page-start-btn" type="button" onclick="MimiApp.startMistakeBankQuiz()"
+                        <button id="mistake-page-start-btn" type="button" data-mistake-action="start-quiz"
                             class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-xs transition disabled:opacity-40">
                             Ôn toàn bộ sổ tay
                         </button>
@@ -878,7 +1008,7 @@
                         Ứng dụng ôn tập từ vựng tiếng Nhật chia chặng thông minh, tích hợp phát âm chuẩn, tra cứu nhanh và tự động ghi nhớ từ sai để học mọi lúc kể cả khi Offline.
                     </p>
                     <div id="pwa-install-wrap" class="pt-1 space-y-1.5">
-                        <button id="pwa-install-btn" type="button" onclick="MimiApp.installPwa()"
+                        <button id="pwa-install-btn" type="button"
                             title="Cài ứng dụng ra màn hình chính để học offline"
                             class="lib-util-btn is-accent lib-footer-install-btn">
                             <span>📲</span>
@@ -892,19 +1022,19 @@
                 <div class="md:col-span-3 space-y-2.5">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Truy cập nhanh</h4>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="MimiApp.selectLevelFromHeader('n5')"
+                        <button type="button" data-footer-level="n5"
                             class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
                             JLPT N5
                         </button>
-                        <button type="button" onclick="MimiApp.selectLevelFromHeader('n4')"
+                        <button type="button" data-footer-level="n4"
                             class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
                             JLPT N4
                         </button>
-                        <button type="button" onclick="MimiApp.selectLevelFromHeader('n3')"
+                        <button type="button" data-footer-level="n3"
                             class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
                             JLPT N3
                         </button>
-                        <button type="button" onclick="MimiApp.openMistakeBank()"
+                        <button type="button" data-app-action="open-mistakes"
                             class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 border border-slate-200 text-xs font-semibold text-slate-700 transition">
                             📕 Sổ tay
                         </button>
@@ -965,25 +1095,41 @@
             </div>
         </div>
     </footer>
-
-    <!-- App Scripts (data/manifest.json & unit JSON files are lazy-loaded per level via fetch) -->
-    <script src="js/storage.js"></script>
-    <script src="js/quiz-engine.js"></script>
-    <script src="js/state.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/theme.js"></script>
-    <script src="js/global-search.js"></script>
-    <script src="js/grammar-view.js"></script>
-    <script src="js/home-view.js"></script>
-    <script src="js/batch-preview.js"></script>
-    <script src="js/flashcard.js"></script>
-    <script src="js/quiz-controller.js"></script>
-    <script src="js/summary-view.js"></script>
-    <script src="js/mistake-bank.js"></script>
-    <script src="js/unit-readings.js"></script>
-    <script src="js/dictation.js"></script>
-    <script src="js/study.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/chatbot-n3.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+    <script>
+        (function () {
+            var isLocalStatic =
+                location.protocol === "file:" ||
+                ((location.hostname === "127.0.0.1" || location.hostname === "localhost") &&
+                    location.port !== "" &&
+                    location.port !== "5173" &&
+                    location.port !== "4173");
+            if (!isLocalStatic) return;
+            window.addEventListener("load", function () {
+                setTimeout(function () {
+                    if (window.__mimiViteBooted) return;
+                    var viteUrl = "http://127.0.0.1:5173/";
+                    fetch(viteUrl, { mode: "no-cors" })
+                        .then(function () {
+                            location.replace(viteUrl);
+                        })
+                        .catch(function () {
+                            var box = document.createElement("div");
+                            box.style.cssText =
+                                "position:fixed;inset:0;z-index:9999;background:#252621;color:#f5f1e5;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;";
+                            box.innerHTML =
+                                '<div style="max-width:460px;background:#2e2f29;border:1px solid #5b5a4f;border-top:3px solid #a34335;border-radius:8px;padding:24px;line-height:1.6;">' +
+                                '<h2 style="margin:0 0 8px;font-size:18px;">Hãy mở qua máy chủ Vite</h2>' +
+                                '<p style="margin:0 0 14px;font-size:14px;color:#c6c5b6;">Dự án đã chuyển sang <b>Vite + TypeScript</b> nên Go Live (cổng ' +
+                                (location.port || "file") +
+                                ') không tự biên dịch được CSS &amp; TypeScript.</p>' +
+                                '<p style="margin:0;font-size:13px;background:#1b1c18;padding:10px 12px;border-radius:6px;font-family:monospace;">npm run dev → http://127.0.0.1:5173/</p>' +
+                                "</div>";
+                            document.body.appendChild(box);
+                        });
+                }, 450);
+            });
+        })();
+    </script>
 </body>
 </html>
