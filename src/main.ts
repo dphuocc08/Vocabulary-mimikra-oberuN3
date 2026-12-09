@@ -1,18 +1,24 @@
 import "./styles/main.css";
 
+(globalThis as Record<string, unknown>).__mimiViteBooted = true;
+
 import * as Audio from "./audio";
+import { initAuthManager } from "./auth/auth-manager";
+import { closeAccountUiDialogs, setupAuthUi } from "./auth/auth-ui";
 import * as BatchPreview from "./batch-preview";
 import { initChatbotWidget } from "./chatbot-n3";
 import * as Dictation from "./dictation";
 import * as Flashcard from "./flashcard";
 import * as GlobalSearch from "./global-search";
+import * as GrammarView from "./grammar-view";
 import * as HomeView from "./home-view";
 import * as MistakeBank from "./mistake-bank";
 import * as Quiz from "./quiz-controller";
-import { loadLevel, state } from "./state";
+import { loadLevel, resetTransientQuizState, state } from "./state";
 import * as Storage from "./storage";
 import * as Study from "./study";
 import * as Summary from "./summary-view";
+import { initOutboxMutationBridge } from "./sync/outbox";
 import * as Theme from "./theme";
 
 function goHome(): void {
@@ -111,6 +117,30 @@ function wireModules(): void {
     });
 }
 
+function closePreviousAccountSessions(): void {
+    // Persist outgoing scope's active quiz draft BEFORE Storage.setActiveUser switches scope
+    Quiz.flushDraftInputToSession();
+    Audio.stop();
+    Study.closeStudyDialogsOnAccountChange();
+    closeAccountUiDialogs();
+    Flashcard.resetFlashcardDeck();
+    GrammarView.clearGrammarSessionSelections();
+    resetTransientQuizState();
+}
+
+async function refreshScreenForActiveAccount(): Promise<void> {
+    state.studyMode = Storage.getStudyMode();
+    const targetLevel = Storage.getSelectedLevel();
+    HomeView.renderLoadingState(targetLevel);
+    try {
+        await loadLevel(targetLevel);
+        HomeView.renderHome();
+    } catch (err) {
+        console.error(err);
+        renderLoadError();
+    }
+}
+
 function renderLoadError(): void {
     const container = document.getElementById("units-container");
     if (!container) return;
@@ -124,18 +154,24 @@ function renderLoadError(): void {
 
 async function init(): Promise<void> {
     Theme.initThemeAndPwa();
+    initOutboxMutationBridge();
     wireShellButtons();
     wireModules();
+    setupAuthUi();
 
-    state.studyMode = Storage.getStudyMode();
-    const savedLevel = Storage.getSelectedLevel();
-    HomeView.renderLoadingState(savedLevel);
-    try {
-        await loadLevel(savedLevel);
-        HomeView.renderHome();
-    } catch (err) {
-        console.error(err);
-        renderLoadError();
+    let didReloadDuringAuthInit = false;
+    await initAuthManager({
+        onBeforeAccountSwitch: () => {
+            closePreviousAccountSessions();
+        },
+        onAfterAccountSwitch: async () => {
+            didReloadDuringAuthInit = true;
+            await refreshScreenForActiveAccount();
+        }
+    });
+
+    if (!didReloadDuringAuthInit) {
+        await refreshScreenForActiveAccount();
     }
 
     initChatbotWidget();

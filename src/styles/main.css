@@ -1,6 +1,9 @@
 @tailwind base;
 @tailwind components;
-@tailwind utilities;
+
+[hidden] {
+    display: none !important;
+}
 
 /* =========================================================
    Library Theme Tokens (Thư viện tiếng Nhật — Ngọc 先生)
@@ -18,7 +21,7 @@
     --lib-rust-bg: #973e30;
     --lib-pine: #283e39;
     --lib-pine-hover: #1f322e;
-    --lib-serif: Georgia, 'Noto Serif JP', 'Yu Mincho', serif;
+    --lib-serif: 'Noto Serif', 'Times New Roman', Georgia, 'Noto Serif JP', 'Yu Mincho', serif;
 }
 
 html.dark {
@@ -3647,3 +3650,321 @@ html.dark .lib-sync-pill.is-syncing {
     font-size: 11.5px;
     color: var(--lib-soft);
 }
+
+.lib-google-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.lib-google-btn-label-sm {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .lib-google-btn {
+        padding: 0 9px;
+        font-size: 12px;
+    }
+
+    .lib-google-btn-label {
+        display: none;
+    }
+
+    .lib-google-btn-label-sm {
+        display: inline;
+    }
+
+    .lib-user-btn {
+        max-width: 124px;
+    }
+}
+
+.lib-auth-banner.is-success {
+    border-color: #4f7a65;
+    background-color: rgba(40, 89, 67, 0.1);
+}
+
+.lib-auth-banner.is-warning {
+    border-color: #d97706;
+    background-color: rgba(245, 158, 11, 0.12);
+}
+
+.lib-auth-banner.is-error {
+    border-color: var(--lib-rust-bg);
+    background-color: rgba(151, 62, 48, 0.12);
+}
+
+.account-dialog-card {
+    margin: 10px 0 14px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--lib-line);
+    background-color: var(--lib-paper);
+}
+
+/* Header Register & Login buttons (positioned right of theme toggle) */
+.lib-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.lib-auth-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.lib-auth-btn.is-register {
+    border: 1px solid var(--lib-line);
+    background-color: var(--lib-paper-card);
+    color: var(--lib-ink);
+}
+
+.lib-auth-btn.is-register:hover {
+    border-color: var(--lib-rust);
+    background-color: var(--lib-paper-soft);
+}
+
+.lib-auth-btn.is-login {
+    border: 1px solid var(--lib-pine);
+    background-color: var(--lib-pine);
+    color: #fff7e5;
+}
+
+.lib-auth-btn.is-login:hover {
+    background-color: var(--lib-pine-hover);
+    border-color: var(--lib-pine-hover);
+}
+
+@media (max-width: 520px) {
+    .lib-site-header > div:first-child {
+        padding-left: 10px;
+        padding-right: 10px;
+        gap: 6px;
+    }
+
+    .lib-site-header > div:first-child > div:last-child {
+        gap: 5px;
+    }
+
+    #header-level-pill {
+        display: none;
+    }
+
+    .lib-stamp {
+        width: 26px;
+        height: 28px;
+        font-size: 17px;
+    }
+
+    .lib-brand {
+        gap: 5px;
+    }
+
+    .lib-brand-name {
+        font-size: 14.5px;
+    }
+
+    .lib-streak-pill {
+        height: 28px;
+        padding: 0 7px;
+        font-size: 11px;
+        gap: 3px;
+    }
+
+    .lib-auth-wrap {
+        gap: 4px;
+    }
+
+    .lib-auth-btn {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+}
+
+/* Auth Modal (Login / Register + Google OAuth) */
+.auth-modal-dialog {
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 16px 20px 18px;
+}
+
+.auth-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+.auth-modal-head h2 {
+    margin: 0;
+}
+
+.auth-modal-sub {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--lib-soft);
+}
+
+.auth-modal-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--lib-line-soft);
+    background-color: var(--lib-paper-soft);
+    color: var(--lib-soft);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.auth-modal-close:hover {
+    background-color: var(--lib-paper);
+    color: var(--lib-ink);
+}
+
+.auth-tab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--lib-line-soft);
+    background-color: var(--lib-paper-soft);
+    margin-bottom: 11px;
+}
+
+.auth-tab-btn {
+    height: 32px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--lib-soft);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-tab-btn:hover {
+    color: var(--lib-ink);
+}
+
+.auth-tab-btn.is-active {
+    background-color: var(--lib-paper-card);
+    color: var(--lib-ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.auth-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.auth-form-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lib-ink);
+}
+
+.auth-form-field input {
+    width: 100%;
+    height: 37px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid var(--lib-line);
+    background-color: var(--lib-paper-card);
+    color: var(--lib-ink);
+    font-size: 13px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-form-field input:focus {
+    outline: none;
+    border-color: var(--lib-pine);
+    box-shadow: 0 0 0 2px rgba(60, 92, 83, 0.22);
+}
+
+.auth-pw-toggle {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--lib-rust);
+    padding: 0 4px;
+}
+
+.auth-pw-toggle:hover {
+    text-decoration: underline;
+}
+
+.auth-feedback-box {
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    border: 1px solid var(--lib-line);
+    background-color: var(--lib-paper-soft);
+    color: var(--lib-ink);
+}
+
+.auth-feedback-box.is-error {
+    border-color: var(--lib-rust-bg);
+    background-color: rgba(151, 62, 48, 0.14);
+}
+
+.auth-feedback-box.is-success {
+    border-color: #4f7a65;
+    background-color: rgba(40, 89, 67, 0.14);
+}
+
+.auth-submit-btn {
+    width: 100%;
+    height: 38px;
+    justify-content: center;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 11px 0;
+    color: var(--lib-soft);
+    font-size: 11.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--lib-line-soft);
+}
+
+.lib-google-btn.is-full {
+    width: 100%;
+    height: 40px;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 13.5px;
+}
+
+@tailwind utilities;

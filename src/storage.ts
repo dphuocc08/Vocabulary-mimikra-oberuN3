@@ -918,7 +918,27 @@ function computeGuestFingerprint(): {
     return { fingerprint, saved, wrong, mastered, batches, days, dailyLog };
 }
 
-export function inspectImportableGuestData(forUserId: string): GuestImportSummary | null {
+interface GuestClaimLedger {
+    fingerprint?: string;
+    claimedFingerprints?: string[];
+    claimedByUserId?: string;
+    claimedAt?: string;
+}
+
+function isGuestFingerprintClaimed(fingerprint: string): boolean {
+    const ledger = readJson<GuestClaimLedger | null>(GUEST_CLAIM_LEDGER_KEY, null);
+    if (!ledger) return false;
+    if (ledger.fingerprint === fingerprint) return true;
+    if (Array.isArray(ledger.claimedFingerprints) && ledger.claimedFingerprints.includes(fingerprint)) {
+        return true;
+    }
+    return false;
+}
+
+export function inspectImportableGuestData(
+    forUserId: string,
+    options?: { ignoreSessionDismiss?: boolean }
+): GuestImportSummary | null {
     if (!forUserId) return null;
     const snap = computeGuestFingerprint();
     const touchedSet = new Set<number>([...snap.saved, ...snap.wrong, ...snap.mastered]);
@@ -928,12 +948,14 @@ export function inspectImportableGuestData(forUserId: string): GuestImportSummar
         return null;
     }
 
-    const claimed = readJson<{ fingerprint?: string } | null>(GUEST_CLAIM_LEDGER_KEY, null);
-    if (claimed && claimed.fingerprint === snap.fingerprint) {
+    if (isGuestFingerprintClaimed(snap.fingerprint)) {
         return null;
     }
 
-    if (sessionDismissedGuestImports.get(forUserId) === snap.fingerprint) {
+    if (
+        !options?.ignoreSessionDismiss &&
+        sessionDismissedGuestImports.get(forUserId) === snap.fingerprint
+    ) {
         return null;
     }
 
@@ -1042,11 +1064,21 @@ export function importGuestDataIntoCurrentUser(): {
     writeJson(userKey(uid, "daily_log"), cleanDailyLog(userLog));
 
     // Record claim so another user on the same shared browser won't re-import this guest snapshot
+    const prevLedger = readJson<GuestClaimLedger | null>(GUEST_CLAIM_LEDGER_KEY, null);
+    const history = new Set<string>(
+        Array.isArray(prevLedger?.claimedFingerprints) ? prevLedger!.claimedFingerprints : []
+    );
+    if (prevLedger?.fingerprint) history.add(prevLedger.fingerprint);
+    history.add(snap.fingerprint);
+    const recentFingerprints = [...history].slice(-30);
+
     writeJson(GUEST_CLAIM_LEDGER_KEY, {
         fingerprint: snap.fingerprint,
+        claimedFingerprints: recentFingerprints,
         claimedByUserId: uid,
         claimedAt: new Date().toISOString()
     });
+    sessionDismissedGuestImports.delete(uid);
 
     emitStreakUpdate();
     const touchedVocab = new Set<number>([...snap.saved, ...snap.wrong, ...snap.mastered]);

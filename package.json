@@ -8,13 +8,15 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node tests/verify-phase1.mts",
-    "test:offline": "node tests/verify-offline-e2e.mts"
+    "test": "node tests/verify-phase1.mts && node tests/verify-phase2.mts",
+    "test:offline": "node tests/verify-offline-e2e.mts",
+    "test:phase2:browser": "node tests/verify-phase2-browser.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@types/node": "^22.20.7",
     "autoprefixer": "^10.4.20",
     "fake-indexeddb": "^6.0.0",
