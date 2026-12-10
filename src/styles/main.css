@@ -1,9 +1,6 @@
 @tailwind base;
 @tailwind components;
-
-[hidden] {
-    display: none !important;
-}
+@tailwind utilities;
 
 /* =========================================================
    Library Theme Tokens (Thư viện tiếng Nhật — Ngọc 先生)
@@ -21,7 +18,7 @@
     --lib-rust-bg: #973e30;
     --lib-pine: #283e39;
     --lib-pine-hover: #1f322e;
-    --lib-serif: 'Noto Serif', 'Times New Roman', Georgia, 'Noto Serif JP', 'Yu Mincho', serif;
+    --lib-serif: Georgia, 'Noto Serif JP', 'Yu Mincho', serif;
 }
 
 html.dark {
@@ -3702,18 +3699,43 @@ html.dark .lib-sync-pill.is-syncing {
     background-color: var(--lib-paper);
 }
 
-/* Header Register & Login buttons (positioned right of theme toggle) */
+/* Subnav Register & Login buttons (positioned right of Ôn nhanh) */
+.lib-subnav-sep {
+    width: 1px;
+    height: 16px;
+    background-color: var(--lib-line);
+    flex-shrink: 0;
+}
+
 .lib-auth-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 32px;
-    padding: 0 12px;
+    height: 28px;
+    padding: 0 11px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.lib-subnav .lib-user-btn {
+    height: 28px;
+    padding: 2px 9px 2px 3px;
+    font-size: 12px;
+}
+
+.lib-subnav .lib-user-avatar {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+}
+
+.lib-subnav .lib-sync-pill {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 11px;
 }
 
 .lib-auth-btn:disabled {
@@ -3741,53 +3763,6 @@ html.dark .lib-sync-pill.is-syncing {
 .lib-auth-btn.is-login:hover {
     background-color: var(--lib-pine-hover);
     border-color: var(--lib-pine-hover);
-}
-
-@media (max-width: 520px) {
-    .lib-site-header > div:first-child {
-        padding-left: 10px;
-        padding-right: 10px;
-        gap: 6px;
-    }
-
-    .lib-site-header > div:first-child > div:last-child {
-        gap: 5px;
-    }
-
-    #header-level-pill {
-        display: none;
-    }
-
-    .lib-stamp {
-        width: 26px;
-        height: 28px;
-        font-size: 17px;
-    }
-
-    .lib-brand {
-        gap: 5px;
-    }
-
-    .lib-brand-name {
-        font-size: 14.5px;
-    }
-
-    .lib-streak-pill {
-        height: 28px;
-        padding: 0 7px;
-        font-size: 11px;
-        gap: 3px;
-    }
-
-    .lib-auth-wrap {
-        gap: 4px;
-    }
-
-    .lib-auth-btn {
-        height: 28px;
-        padding: 0 8px;
-        font-size: 11px;
-    }
 }
 
 /* Auth Modal (Login / Register + Google OAuth) */
@@ -3967,4 +3942,16 @@ html.dark .lib-sync-pill.is-syncing {
     font-size: 13.5px;
 }
 
-@tailwind utilities;
+.lib-auth-wrap.hidden,
+.lib-auth-banner.hidden,
+.auth-form-field.hidden,
+.auth-feedback-box.hidden,
+.lib-btn-outline.hidden {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .lib-sync-pill.hidden {
+        display: none;
+    }
+}

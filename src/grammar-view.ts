@@ -379,7 +379,7 @@ function renderActiveLesson(lesson: GrammarLesson, activeIndex: number): void {
 
         const explainBtnHtml =
             pickedIdx !== null && pickedIdx !== lesson.correct
-                ? `<button type="button" class="lib-btn-outline mt-2" data-grammar-explain>Vì sao mình sai?</button>`
+                ? `<button type="button" class="lib-btn-outline" data-grammar-explain>Vì sao mình sai?</button>`
                 : "";
 
         quizSectionHtml = `
