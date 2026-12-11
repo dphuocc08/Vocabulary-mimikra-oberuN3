@@ -122,7 +122,8 @@ function renderHeaderSlot(snap: AuthSnapshot): void {
             <button id="header-login-btn" type="button"
                 class="lib-auth-btn is-login"
                 ${snap.signingIn ? "disabled" : ""}>
-                Đăng nhập
+                <span class="lib-auth-label-desktop">Đăng nhập</span>
+                <span class="lib-auth-label-mobile">Tài khoản</span>
             </button>
         `;
         return;

@@ -393,9 +393,14 @@ export function showScreen(screenId: ScreenId): void {
     }
     const statsBar = document.getElementById("stats-bar");
     const headerNav = document.getElementById("header-nav");
+    const reviewMenuWrap = document.getElementById("nav-review-menu-wrap");
+    const reviewMenuBtn = document.getElementById("nav-review-menu-btn");
     const isQuiz = screenId === "quiz-screen";
+    document.body.classList.toggle("is-quiz-active", isQuiz);
     if (statsBar) statsBar.classList.toggle("hidden", !isQuiz);
     if (headerNav) headerNav.classList.toggle("hidden", isQuiz);
+    if (reviewMenuWrap) reviewMenuWrap.classList.remove("is-open");
+    if (reviewMenuBtn) reviewMenuBtn.setAttribute("aria-expanded", "false");
 
     const homeNavBtn = document.getElementById("nav-btn-home");
     const mistakesNavBtn = document.getElementById("nav-btn-mistakes");

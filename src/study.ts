@@ -158,71 +158,98 @@ export function renderStreak(): void {
     }
 }
 
-export function renderStudyHub(): void {
+export function renderStudyHub(options?: { loading?: boolean; levelId?: string }): void {
     renderStreak();
 
-    const items = dueItems();
+    const loading = Boolean(options?.loading || state.isLoadingLevel);
+    const items = loading ? [] : dueItems();
     const count = items.length;
-    const level = state.currentLevel.toUpperCase();
+    const level = (options?.levelId || state.currentLevel).toUpperCase();
 
     const dueText = byId("due-text");
     if (dueText) {
-        dueText.textContent = count
-            ? `${level} · ${count} từ đến lượt ôn.`
-            : `${level} · Chưa có từ đến hạn.`;
+        dueText.textContent = loading
+            ? `Đang tải từ vựng ${level}…`
+            : count > 0
+              ? `${level} · ${count} từ đến hạn`
+              : "Chưa có từ đến hạn";
+        dueText.classList.toggle("has-due", !loading && count > 0);
     }
+    const dueActions = byId("due-actions");
+    if (dueActions) dueActions.classList.toggle("hidden", loading || count === 0);
+
     const dueStart = byId<HTMLButtonElement>("due-start");
-    if (dueStart) dueStart.disabled = !count;
+    if (dueStart) dueStart.disabled = loading || count === 0;
 
     const dueFlashcard = byId<HTMLButtonElement>("due-flashcard");
-    if (dueFlashcard) dueFlashcard.disabled = !count;
+    if (dueFlashcard) dueFlashcard.disabled = loading || count === 0;
 
-    const testCard = byId("mini-test-card");
+    const testCard = byId<HTMLDetailsElement>("mini-test-card");
     if (testCard) testCard.hidden = false;
 
     const testTitle = byId("mini-test-title");
     if (testTitle) testTitle.textContent = `Kiểm tra ${level}`;
 
-    const studied = studiedPool();
-    const allLevelVocab = getCurrentLevelVocab();
+    const studied = loading ? [] : studiedPool();
+    const allLevelVocab = loading ? [] : getCurrentLevelVocab();
     const hasStudiedPool = studied.length >= 10;
-    const canStartTest = hasStudiedPool || allLevelVocab.length >= 10;
+    const canStartTest = !loading && (hasStudiedPool || allLevelVocab.length >= 10);
+    const hasActiveExam = Boolean(exam && !exam.done && exam.levelId === state.currentLevel);
+
+    if (testCard && hasActiveExam) {
+        testCard.open = true;
+    }
 
     const testBtn = byId<HTMLButtonElement>("test-start");
     const testNote = byId("test-note");
+    const randomFcBtn = byId<HTMLButtonElement>("mini-random-flashcard");
     if (testBtn) {
         testBtn.disabled = !canStartTest;
-        if (exam && !exam.done && exam.levelId === state.currentLevel) {
+        if (hasActiveExam && exam) {
             testBtn.textContent = `Tiếp tục bài ${exam.levelCode}`;
         } else {
             testBtn.textContent = "Làm bài 10 phút";
         }
     }
+    if (randomFcBtn) {
+        randomFcBtn.disabled = loading || allLevelVocab.length === 0;
+    }
     if (testNote) {
-        if (exam && !exam.done && exam.levelId === state.currentLevel) {
+        if (hasActiveExam && exam) {
             testNote.textContent = `Đang có đề ${exam.levelCode} tạm ẩn · Bấm để làm tiếp.`;
+        } else if (loading) {
+            testNote.textContent = `Đang tải từ vựng ${level}…`;
         } else if (hasStudiedPool) {
             testNote.textContent = `10 câu từ các bài ${level} bạn đã học.`;
         } else if (canStartTest) {
             testNote.textContent = `10 câu ngẫu nhiên toàn cấp ${level} (${allLevelVocab.length} từ).`;
         } else {
-            testNote.textContent = `Đang tải từ vựng ${level}…`;
+            testNote.textContent = `Chưa đủ từ vựng để tạo bài kiểm tra ${level}.`;
         }
     }
 
-    const saved = savedVocab();
+    const saved = loading ? [] : savedVocab();
     const savedCountEl = byId("saved-vocab-count");
     if (savedCountEl) {
-        savedCountEl.textContent = state.isLoadingLevel
-            ? "Đang tải từ vựng…"
-            : `${level} · ${saved.length} từ đã lưu.`;
+        savedCountEl.textContent = loading ? "Đang tải…" : `${saved.length} từ (${level})`;
+        savedCountEl.classList.toggle("has-count", !loading && saved.length > 0);
     }
     const savedOpenBtn = byId<HTMLButtonElement>("saved-vocab-open");
-    if (savedOpenBtn) savedOpenBtn.disabled = state.isLoadingLevel;
+    if (savedOpenBtn) savedOpenBtn.disabled = loading;
+
+    const savedActionsEl = byId("saved-vocab-actions");
+    if (savedActionsEl) {
+        savedActionsEl.classList.toggle("hidden", loading || saved.length === 0);
+    }
+
+    const savedHomeStartBtn = byId<HTMLButtonElement>("saved-vocab-home-start");
+    if (savedHomeStartBtn) {
+        savedHomeStartBtn.disabled = loading || saved.length === 0;
+    }
 
     const savedHomeFlashcardBtn = byId<HTMLButtonElement>("saved-vocab-flashcard");
     if (savedHomeFlashcardBtn) {
-        savedHomeFlashcardBtn.disabled = state.isLoadingLevel || saved.length === 0;
+        savedHomeFlashcardBtn.disabled = loading || saved.length === 0;
     }
 
     const savedDialog = byId<HTMLDialogElement>("saved-vocab-dialog");
@@ -604,8 +631,8 @@ export function setupStudyListeners(callbacks: {
         if (!document.hidden) refreshStreakClock();
     });
 
-    window.addEventListener("focus", renderStudyHub);
-    window.addEventListener("storage", renderStudyHub);
+    window.addEventListener("focus", () => renderStudyHub());
+    window.addEventListener("storage", () => renderStudyHub());
     window.addEventListener("mimi-streak-updated", renderStreak);
 
     byId("daily-goal-options")?.addEventListener("click", (event) => {
@@ -663,7 +690,7 @@ export function setupStudyListeners(callbacks: {
         )?.focus();
     });
 
-    byId("saved-vocab-start")?.addEventListener("click", () => {
+    const startSavedVocabQuiz = (): void => {
         if (state.isLoadingLevel || !studyCallbacks) return;
         const items = savedVocab();
         if (!items.length) {
@@ -677,7 +704,10 @@ export function setupStudyListeners(callbacks: {
             sourceItems: items,
             studyMode: state.studyMode
         });
-    });
+    };
+
+    byId("saved-vocab-start")?.addEventListener("click", startSavedVocabQuiz);
+    byId("saved-vocab-home-start")?.addEventListener("click", startSavedVocabQuiz);
 
     byId("saved-dictation-start")?.addEventListener("click", () => {
         if (state.isLoadingLevel) return;

@@ -31,21 +31,101 @@ function on(selector: string, handler: (el: HTMLElement) => void): void {
     });
 }
 
+let closeReviewMenuFn: ((restoreFocus?: boolean) => void) | null = null;
+
+function closeReviewMenu(restoreFocus = false): void {
+    closeReviewMenuFn?.(restoreFocus);
+}
+
+function setupReviewMenu(): void {
+    const wrap = document.getElementById("nav-review-menu-wrap");
+    const trigger = document.getElementById("nav-review-menu-btn") as HTMLButtonElement | null;
+    const panel = document.getElementById("nav-review-menu-panel");
+    if (!wrap || !trigger || !panel) return;
+
+    const setOpen = (open: boolean, restoreFocus = false): void => {
+        wrap.classList.toggle("is-open", open);
+        trigger.setAttribute("aria-expanded", String(open));
+        if (!open && restoreFocus) {
+            trigger.focus();
+        }
+    };
+
+    closeReviewMenuFn = (restoreFocus = false) => setOpen(false, restoreFocus);
+
+    trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = wrap.classList.contains("is-open");
+        setOpen(!isOpen);
+    });
+
+    panel.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (target.closest("button")) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!wrap.classList.contains("is-open")) return;
+        const target = e.target as Node | null;
+        if (target && !wrap.contains(target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && wrap.classList.contains("is-open")) {
+            e.preventDefault();
+            setOpen(false, true);
+        }
+    });
+
+    const desktopMq = window.matchMedia("(min-width: 768px)");
+    const onViewportChange = (): void => {
+        if (desktopMq.matches && wrap.classList.contains("is-open")) {
+            setOpen(false);
+        }
+    };
+    if (typeof desktopMq.addEventListener === "function") {
+        desktopMq.addEventListener("change", onViewportChange);
+    }
+}
+
 function wireShellButtons(): void {
-    on('[data-app-action="home"]', () => Summary.backToMenu());
-    on('[data-app-action="open-mistakes"]', () => MistakeBank.openMistakeBank());
+    setupReviewMenu();
+    on('[data-app-action="home"]', () => {
+        closeReviewMenu();
+        Summary.backToMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    on('[data-app-action="open-mistakes"]', () => {
+        closeReviewMenu();
+        MistakeBank.openMistakeBank();
+    });
     on("[data-jump-section]", (el) => {
+        closeReviewMenu();
         const id = el.dataset.jumpSection;
         if (id) HomeView.jumpToLibrarySection(id);
     });
     on("[data-footer-level]", (el) => {
+        closeReviewMenu();
         const lvl = el.dataset.footerLevel;
         if (lvl) void HomeView.selectLevelFromHeader(lvl);
     });
     on("#theme-toggle-btn", () => Theme.toggleTheme());
-    on("#nav-btn-search", () => HomeView.focusGlobalSearch());
-    on("#nav-btn-flashcard", () => Flashcard.openRandomFlashcard(20));
-    on("#nav-btn-random", () => Quiz.startGlobalRandomQuiz(20));
+    on("#nav-btn-search", () => {
+        closeReviewMenu();
+        HomeView.focusGlobalSearch();
+    });
+    on("#nav-btn-flashcard", () => {
+        closeReviewMenu();
+        Flashcard.openRandomFlashcard(20);
+    });
+    on("#nav-btn-random", () => {
+        closeReviewMenu();
+        Quiz.startGlobalRandomQuiz(20);
+    });
     on("#pwa-install-btn", () => void Theme.installPwa());
 }
 
@@ -142,6 +222,7 @@ async function refreshScreenForActiveAccount(): Promise<void> {
 }
 
 function renderLoadError(): void {
+    HomeView.renderContinueErrorState("Không thể tải tệp dữ liệu học tập. Vui lòng thử tải lại trang.");
     const container = document.getElementById("units-container");
     if (!container) return;
     container.innerHTML = `

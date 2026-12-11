@@ -311,46 +311,89 @@ try {
         () =>
             cdp!.eval<boolean>(
                 ms,
-                `Boolean(document.getElementById("header-register-btn") && document.getElementById("header-login-btn"))`
+                `Boolean(document.getElementById("header-login-btn"))`
             ),
-        "Nút Đăng ký & Đăng nhập trên giao diện điện thoại"
+        "Nút Tài khoản trên giao diện điện thoại"
     );
 
     const mobileHeaderFit = await cdp.eval<{
         themeRight: number;
-        regLeft: number;
+        themeHeight: number;
+        loginLeft: number;
         loginRight: number;
-        visible: boolean;
+        loginWidth: number;
+        loginHeight: number;
+        pageOverflow: boolean;
+        navOverflow: boolean;
     }>(
         ms,
         `(() => {
             const theme = document.getElementById("theme-toggle-btn").getBoundingClientRect();
-            const reg = document.getElementById("header-register-btn").getBoundingClientRect();
             const login = document.getElementById("header-login-btn").getBoundingClientRect();
+            const nav = document.getElementById("header-nav");
             return {
                 themeRight: Math.round(theme.right),
-                regLeft: Math.round(reg.left),
+                themeHeight: Math.round(theme.height),
+                loginLeft: Math.round(login.left),
                 loginRight: Math.round(login.right),
-                visible: reg.width > 0 && login.width > 0
+                loginWidth: Math.round(login.width),
+                loginHeight: Math.round(login.height),
+                pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
+                navOverflow: Boolean(nav && nav.scrollWidth > nav.clientWidth)
             };
         })()`
     );
-    assert.equal(mobileHeaderFit.visible, true);
     assert.ok(
-        mobileHeaderFit.regLeft >= mobileHeaderFit.themeRight,
-        `Nút Đăng ký/Đăng nhập phải nằm bên phải nút Sáng/Tối (themeRight=${mobileHeaderFit.themeRight}, regLeft=${mobileHeaderFit.regLeft})`
+        mobileHeaderFit.loginWidth >= 44 && mobileHeaderFit.loginHeight >= 44,
+        `Vùng chạm nút Tài khoản trên điện thoại phải >= 44x44 (got ${mobileHeaderFit.loginWidth}x${mobileHeaderFit.loginHeight})`
+    );
+    assert.ok(
+        mobileHeaderFit.themeHeight >= 44,
+        `Vùng chạm nút Sáng/Tối trên điện thoại phải >= 44px (got ${mobileHeaderFit.themeHeight})`
+    );
+    assert.ok(
+        mobileHeaderFit.loginLeft >= mobileHeaderFit.themeRight,
+        `Nút Tài khoản phải nằm bên phải nút Sáng/Tối (themeRight=${mobileHeaderFit.themeRight}, loginLeft=${mobileHeaderFit.loginLeft})`
     );
     assert.ok(
         mobileHeaderFit.loginRight <= 390,
-        `Nút Đăng nhập tràn khung hình mobile: right=${mobileHeaderFit.loginRight}`
+        `Nút Tài khoản tràn khung hình mobile: right=${mobileHeaderFit.loginRight}`
     );
+    assert.equal(mobileHeaderFit.pageOverflow, false, "Trang điện thoại 390px không được tràn ngang");
+    assert.equal(mobileHeaderFit.navOverflow, false, "Thanh điều hướng điện thoại 390px không được cuộn ngang");
     console.log(
-        `  ✓ Giao diện Điện thoại (390x844): nút “Đăng ký” & “Đăng nhập” nằm bên phải nút Sáng/Tối và vừa khít header (right=${mobileHeaderFit.loginRight}px)`
+        `  ✓ Giao diện Điện thoại (390x844): nút “Tài khoản” (${mobileHeaderFit.loginWidth}x${mobileHeaderFit.loginHeight}px) nằm bên phải nút Sáng/Tối, vừa khít header (right=${mobileHeaderFit.loginRight}px, không tràn ngang)`
     );
 
-    // Mở hộp thoại Đăng nhập rồi bấm Google -> HỦY ở màn hình Google
+    // Mở hộp thoại Tài khoản trên 390px, kiểm tra cả 2 tab Đăng ký & Đăng nhập rồi bấm Google -> HỦY ở màn hình Google
     nextOAuthBehavior = "cancel";
     await cdp.eval(ms, `document.getElementById("header-login-btn")?.click()`);
+    const mobileAuthTabs = await cdp.eval<{
+        dialogOpen: boolean;
+        registerHeading: string;
+        nameVisible: boolean;
+        loginHeading: string;
+    }>(
+        ms,
+        `(() => {
+            const dlg = document.getElementById("auth-modal-dialog");
+            document.getElementById("auth-tab-register")?.click();
+            const registerHeading = document.getElementById("auth-modal-heading")?.textContent?.trim() || "";
+            const nameVisible = !document.getElementById("auth-field-name-wrap")?.classList.contains("hidden");
+            document.getElementById("auth-tab-login")?.click();
+            const loginHeading = document.getElementById("auth-modal-heading")?.textContent?.trim() || "";
+            return {
+                dialogOpen: Boolean(dlg && dlg.open),
+                registerHeading,
+                nameVisible,
+                loginHeading
+            };
+        })()`
+    );
+    assert.equal(mobileAuthTabs.dialogOpen, true);
+    assert.equal(mobileAuthTabs.registerHeading, "Đăng ký tài khoản");
+    assert.equal(mobileAuthTabs.nameVisible, true);
+    assert.equal(mobileAuthTabs.loginHeading, "Đăng nhập");
     await cdp.eval(ms, `document.getElementById("google-signin-btn")?.click()`);
 
     const cancelCheck = await waitFor(

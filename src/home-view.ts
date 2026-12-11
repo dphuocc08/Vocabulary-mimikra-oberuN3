@@ -60,12 +60,65 @@ export interface HomeViewCallbacks {
 let homeCallbacks: HomeViewCallbacks | null = null;
 let listenersBound = false;
 
+const STUDY_MODE_LABELS: Record<StudyMode, string> = {
+    two_step: "Luyện từ vựng (2 Bước)",
+    context_fill: "Điền từ theo ngữ cảnh",
+    listen_meaning: "Nghe và chọn nghĩa"
+};
+
+function closeStudyModeDetails(restoreFocus = false): void {
+    const details = document.getElementById("study-mode-details") as HTMLDetailsElement | null;
+    const summary = document.getElementById("study-mode-summary") as HTMLElement | null;
+    if (details?.open) {
+        details.open = false;
+    }
+    if (restoreFocus) {
+        summary?.focus();
+    }
+}
+
+function formatBatchMetaLine(part: string, itemCount: number): string {
+    const raw = String(part || "").trim();
+    const match = raw.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+    if (match) {
+        const partLabel = match[1].trim();
+        const rangeLabel = match[2].trim().replace(/\s*~\s*/g, "–");
+        return `${partLabel} · ${rangeLabel} · ${itemCount} từ`;
+    }
+    return raw ? `${raw} · ${itemCount} từ` : `${itemCount} từ`;
+}
+
 export function setStudyMode(mode: string): void {
     state.studyMode = Storage.setStudyMode(mode);
     renderModeSwitcher();
 }
 
+export function renderContinueLoadingState(levelId?: string): void {
+    const container = document.getElementById("continue-learning-card");
+    if (!container) return;
+    const label = (levelId || state.currentLevel || "n3").toUpperCase();
+    container.innerHTML = `
+        <div class="lib-resume-card is-status" role="status" aria-live="polite">
+            <p class="lib-resume-status-text">⏳ Đang tải bài học <strong>JLPT ${escapeHtml(label)}</strong>...</p>
+        </div>
+    `;
+}
+
+export function renderContinueErrorState(message?: string): void {
+    const container = document.getElementById("continue-learning-card");
+    if (!container) return;
+    const label = (state.currentLevel || "n3").toUpperCase();
+    const text = message || `Chưa có bài học khả dụng cho JLPT ${label}.`;
+    container.innerHTML = `
+        <div class="lib-resume-card is-status is-error" role="status" aria-live="polite">
+            <p class="lib-resume-status-text">${escapeHtml(text)}</p>
+        </div>
+    `;
+}
+
 export function renderLoadingState(levelId?: string): void {
+    renderContinueLoadingState(levelId);
+    Study.renderStudyHub({ loading: true, levelId });
     const container = document.getElementById("units-container");
     if (container) {
         const label = (levelId || state.currentLevel || "n3").toUpperCase();
@@ -88,9 +141,10 @@ export async function selectLevel(levelId: string): Promise<void> {
         await loadLevel(levelId);
         renderHome();
     } catch (err) {
+        const msg = err instanceof Error ? err.message : "Không thể tải dữ liệu cấp độ này.";
+        renderContinueErrorState(msg);
         const container = document.getElementById("units-container");
         if (container) {
-            const msg = err instanceof Error ? err.message : "Không thể tải dữ liệu cấp độ này.";
             container.innerHTML = `
                 <div class="lib-empty-note is-error">
                     ${escapeHtml(msg)}
@@ -341,6 +395,11 @@ export function renderContinueCard(): void {
     const container = document.getElementById("continue-learning-card");
     if (!container) return;
 
+    if (state.isLoadingLevel) {
+        renderContinueLoadingState(state.currentLevel);
+        return;
+    }
+
     const activeInfo = getValidActiveSessionForHome();
     if (activeInfo) {
         const { session, levelCode, unitCode, part, partTitle } = activeInfo;
@@ -349,22 +408,33 @@ export function renderContinueCard(): void {
         const pct = Math.round(((session.quizStep === 3 ? qNum : session.currentIndex) / total) * 100);
         const modeText = getStudyModeShortLabel(session.studyMode);
         const stepText = describeQuizStep(session);
-        const buttonLabel = `Học tiếp ${levelCode} · ${unitCode} · Câu ${qNum}/${total}`;
-        const partSummary = partTitle ? `${part} — ${partTitle}` : part;
+        const shortPart = formatShortPart(part);
+        const lessonTitle = partTitle
+            ? `${levelCode} · ${unitCode} · ${shortPart} — ${partTitle}`
+            : `${levelCode} · ${unitCode} · ${part}`;
 
         container.innerHTML = `
-            <div class="lib-resume-wrap">
-                <div class="lib-resume-actions">
-                    <button id="continue-learning-btn" type="button" data-resume-action="resume" class="lib-resume">
-                        <span class="lib-resume-label">${escapeHtml(buttonLabel)}</span>
-                        <span class="lib-resume-arrow" aria-hidden="true">→</span>
-                    </button>
-                </div>
-                <small class="lib-resume-meta">
-                    ${escapeHtml(partSummary)} · ${escapeHtml(modeText)} (${escapeHtml(stepText)}) · ✓ ${session.correctCount} / ✕ ${session.wrongCount}
-                </small>
-                <div class="lib-resume-track" aria-hidden="true">
-                    <div class="lib-resume-fill" style="width: ${pct}%"></div>
+            <div class="lib-resume-card is-in-progress">
+                <div class="lib-resume-main">
+                    <div class="lib-resume-copy">
+                        <div class="lib-resume-badges">
+                            <span class="lib-resume-pill is-live">Đang học · Câu ${qNum}/${total}</span>
+                            <span class="lib-resume-score">✓ ${session.correctCount} · ✕ ${session.wrongCount}</span>
+                        </div>
+                        <p class="lib-resume-heading">${escapeHtml(lessonTitle)}</p>
+                        <p class="lib-resume-meta">
+                            ${escapeHtml(part)} · ${escapeHtml(modeText)} (${escapeHtml(stepText)})
+                        </p>
+                        <div class="lib-resume-track" aria-hidden="true">
+                            <div class="lib-resume-fill" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                    <div class="lib-resume-cta-col">
+                        <button id="continue-learning-btn" type="button" data-resume-action="resume" class="lib-resume">
+                            <span class="lib-resume-label">Học tiếp</span>
+                            <span class="lib-resume-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
@@ -373,21 +443,34 @@ export function renderContinueCard(): void {
 
     const recommendation = getRecommendedNextBatchForCurrentLevel();
     if (!recommendation) {
-        container.innerHTML = "";
+        const meta = getCurrentLevelMeta();
+        container.innerHTML = `
+            <div class="lib-resume-card is-status" role="status" aria-live="polite">
+                <p class="lib-resume-status-text">Chưa có bài học khả dụng cho <strong>JLPT ${escapeHtml(meta.code)}</strong>.</p>
+            </div>
+        `;
         return;
     }
 
     if (recommendation.kind === "all_completed") {
         const lvlCode = recommendation.levelMeta.code;
         container.innerHTML = `
-            <div class="lib-resume-wrap">
-                <div class="lib-resume-actions">
-                    <button id="continue-learning-btn" type="button" data-resume-action="random-20" class="lib-resume">
-                        <span class="lib-resume-label">Ôn tổng hợp ${escapeHtml(lvlCode)}</span>
-                        <span class="lib-resume-arrow" aria-hidden="true">→</span>
-                    </button>
+            <div class="lib-resume-card is-completed">
+                <div class="lib-resume-main">
+                    <div class="lib-resume-copy">
+                        <div class="lib-resume-badges">
+                            <span class="lib-resume-pill is-done">🏆 Hoàn thành ${escapeHtml(lvlCode)}</span>
+                        </div>
+                        <p class="lib-resume-heading">Đã hoàn thành toàn bộ cấp độ JLPT ${escapeHtml(lvlCode)}</p>
+                        <p class="lib-resume-meta">Làm lượt ôn ngẫu nhiên 20 từ trên toàn bộ giáo trình để giữ trí nhớ.</p>
+                    </div>
+                    <div class="lib-resume-cta-col">
+                        <button id="continue-learning-btn" type="button" data-resume-action="random-20" class="lib-resume">
+                            <span class="lib-resume-label">Ôn tổng hợp</span>
+                            <span class="lib-resume-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
                 </div>
-                <small class="lib-resume-meta">🏆 Bạn đã hoàn thành toàn bộ các chặng của JLPT ${escapeHtml(lvlCode)}.</small>
             </div>
         `;
         return;
@@ -396,40 +479,52 @@ export function renderContinueCard(): void {
     const { entry, kind, prevLabel } = recommendation;
     const shortPart = formatShortPart(entry.batch.part);
     const isFirst = kind === "first_batch";
-    const buttonLabel = isFirst
-        ? `Học tiếp ${entry.levelMeta.code} · ${entry.unit.code}`
-        : `Học tiếp ${entry.levelMeta.code} · ${entry.unit.code} · ${shortPart}`;
+    const ctaLabel = isFirst ? "Bắt đầu học" : "Học tiếp";
+    const statusPill = isFirst ? "Chặng đầu tiên" : "Chặng tiếp theo";
+    const topicTitle = entry.batch.partTitle || entry.unit.title;
+    const lessonHeading = `${entry.levelMeta.code} · ${entry.unit.code} · ${shortPart} — ${topicTitle}`;
     const detailText = prevLabel
-        ? `Vừa xong ${prevLabel} · Tiếp: ${entry.batch.partTitle || entry.batch.part} (${entry.batch.items.length} từ)`
-        : `${entry.unit.code} · ${entry.batch.partTitle || entry.unit.title} (${entry.batch.items.length} từ)`;
+        ? `Vừa xong ${prevLabel} · ${entry.batch.items.length} từ trong chặng này`
+        : `${entry.unit.title} · ${entry.batch.items.length} từ trong chặng đầu tiên`;
 
     container.innerHTML = `
-        <div class="lib-resume-wrap">
-            <div class="lib-resume-actions">
-                <button id="continue-learning-btn" type="button"
-                    data-resume-action="start-batch"
-                    data-unit-id="${escapeHtml(entry.unit.id)}"
-                    data-batch-part="${escapeHtml(entry.batch.part)}"
-                    class="lib-resume">
-                    <span class="lib-resume-label">${escapeHtml(buttonLabel)}</span>
-                    <span class="lib-resume-arrow" aria-hidden="true">→</span>
-                </button>
+        <div class="lib-resume-card">
+            <div class="lib-resume-main">
+                <div class="lib-resume-copy">
+                    <div class="lib-resume-badges">
+                        <span class="lib-resume-pill">${escapeHtml(statusPill)}</span>
+                        <span class="lib-resume-score">${entry.batch.items.length} từ</span>
+                    </div>
+                    <p class="lib-resume-heading">${escapeHtml(lessonHeading)}</p>
+                    <p class="lib-resume-meta">${escapeHtml(detailText)}</p>
+                </div>
+                <div class="lib-resume-cta-col">
+                    <button id="continue-learning-btn" type="button"
+                        data-resume-action="start-batch"
+                        data-unit-id="${escapeHtml(entry.unit.id)}"
+                        data-batch-part="${escapeHtml(entry.batch.part)}"
+                        class="lib-resume">
+                        <span class="lib-resume-label">${escapeHtml(ctaLabel)}</span>
+                        <span class="lib-resume-arrow" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+            <div class="lib-resume-secondary-row">
                 <button type="button"
                     data-resume-action="preview-batch"
                     data-unit-id="${escapeHtml(entry.unit.id)}"
                     data-batch-part="${escapeHtml(entry.batch.part)}"
                     class="lib-resume-secondary">
-                    Xem từ
+                    Xem trước
                 </button>
                 <button type="button"
                     data-resume-action="flashcard-batch"
                     data-unit-id="${escapeHtml(entry.unit.id)}"
                     data-batch-part="${escapeHtml(entry.batch.part)}"
                     class="lib-resume-secondary">
-                    🃏 Lật thẻ
+                    Lật thẻ
                 </button>
             </div>
-            <small class="lib-resume-meta">${escapeHtml(detailText)}</small>
         </div>
     `;
 }
@@ -473,17 +568,15 @@ export function renderLevelSwitcher(): void {
                 subtitle: lvl.subtitle || `${(lvl.units || []).length} bài`,
                 cls: "n3"
             };
+            const fullTitle = `${info.title} · ${info.subtitle}`;
 
             return `
                 <button type="button"
-                    class="lib-volume ${info.cls}"
+                    class="lib-level-pill ${info.cls}${isActive ? " is-active" : ""}"
                     data-level="${escapeHtml(lvl.id)}"
-                    aria-pressed="${isActive ? "true" : "false"}">
-                    <span class="lib-rank">${escapeHtml(info.rank)}</span>
-                    <span class="min-w-0">
-                        <strong>${escapeHtml(info.title)}</strong>
-                        <small>${escapeHtml(info.subtitle)}</small>
-                    </span>
+                    aria-pressed="${isActive ? "true" : "false"}"
+                    title="${escapeHtml(fullTitle)}">
+                    ${escapeHtml(info.rank)}
                 </button>
             `;
         })
@@ -492,6 +585,11 @@ export function renderLevelSwitcher(): void {
 
 export function renderModeSwitcher(): void {
     const modes: StudyMode[] = ["two_step", "context_fill", "listen_meaning"];
+    const currentLabel = document.getElementById("study-mode-current-label");
+    if (currentLabel) {
+        currentLabel.textContent = STUDY_MODE_LABELS[state.studyMode] || STUDY_MODE_LABELS.two_step;
+    }
+
     for (const mode of modes) {
         const btn = document.getElementById(`mode-btn-${mode}`);
         const badge = document.getElementById(`mode-badge-${mode}`);
@@ -518,8 +616,15 @@ export function renderMistakeBanner(): void {
         headerMistakeCount.classList.toggle("hidden", count === 0);
     }
 
+    const reviewBadge = document.getElementById("nav-review-badge");
+    if (reviewBadge) {
+        reviewBadge.textContent = String(count);
+        reviewBadge.classList.toggle("hidden", count === 0);
+    }
+
     const countEl = document.getElementById("mistake-banner-count");
     const descEl = document.getElementById("mistake-banner-desc");
+    const actionsEl = document.getElementById("mistake-banner-actions");
     const startBtn = document.getElementById("mistake-banner-start-btn") as HTMLButtonElement | null;
     const flashcardBtn = document.getElementById(
         "mistake-banner-flashcard-btn"
@@ -531,12 +636,16 @@ export function renderMistakeBanner(): void {
     cardEl.classList.toggle("has-mistakes", count > 0);
     if (countEl) {
         countEl.textContent = `${count} từ (${meta.code})`;
+        countEl.classList.toggle("has-count", count > 0);
     }
     if (descEl) {
         descEl.textContent =
             count > 0
                 ? `Bạn có ${count} từ ${meta.code} làm sai cần ôn để tự động xóa khỏi sổ tay.`
                 : `Chưa có từ sai nào ở ${meta.code}. Từ làm sai sẽ tự lưu tại đây.`;
+    }
+    if (actionsEl) {
+        actionsEl.classList.toggle("hidden", count === 0);
     }
     if (startBtn) startBtn.disabled = count === 0;
     if (flashcardBtn) flashcardBtn.disabled = count === 0;
@@ -653,46 +762,46 @@ export function renderUnitsList(): void {
                             activeSession.part === batch.part
                     );
 
-                    let badgeHtml = `<span class="lib-batch-badge">${batch.items.length} từ</span>`;
+                    let statusBadgeHtml = "";
                     if (isActiveBatch && activeSession) {
-                        badgeHtml = `<span class="lib-batch-badge is-active">Đang học ${activeSession.currentIndex + 1}/${activeSession.questions.length}</span>`;
+                        statusBadgeHtml = `<span class="lib-batch-badge is-active">Đang học ${activeSession.currentIndex + 1}/${activeSession.questions.length}</span>`;
                     } else if (record) {
-                        badgeHtml = `<span class="lib-batch-badge is-done">✓ ${record.bestPct}%</span>`;
+                        statusBadgeHtml = `<span class="lib-batch-badge is-done">✓ ${record.bestPct}%</span>`;
                     }
+                    const metaLine = formatBatchMetaLine(batch.part, batch.items.length);
 
                     return `
                         <div class="lib-batch-card ${isActiveBatch ? "is-active" : record ? "is-done" : ""}">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span class="lib-batch-part">${escapeHtml(batch.part)}</span>
-                                    ${badgeHtml}
+                            <div class="lib-batch-head">
+                                <div class="lib-batch-title-row">
+                                    <div class="lib-batch-title">
+                                        ${escapeHtml(batch.partTitle || batch.part || "Nhóm từ vựng")}
+                                    </div>
+                                    ${statusBadgeHtml}
                                 </div>
-                                <div class="lib-batch-title">
-                                    ${escapeHtml(batch.partTitle || "Nhóm từ vựng")}
-                                </div>
-                                <div class="lib-batch-count">${batch.items.length} từ vựng</div>
+                                <div class="lib-batch-meta">${escapeHtml(metaLine)}</div>
                             </div>
-                            <div class="grid grid-cols-3 gap-1.5 pt-2">
+                            <div class="lib-batch-actions">
+                                <button type="button"
+                                    data-unit-action="quiz-batch"
+                                    data-unit-id="${escapeHtml(unit.id)}"
+                                    data-batch-part="${escapeHtml(batch.part)}"
+                                    class="lib-btn-primary lib-batch-primary">
+                                    Làm bài
+                                </button>
                                 <button type="button"
                                     data-unit-action="preview"
                                     data-unit-id="${escapeHtml(unit.id)}"
                                     data-batch-part="${escapeHtml(batch.part)}"
-                                    class="lib-btn-outline">
+                                    class="lib-btn-text">
                                     Xem từ
                                 </button>
                                 <button type="button"
                                     data-unit-action="flashcard-batch"
                                     data-unit-id="${escapeHtml(unit.id)}"
                                     data-batch-part="${escapeHtml(batch.part)}"
-                                    class="lib-btn-outline">
-                                    🃏 Lật thẻ
-                                </button>
-                                <button type="button"
-                                    data-unit-action="quiz-batch"
-                                    data-unit-id="${escapeHtml(unit.id)}"
-                                    data-batch-part="${escapeHtml(batch.part)}"
-                                    class="lib-btn-primary">
-                                    Làm bài
+                                    class="lib-btn-text">
+                                    Lật thẻ
                                 </button>
                             </div>
                         </div>
@@ -753,9 +862,21 @@ export function setupHomeViewListeners(callbacks: HomeViewCallbacks): void {
     document.getElementById("n3-tab-vocab")?.addEventListener("click", () => selectN3Tab("vocab"));
     document.getElementById("n3-tab-grammar")?.addEventListener("click", () => selectN3Tab("grammar"));
 
-    document.getElementById("mode-btn-two_step")?.addEventListener("click", () => setStudyMode("two_step"));
-    document.getElementById("mode-btn-context_fill")?.addEventListener("click", () => setStudyMode("context_fill"));
-    document.getElementById("mode-btn-listen_meaning")?.addEventListener("click", () => setStudyMode("listen_meaning"));
+    const pickMode = (mode: StudyMode): void => {
+        setStudyMode(mode);
+        closeStudyModeDetails(true);
+    };
+    document.getElementById("mode-btn-two_step")?.addEventListener("click", () => pickMode("two_step"));
+    document.getElementById("mode-btn-context_fill")?.addEventListener("click", () => pickMode("context_fill"));
+    document.getElementById("mode-btn-listen_meaning")?.addEventListener("click", () => pickMode("listen_meaning"));
+
+    const modeDetails = document.getElementById("study-mode-details") as HTMLDetailsElement | null;
+    modeDetails?.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modeDetails.open) {
+            e.preventDefault();
+            closeStudyModeDetails(true);
+        }
+    });
 
     document.getElementById("mistake-banner-view-btn")?.addEventListener("click", () => callbacks.onOpenMistakeBank());
     document.getElementById("mistake-banner-flashcard-btn")?.addEventListener("click", () => callbacks.onOpenMistakeFlashcard());
